@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280">
+  <title>[CLOSERS] Ethereal Costume: Void the Universe – Wildhuter Team</title>
+  <meta name="description" content="The Ethereal Costume &lt;Void the Universe&gt; arrives for the Wildhuter team.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CLOSERS">
+  <meta property="og:title" content="[CLOSERS] Ethereal Costume: Void the Universe">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Pretendard/Pretendard.css">
+  <link rel="stylesheet" href="css/style.css?v=20261203i">
+</head>
+<body>
+  <!-- 상단 바: 로고 + Home (사이드 메뉴 없음) -->
+  <nav class="nav-top">
+    <a class="nav-logo" id="navLogo" href="https://closers.papayaplay.com/closers.do"><img src="images/nav-logo.png" width="150" height="55" alt="CLOSERS"></a>
+    <a class="nav-home" id="navHome" href="https://closers.papayaplay.com/closers.do">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6V21h-6.2v-6.4H9.2V21H3z"/></svg>
+      <span>Home</span>
+    </a>
+  </nav>
+
+  <main id="app" class="wh-page" v-cloak>
+    <div class="wh-bg" aria-hidden="true"></div>
+
+    <!-- ===== HERO (좌표는 2560px 캔버스 기준) ===== -->
+    <section class="wh-hero" aria-label="Ethereal Costume release">
+      <div class="wh-hero-canvas">
+        <video class="wh-hero-video" src="images/webm/0-mois.webm?v=2" autoplay muted loop playsinline aria-hidden="true"></video>
+        <h1 class="wh-title">
+          <span class="wh-title-glow" aria-hidden="true"></span>
+          <img class="wh-title-img" src="images/title-en.webp?v=2" width="531" height="458" alt="Void the Universe – Ethereal Costume">
+        </h1>
+        <p class="wh-subtext"><span class="wh-sub-date">{{ cfg.releaseDate }}</span><span class="wh-sub-team">Wildhuter Team Release</span></p>
+      </div>
+    </section>
+
+    <!-- 메인 유튜브 -->
+    <section class="wh-pv-section" aria-label="Ethereal Costume PV">
+      <div class="wh-video-card wh-pv">
+        <iframe v-if="activeVideo === 'pv'" :src="embed(cards.pv.id)" title="PV" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <template v-else>
+          <img v-if="thumb(cards.pv.id)" class="wh-video-thumb" :src="thumb(cards.pv.id)" alt="">
+          <button class="wh-video-play" type="button" @click="openVideo('pv')"><img src="images/btn_video_play.png" width="60" height="60" alt="Play PV"></button>
+        </template>
+        <span class="wh-label wh-label--lg">PV</span>
+      </div>
+    </section>
+
+    <!-- 파츠 구성 / 세트 효과 -->
+    <section class="wh-section-two" aria-label="Costume parts and set effects">
+      <div class="wh-ov wh-ov--s2">
+        <img src="images/section2.webp" width="868" height="1380" alt="" loading="lazy">
+        <span class="ov ov-pill" style="left:434px;top:30px">Parts</span>
+        <span class="ov ov-h" style="left:434px;top:155px">Void the Universe <b>Outfit 6 Parts</b></span>
+        <span v-for="p in parts" class="ov ov-l" :style="{ left: p.x + 'px', top: '325px' }">{{ p.t }}</span>
+        <span class="ov ov-h" style="left:434px;top:431px">Void the Universe <b>Accessory 4 Parts</b></span>
+        <span v-for="a in accs" class="ov ov-l" :style="{ left: a.x + 'px', top: '614px' }" v-html="a.t"></span>
+
+        <span class="ov ov-pill" style="left:434px;top:788px">Set Effects</span>
+        <span class="ov ov-h" style="left:434px;top:913px">Activated when equipped / owned in Wardrobe</span>
+        <span class="ov ov-g" style="left:434px;top:965px">6 Parts</span>
+        <span class="ov ov-t" style="left:434px;top:1001px">Normal Illustration, Town Motion, Dungeon Motion</span>
+        <span class="ov ov-g" style="left:434px;top:1043px">10 Parts</span>
+        <span class="ov ov-t" style="left:434px;top:1079px">Complete Illustration, Voice, Forced Cancel Effect</span>
+        <span class="ov ov-h" style="left:434px;top:1189px">Activated when equipped</span>
+        <span class="ov ov-g" style="left:434px;top:1241px">10 Parts</span>
+        <span class="ov ov-t" style="left:434px;top:1275px">Physical/Magic Critical Damage <b>200%</b></span>
+        <span class="ov ov-t" style="left:434px;top:1310px">Total Physical/Magic Attack <b>10%</b></span>
+      </div>
+    </section>
+
+    <!-- 서브 유튜브 -->
+    <section class="wh-video-pair" aria-label="Town and dungeon motion">
+      <div v-for="key in ['town', 'dungeon']" class="wh-video-card">
+        <iframe v-if="activeVideo === key" :src="embed(cards[key].id)" :title="cards[key].label" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <template v-else>
+          <img v-if="thumb(cards[key].id)" class="wh-video-thumb" :src="thumb(cards[key].id)" alt="" loading="lazy">
+          <button class="wh-video-play" type="button" @click="openVideo(key)"><img src="images/btn_video_play.png" width="60" height="60" :alt="'Play ' + cards[key].label"></button>
+        </template>
+        <span class="wh-label">{{ cards[key].label }}</span>
+      </div>
+    </section>
+
+    <!-- 스파인 일러스트 -->
+    <section class="wh-spine" aria-label="Spine illustrations">
+      <h2 class="wh-h2">
+        <span class="wh-h2-main">Spine Illustrations</span>
+        <span class="wh-h2-sub">Enjoy the spine illustrations with the <b>special voices of Void the Universe</b></span>
+      </h2>
+
+      <div class="wh-frame">
+        <video ref="slideVideo" class="wh-slide-video" :src="webm" width="820" height="588" muted loop playsinline :aria-label="slide.title" @error="onSlideError"></video>
+        <audio ref="voice" :src="voice" preload="metadata" @loadedmetadata="voiceReady = true" @ended="stopVoice"></audio>
+        <div class="wh-caption">
+          <button class="wh-voice" type="button" :disabled="!voiceReady" @click="toggleVoice" :aria-label="voicePlaying ? 'Stop voice' : 'Play voice'">
+            <img v-show="!voicePlaying" src="images/btn_voice_play.png" width="388" height="60" alt="">
+            <img v-show="voicePlaying" src="images/btn_voice_stop.png" width="388" height="60" alt="">
+          </button>
+          <div class="wh-slide-text">
+            <p class="wh-slide-title">[{{ slide.title }}]</p>
+            <p class="wh-slide-quote">&ldquo;{{ slide.quote }}&rdquo;</p>
+            <hr>
+            <p v-for="l in slide.lines" class="wh-slide-line">{{ l }}</p>
+          </div>
+        </div>
+        <button class="wh-slide-prev" type="button" @click="prev"><img src="images/slide-left.png" width="82" height="82" alt="Previous character"></button>
+        <button class="wh-slide-next" type="button" @click="next"><img src="images/slide-right.png" width="81" height="82" alt="Next character"></button>
+      </div>
+
+      <div class="wh-teams" role="group" aria-label="Select team">
+        <button v-for="(t, i) in teams" type="button" class="wh-team" :class="{ 'is-on': slide.team === i }" :disabled="!t.open" :aria-pressed="String(slide.team === i)" @click="pickTeam(i)">
+          <img :src="t.emblem" width="40" height="40" alt=""><span>{{ t.name }}</span>
+        </button>
+      </div>
+
+      <button class="wh-btn-story" type="button" @click="openScenario">&#10022;&ensp;Read the Void the Universe Story&ensp;&#10022;</button>
+      <span v-if="status" class="wh-status" role="status">{{ status }}</span>
+
+      <dialog ref="dialog" class="wh-dialog" aria-label="Story" @copy.prevent>
+        <form method="dialog" class="wh-dialog-close-form"><button class="wh-dialog-close" type="submit" aria-label="Close story">&times;</button></form>
+        <div class="wh-dialog-frame">
+          <div class="wh-teams wh-teams--dialog" role="group" aria-label="Select story team">
+            <button v-for="(t, i) in teams" type="button" class="wh-team" :class="{ 'is-on': scenarioTeam === i }" :disabled="!t.open" @click="pickScenario(i)">
+              <img :src="t.emblem" width="40" height="40" alt=""><span>{{ t.name }}</span>
+            </button>
+          </div>
+          <div ref="scenarioBody" class="wh-scenario" tabindex="0" role="region" aria-label="Story text">
+            <section v-show="scenarioTeam === 0" aria-label="Wildhuter scenario">
+                                <p>Master. I trust all has been peaceful for you? My apologies for the delay in this report.<br>
+                                    I recently began a new project, and things have been rather hectic.</p>
+                                <p class="sc-break">Not long ago, while we were bringing the Infinite Library into the Ark,<br>
+                                    there was an incident in which a Dimensional named Belkis seized the Closers' bodies.</p>
+                                <p>The matter was safely resolved thanks to the Lord of Insight awakening at the Closers' base,<br>
+                                    but had circumstances not fallen into place like a miracle, they would have been wiped out without a fighting chance.<br>
+                                    Decayed as that place may be, it was still a Lord's domain, and I deeply regret<br>
+                                    sending the Closers into it with no protection at all.</p>
+                                <p>Still, given the battles to come, we must strengthen our forces, even if it means taking on some risk.<br>
+                                    So, to let the Closers explore the Lords' domains safely, I intend to build an enhancement suit.</p>
+                                <p>One that guarantees a human body can survive safely beyond Earth or in outer dimensions,<br>
+                                    with a protection feature so no one can ever steal their sense of self again,<br>
+                                    and one that brings out the full potential of each Closer's unique phase power.</p>
+                                <p class="sc-break">My own technical skills have their limits in making this a reality, so I decided to seek expert advice.<br>
+                                    From Dr. Gremory, eldest daughter of the Machine King and a genius who has mastered the technologies of both humans and Dimensionals.</p>
+                                <p>The moment she read my proposal, she informed me I was the worst client imaginable.<br>
+                                    If anyone had the technology to build something like this, she said, Dimensional Pressure would have been broken long ago.</p>
+                                <p>Even so, she said it merely looked extremely difficult, not impossible,<br>
+                                    and she gladly joined the project.</p>
+                                <p class="sc-break">The problem is our deadline: we only have until the Machine King's next version is ready...<br>
+                                    which leaves us very little time indeed.</p>
+                                <p>Most of the suit's materials are Dark Matter, which can only be found in the Absolute Void,<br>
+                                    and with the Machine King—the one who can quantify anomalies in the Absolute Void—out of the picture for now,<br>
+                                    we need to secure as much of it as we possibly can.</p>
+                                <p>When I offered to help however I could, I was put in charge of data analysis.<br>
+                                    My task was to find routes the Closers could enter safely, beyond the gaze of the Great Will.</p>
+                                <p>Thanks to that, I even tried pulling an... “all-nighter,” I believe it's called.<br>
+                                    It turns out that sitting in one place staring at technical jargon all night is surprisingly exhausting.</p>
+                                <p>Moa stays up all night on the computer so often that I assumed it wouldn't be difficult...<br>
+                                    But if even I feel it this much, it must be far worse for a human body.<br>
+                                    From now on, I should stop her from staying up all night, I think...? W-Wait, I don't stay up THAT often, do I...?</p>
+                                <p>Eek!! N-Noah?! No! I swear I only read one page...! D-Don't be mad...!</p>
+                                <hr class="sc-line">
+                                <p>The dim lounge of the Strategic Ark. Under the faint blue light sat two mugs.<br>
+                                    Inside them, giving off a sweet aroma, was hot cocoa with melted marshmallows,<br>
+                                    one of the gifts Moa had brought back since she became free to come and go from the Museum.</p>
+                                <p>The Museum always kept a steady temperature, yet Moa rubbed her mug as if warming her hands.<br>
+                                    For some reason, the eyes of the person sitting across from her felt a little cold.</p>
+                                <p class="sc-break">“Noah, I'm sorry. It was just sitting there on the table...<br>
+                                    I'd never seen you write anything before, so I got curious and only meant to read a little...”</p>
+                                <p>“You don't have to apologize. It's my fault too, for not keeping something important where it belonged.”</p>
+                                <p class="sc-break">At the word “important,” Moa started glancing at Noah nervously again.<br>
+                                    But her expression wasn't quite as glum as it had been a moment ago.<br>
+                                    Whether she was giddy from peeking at a secret,<br>
+                                    or relieved that the words were about worrying for her, there was no telling...<br>
+                                    Watching the corners of Moa's mouth curl oddly upward, Noah decided to change the subject and get to the point.</p>
+                                <p class="sc-break">“More importantly, I have a favor to ask you.”</p>
+                                <p class="sc-break">Noah explained the enhancement suit project.<br>
+                                    Moa had probably pieced together the gist of it from peeking at the diary,<br>
+                                    but this project would need her full support, so a more detailed explanation was in order.</p>
+                                <p>“To complete the enhancement suit, we need Dark Matter imbued with the nature of the Void.<br>
+                                    The Void is a darkness that not a single ray of light can reach.<br>
+                                    It's empty because there's nothing there, and because it's empty, it seeks to be filled.<br>
+                                    We use that very nature to fill in whatever experience or skill the wearer lacks.<br>
+                                    That's the core of the high-dimension adaptive enhancement suit that Gremory, Gomory, and I are building.</p>
+                                <p>Which means we need to enter the Absolute Void, where this Dark Matter lies in vast deposits...<br>
+                                    and I want to ask that of you and the Closers, since you'll be the ones wearing the suits.<br>
+                                    You need to come into direct contact with the Dark Matter so it fills with Void traits that truly suit you.<br>
+                                    I've narrowed down a few spots that are good for mining, but given where they are...”</p>
+                                <p class="sc-break">The Macro Cavity, the best-known safe zone in the Absolute Void,<br>
+                                    was currently being used by the Great Will as the meeting place for its legion commanders.<br>
+                                    Of course, “safe zone” was a standard that applied only to the commanders.<br>
+                                    For the Closers, it was the domain of their natural enemies. In other words, it was far more dangerous than the Infinite Library could ever be.</p>
+                                <p>If there was any hope, it was that the Absolute Void was so vast and boundless<br>
+                                    that not even the Lord of the Gate, who had made it her stronghold, had charted all of it.<br>
+                                    And that the Machine King, who had been analyzing the Absolute Void on the Great Will's orders,<br>
+                                    had fallen silent since the last invasion.</p>
+                                <p>So they had to secure as much Dark Matter from the Absolute Void as possible before the Machine King became active again,<br>
+                                    and that meant the Closers would have to personally visit and survey dozens of candidate sites.<br>
+                                    The conclusion was clear: they absolutely needed the help of Moa, who had once lived in the Absolute Void as the Lord of the Gate.</p>
+                                <p class="sc-break">“I see... Come to think of it, I haven't been back even once since I became human.”</p>
+                                <p class="sc-break">Moa's awkward reaction seemed to reveal exactly what had been weighing on Noah's mind.<br>
+                                    For Moa, it would be a reminder that her homeland had been invaded by her enemy,<br>
+                                    and a request like this might only reopen old wounds.</p>
+                                <p>Even so, worried as Noah was, she had forced herself to ask.<br>
+                                    Because this project was something Moa needed too.<br>
+                                    For someone whose mission was to reclaim the Law of the Gate, she couldn't be left preparing her retreat forever.</p>
+                                <p class="sc-break">“Okay. I'll do my best. Leave it to me.”</p>
+                                <p class="sc-break">Fortunately, despite Noah's concerns, Moa answered bravely.<br>
+                                    Watching her add, “I mean it!” as if to reassure her, Noah realized it all over again.</p>
+                                <p>The Lord who had once lost all her power and fallen into despair.<br>
+                                    The child she thought she would have to protect forever had found new bonds and was growing.<br>
+                                    And just as when she was a Lord, she was choosing her own path and moving forward.<br>
+                                    Making no effort to hide the smile slipping out, Noah answered Moa.</p>
+                                <p class="sc-break">“Thank you. I'm counting on you, Moa.”</p>
+                                <hr class="sc-line">
+                                <p>“So, to sum it up, where we're headed now is the Absolute Void...<br>
+                                    and specifically, a place inside it where space and time are warped?”</p>
+                                <p>“Yes. It'd be nice to mine somewhere safer,<br>
+                                    but the Great Will's minions kept dimension-jumping recklessly and burned through tons of Dark Matter...”</p>
+                                <p>“Ooh... Star-Eyes sounded super smart just now.”</p>
+                                <p class="sc-break">The first group Moa guided in her new role was the Wildhuter team.<br>
+                                    They were following coordinates from Gremory and Gomory deep into the Absolute Void,<br>
+                                    toward a new safe zone with just the right amount of Dark Matter, one the Nameless Legion had yet to notice.</p>
+                                <p>Clad in prototype enhancement suits,<br>
+                                    each member of the Wildhuter team carried a Dark Matter collector from Gremory.<br>
+                                    Soma held her empty collector up to the light and murmured.</p>
+                                <p class="sc-break">“So this thing just fills up on its own once we get there? That's wild...”</p>
+                                <p class="sc-break">Some places in the Absolute Void, like the Macro Cavity, had a stable balance of space and time,<br>
+                                    but far more did not.<br>
+                                    The site they were headed to was one of those warped places, where the nature of the Void was especially strong.<br>
+                                    It was said that, to fill in whatever those who entered lacked, it showed them images drawn from countless times and spaces.</p>
+                                <p>It was a dangerous phenomenon that could erase one's very existence,<br>
+                                    but as great as the risk was, it was also a sure chance to grow,<br>
+                                    since they might gain power and combat experience beyond their limits as Closers.</p>
+                                <p class="sc-break">“But is there any point in us going in person?<br>
+                                    We came in through the Museum, so we'll forget everything we explored once we head back to the inner dimension.”</p>
+                                <p class="sc-break">At Wolfgang's question, Moa thought back and answered.</p>
+                                <p class="sc-break">“They said the Dark Matter we collect can imprint those memories onto the enhancement suits.<br>
+                                    And... there are ways to keep your memories, but they'd be much more dangerous.<br>
+                                    In a way, this is a Lord's domain too...<br>
+                                    So think of the memory loss as a kind of safety belt. That's what Noah said.”</p>
+                                <p>“I see... A shame, but it can't be helped.”</p>
+                                <p>“I guess she's still worried about what happened at the Library. It all worked out, so she doesn't need to fret so much...”</p>
+                                <p class="sc-break">Though disappointed that they couldn't take their memories with them, the Wildhuter team accepted it without complaint.<br>
+                                    Perhaps because they thought of Noah, who had been especially worried about the Closers' safety ever since the Infinite Library expedition.</p>
+                                <p class="sc-break">“Moa, are you all right?<br>
+                                    It's one thing for us, but you'll keep all your memories from the Museum intact.”</p>
+                                <p>“Hehe, of course! For me, it's like using a map to show someone around the alley in front of my house.<br>
+                                    I'll take everyone somewhere you can mine safely!”</p>
+                                <p class="sc-break">Noah had plenty of worries, but Gremory insisted she had handpicked the safest spots possible,<br>
+                                    and Moa wasn't the least bit nervous. She seemed excited, as if inviting guests to her hometown.<br>
+                                    Seeing her so unusually confident, Pai felt proud of her,<br>
+                                    and nodded as if reassured.</p>
+                                <p class="sc-break">Before long, the Wildhuter team arrived at the predicted site.<br>
+                                    Waiting for them was an almost overwhelming amount of Dark Matter.</p>
+                                <p>The prototype suits let them endure it, but holding out against<br>
+                                    the abnormal gravity, which seemed ready to devour all existence, was no easy feat.<br>
+                                    For hours, amid a flood of remnants from infinite times and spaces, the collectors' gauges slowly rose,<br>
+                                    and the Closers came face to face, again and again, with the future selves they might one day become.</p>
+                                <p>Some of those selves watched the Closers with curious eyes,<br>
+                                    and some came over to talk, or even shared their power with them on a whim.</p>
+                                <p class="sc-break">By the time the abnormal gravity subsided and the collectors chimed to signal they were full,<br>
+                                    the kids were bursting with excitement, eager to show off the futures they had seen.</p>
+                                <p class="sc-break">“I was such a cool grown-up! It's like I'd become someone truly worthy of being called flawless!”</p>
+                                <p>“Seth too! Seth saw a Seth way more grown-up than Seth! That Seth said Seth can become like that too!”</p>
+                                <p>“My future self seemed a lot calmer than I expected, but still really cool.<br>
+                                    I wonder if I'll grow up to be like that someday...”</p>
+                                <p class="sc-break">Not everyone, however, seemed pleased with what they had seen.</p>
+                                <p class="sc-break">“The master of the Library, huh... Not exactly thrilled about that.”</p>
+                                <p>“Nor am I. Fully embracing the power of the Polar Zone...<br>
+                                    That is a choice I simply cannot understand.”</p>
+                                <p class="sc-break">“Moa! What about you, Moa?”</p>
+                                <p class="sc-break">At Luna's question, Moa recalled what she had seen.<br>
+                                    She hadn't fully regained her power as a Lord, yet she looked far more grown-up than she ever had as one.<br>
+                                    It even occurred to her that she might have looked a bit like the teacher who once taught her the Law.</p>
+                                <p>Moa thought back on all the bonds she had formed since becoming human.<br>
+                                    The teacher who sacrificed the last of her power to save her. Her new teachers and seniors.<br>
+                                    All the others who had welcomed her, a stranger, among them.<br>
+                                    And Anna, who sacrificed herself for Moa's future and everyone else's.</p>
+                                <p>It was because of all of them that she could face a better future.<br>
+                                    So there was only one answer she could give.</p>
+                                <p class="sc-break">“It was the best future ever. So good that I want to become like that someday, no matter what!”</p>
+                                <p>“Right? I knew it! Moa comes through when it counts!”</p>
+                                <p>“It was such a great experience, it's a shame we can't take the memories with us.”</p>
+                                <p>“Thanks for bringing Seth, Star-Eyes!”</p>
+                                <p class="sc-break">The other students beamed as if they'd known Moa's answer all along,<br>
+                                    and seeing that, the teachers couldn't help but chuckle too.</p>
+                                <p class="sc-break">“Well, the kids are this happy about it... Let's follow their lead and look on the bright side.”</p>
+                                <p>“...Yes. If it helps, I suppose I should accept this power too. While making sure I don't end up facing that same future.”</p>
+                                <hr class="sc-line">
+                                <p>On the way back,<br>
+                                    when they heard the enhancement suit still didn't have a name,<br>
+                                    the kids started chattering excitedly all over again.</p>
+                                <p class="sc-break">“Then how about we name it? Something super cool!”</p>
+                                <p>“Ooh! Good idea! Star-Eyes, you name it!”</p>
+                                <p>“Yeah. You worked the hardest, so Noah would probably go with your idea, right?”</p>
+                                <p>“Hehe. Actually, I do have a name in mind...”</p>
+                                <p class="sc-break">Encouraged by her seniors, Moa shyly revealed the name she had been saving for the suit.</p>
+                                <p class="sc-break">“Void the Universe. What do you think?”</p>
+                                <p>“That sounds weirdly familiar...”</p>
+                                <p class="sc-break">Luna sighed, remembering the first time she met Moa.<br>
+                                    Perhaps taking that as a sign the name didn't land,<br>
+                                    Moa thought hard for a moment, then suggested a new one.</p>
+                                <p class="sc-break">“Oh, or...! The King-God-General-Emperor-Majesty-Hyper-Ultra-Fantastic Enhancement Suit... How's that?”</p>
+                                <p class="sc-break">“Whoa! That's amazing?! It's like it's S-tier pretending to be B-movie cheese!”</p>
+                                <p>“I knew you'd get it, Soma! That's exactly what I was going for!”</p>
+                                <p class="sc-break">Soma jumped on board right away,<br>
+                                    and soon the two of them were locked in a heated debate over which words to tack on next.</p>
+                                <p class="sc-break">And everyone except those two had the very same thought at that moment:<br>
+                                    No. Honestly, Void the Universe sounds a hundred times better.</p>
+                            </section>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- 코스튬 획득 방법 -->
+    <section class="wh-acquisition" aria-label="How to obtain the costume">
+      <h2 class="wh-h2"><span class="wh-h2-main">How to Obtain</span></h2>
+      <p class="wh-acq-lead">From the <b>&ldquo;Maison de Ether&rdquo;</b> menu in the Union Store,<br><em>&lt;Void the Universe&gt;</em><br>costumes are available!</p>
+      <p class="wh-acq-period">Maison de Ether Wildhuter Sale Period<br>{{ cfg.salePeriod }}</p>
+      <div class="wh-ov wh-ov--s5">
+        <img src="images/section5.webp" width="1211" height="606" alt="" loading="lazy">
+        <span class="ov ov-h" style="left:434px;top:61px">Void the Universe <b>Outfit 6 Parts</b> – Obtained with each part's Exchange Ticket</span>
+        <span v-for="p in parts" class="ov ov-l" :style="{ left: p.x + 'px', top: '231px' }">{{ p.t }}</span>
+        <span class="ov ov-h" style="left:434px;top:337px">Void the Universe <b>Accessory 4 Parts</b></span>
+        <span v-for="a in accs" class="ov ov-l" :style="{ left: a.x + 'px', top: '520px' }" v-html="a.t"></span>
+        <span class="ov ov-h" style="left:1040px;top:62px">Outfit Exchange Ticket<br>Full Set Box</span>
+        <span class="ov ov-h" style="left:1040px;top:338px">Accessory Full Set Box</span>
+      </div>
+    </section>
+
+    <!-- 주요 누적 구매 보상 -->
+    <section class="wh-rewards" aria-label="Key cumulative purchase rewards">
+      <h2 class="wh-h2"><span class="wh-h2-main">Cumulative Purchase Rewards</span></h2>
+      <div class="wh-ov wh-ov--s6">
+        <img src="images/section6.webp" width="927" height="767" alt="" loading="lazy">
+        <template v-for="(r, i) in rewards">
+          <span class="ov ov-count" :style="{ left: '139px', top: rewardY[i] + 'px' }">{{ r.n }}<small>Purchases</small></span>
+          <span class="ov ov-reward" :style="{ left: '356px', top: rewardY[i] + 'px' }">{{ r.t }}</span>
+        </template>
+      </div>
+      <a class="wh-btn-info" :href="cfg.productUrl" target="_blank" rel="noopener noreferrer" @click="go($event, cfg.productUrl)">View Product Details</a>
+    </section>
+  </main>
+
+  <script src="js/vendor/vue.min.js"></script>
+  <script src="js/config.js?v=20261203i"></script>
+  <script>
+    document.getElementById("navLogo").href = CLS_CONFIG.homeUrl;
+    document.getElementById("navHome").href = CLS_CONFIG.homeUrl;
+  </script>
+  <script src="js/app.js?v=20261203i"></script>
+</body>
+</html>
