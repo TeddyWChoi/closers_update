@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&display=block">
+<style>
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+svg{display:block}
+text{font-family:Oxanium,sans-serif}
+</style></head><body>
+<div id="root"></div>
+<script>
+var A = location.hash.slice(1);
+var ICON = "/Users/vertigo_teddy/Documents/ai_publishing/closers/1223update/images/";
+var R = document.getElementById("root");
+function svg(w, h, inner) { R.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' + inner + '</svg>'; }
+function pt(cx, cy, r, deg) { var a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+function f(n) { return n.toFixed(2); }
+
+var DEFS = '<defs>' +
+  '<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#f3cf7a"/><stop offset=".6" stop-color="#b9832e"/><stop offset="1" stop-color="#fbe3a0"/></linearGradient>' +
+  '<linearGradient id="goldT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#ffd978"/><stop offset=".55" stop-color="#e7a93c"/><stop offset="1" stop-color="#fff0b8"/></linearGradient>' +
+  '<linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#c8cde0"/><stop offset=".62" stop-color="#7a8098"/><stop offset="1" stop-color="#eef0f8"/></linearGradient>' +
+  '<linearGradient id="cyanT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9fdff"/><stop offset=".5" stop-color="#7fe8ff"/><stop offset="1" stop-color="#3aa8ff"/></linearGradient>' +
+  '<radialGradient id="core" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#4a2aa8"/><stop offset=".55" stop-color="#1d0e5c"/><stop offset="1" stop-color="#0a0526"/></radialGradient>' +
+  '<radialGradient id="coreS" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#3b3f5c"/><stop offset=".6" stop-color="#1b1d2e"/><stop offset="1" stop-color="#0b0c16"/></radialGradient>' +
+  '<radialGradient id="secA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(277 277) scale(250)"><stop offset=".15" stop-color="#3a1c8f"/><stop offset=".7" stop-color="#1c0d57"/><stop offset="1" stop-color="#0d0631"/></radialGradient>' +
+  '<radialGradient id="secB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(277 277) scale(250)"><stop offset=".15" stop-color="#8a5cff"/><stop offset=".65" stop-color="#5130c4"/><stop offset="1" stop-color="#2a188a"/></radialGradient>' +
+  '<linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21115e" stop-opacity=".96"/><stop offset=".5" stop-color="#0c0630" stop-opacity=".96"/><stop offset="1" stop-color="#1a0d4d" stop-opacity=".96"/></linearGradient>' +
+  '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+  '<filter id="glowB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+  '<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#05010f" flood-opacity=".9"/></filter>' +
+  '</defs>';
+
+function diamond(cx, cy, s, fill, extra) { return '<path d="M' + cx + ' ' + (cy - s) + 'L' + (cx + s) + ' ' + cy + 'L' + cx + ' ' + (cy + s) + 'L' + (cx - s) + ' ' + cy + 'Z" fill="' + fill + '" ' + (extra || '') + '/>'; }
+
+/* ---------- 휠판 554 ---------- */
+function board() {
+  var c = 277, s = DEFS;
+  s += '<circle cx="277" cy="277" r="276" fill="#0b0628"/>';
+  s += '<circle cx="277" cy="277" r="274" fill="none" stroke="url(#gold)" stroke-width="4"/>';
+  s += '<circle cx="277" cy="277" r="262" fill="none" stroke="#5b3bd6" stroke-width="14" opacity=".55"/>';
+  s += '<circle cx="277" cy="277" r="262" fill="none" stroke="#9fd8ff" stroke-width="1" stroke-dasharray="2 6" opacity=".6"/>';
+  for (var i = 0; i < 10; i++) {
+    var a0 = i * 36, a1 = a0 + 36, p0 = pt(c, c, 251, a0), p1 = pt(c, c, 251, a1);
+    s += '<path d="M277 277L' + f(p0[0]) + ' ' + f(p0[1]) + 'A251 251 0 0 1 ' + f(p1[0]) + ' ' + f(p1[1]) + 'Z" fill="url(#' + (i % 2 ? 'secB' : 'secA') + ')"/>';
+  }
+  // 섹터 안쪽 HUD 호
+  s += '<circle cx="277" cy="277" r="228" fill="none" stroke="#c9b6ff" stroke-width="1" opacity=".25"/>';
+  s += '<circle cx="277" cy="277" r="150" fill="none" stroke="#c9b6ff" stroke-width="1" stroke-dasharray="3 5" opacity=".25"/>';
+  // 별 점
+  var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  for (var k = 0; k < 70; k++) { var r = 110 + rnd() * 135, ang = rnd() * 360, q = pt(c, c, r, ang); s += '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="' + f(0.5 + rnd() * 1.1) + '" fill="#fff" opacity="' + f(0.25 + rnd() * 0.5) + '"/>'; }
+  // 구분선
+  for (i = 0; i < 10; i++) { var e = pt(c, c, 251, i * 36); s += '<line x1="277" y1="277" x2="' + f(e[0]) + '" y2="' + f(e[1]) + '" stroke="url(#gold)" stroke-width="3"/>'; var m = pt(c, c, 251, i * 36); s += diamond(m[0], m[1], 6, '#fff3c4', 'transform="rotate(' + (i * 36) + ' ' + f(m[0]) + ' ' + f(m[1]) + ')"'); }
+  s += '<circle cx="277" cy="277" r="251" fill="none" stroke="url(#gold)" stroke-width="3"/>';
+  // 테두리 라이트 노드 20개
+  for (i = 0; i < 20; i++) { var n = pt(c, c, 262, i * 18 + 9), col = i % 2 ? '#7fe8ff' : '#ffd978'; s += '<g filter="url(#glow)">' + diamond(n[0], n[1], 5.5, col, 'transform="rotate(' + (i * 18 + 9) + ' ' + f(n[0]) + ' ' + f(n[1]) + ')"') + '</g><circle cx="' + f(n[0]) + '" cy="' + f(n[1]) + '" r="1.6" fill="#fff"/>'; }
+  // 중앙 허브
+  s += '<circle cx="277" cy="277" r="104" fill="#0b0628" stroke="url(#gold)" stroke-width="3"/>';
+  s += '<circle cx="277" cy="277" r="96" fill="none" stroke="#7fe8ff" stroke-width="1" opacity=".5"/>';
+  svg(554, 554, s);
+}
+
+/* ---------- 버튼 246 ---------- */
+function btn(n) {
+  var silver = (n === 2 || n === 5), met = silver ? 'url(#silver)' : 'url(#gold)', acc = silver ? '#b9c2ff' : '#ffd978';
+  var s = DEFS;
+  s += '<circle cx="123" cy="123" r="121" fill="#07031a"/>';
+  s += '<circle cx="123" cy="123" r="117" fill="none" stroke="' + met + '" stroke-width="7"/>';
+  s += '<circle cx="123" cy="123" r="108" fill="none" stroke="#2b1a7a" stroke-width="9"/>';
+  // HUD 눈금
+  for (var i = 0; i < 48; i++) { var a = pt(123, 123, 112, i * 7.5), b = pt(123, 123, i % 4 ? 106 : 103, i * 7.5); s += '<line x1="' + f(a[0]) + '" y1="' + f(a[1]) + '" x2="' + f(b[0]) + '" y2="' + f(b[1]) + '" stroke="' + acc + '" stroke-width="' + (i % 4 ? 1 : 2) + '" opacity=".8"/>'; }
+  for (i = 0; i < 4; i++) { var d = pt(123, 123, 108, i * 90 + 45); s += '<g filter="url(#glow)">' + diamond(d[0], d[1], 5, '#7fe8ff') + '</g>'; }
+  s += '<circle cx="123" cy="123" r="100" fill="' + (silver ? 'url(#coreS)' : 'url(#core)') + '" stroke="' + met + '" stroke-width="2.5"/>';
+  s += '<ellipse cx="123" cy="70" rx="70" ry="28" fill="#fff" opacity=".07"/>';
+  var T = function (y, size, txt, fill, extra) { return '<text x="123" y="' + y + '" text-anchor="middle" font-size="' + size + '" font-weight="800" fill="' + fill + '" filter="url(#shadow)" ' + (extra || '') + '>' + txt + '</text>'; };
+  var pill = '<rect x="80" y="170" width="86" height="30" rx="15" fill="#05020f" stroke="' + met + '" stroke-width="1.5"/>';
+  if (n === 1) { s += T(108, 34, '1 FREE', '#ffffff') + '<g filter="url(#glowB)">' + T(160, 56, 'SPIN', 'url(#goldT)') + '</g>'; }
+  if (n === 2) { s += T(92, 22, 'Please', '#ffffff') + '<g filter="url(#glow)">' + T(135, 42, 'Log-in', 'url(#cyanT)') + '</g>' + T(166, 20, 'for Free Spin', '#ffffff'); }
+  if (n === 3) { s += T(115, 28, 'SPINNING', '#ffffff') + T(145, 28, '...', '#ffd978') + pill; }
+  if (n === 4) { s += T(98, 24, '50 CLC per', '#ffffff') + '<g filter="url(#glowB)">' + T(150, 52, 'SPIN', 'url(#goldT)') + '</g>' + pill; }
+  if (n === 5) { s += T(132, 32, 'Sold Out', '#d9ddf0') + pill; }
+  svg(246, 246, s);
+}
+
+/* ---------- 타이틀 595x143 ---------- */
+function title() {
+  var s = DEFS;
+  var P = 'M40 14H555L585 44V99L555 129H40L10 99V44Z';
+  s += '<path d="' + P + '" fill="url(#plate)" stroke="url(#gold)" stroke-width="3"/>';
+  s += '<path d="M48 22H547L573 48V95L547 121H48L22 95V48Z" fill="none" stroke="#8a5cff" stroke-width="1.5" opacity=".9"/>';
+  s += '<g filter="url(#glow)">' + diamond(10, 71.5, 9, '#7fe8ff') + diamond(585, 71.5, 9, '#7fe8ff') + '</g>';
+  s += diamond(10, 71.5, 4, '#fff') + diamond(585, 71.5, 4, '#fff');
+  s += '<line x1="60" y1="8" x2="200" y2="8" stroke="#7fe8ff" stroke-width="2" opacity=".8"/><line x1="395" y1="135" x2="535" y2="135" stroke="#7fe8ff" stroke-width="2" opacity=".8"/>';
+  for (var k = 0; k < 26; k++) { var x = 40 + ((k * 137) % 515), y = 26 + ((k * 53) % 92); s += '<circle cx="' + x + '" cy="' + y + '" r="' + (k % 3 ? .8 : 1.4) + '" fill="#fff" opacity=".45"/>'; }
+  s += '<text x="297.5" y="55" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="9" fill="url(#cyanT)" filter="url(#shadow)">CLOSERS</text>';
+  s += '<g filter="url(#glowB)"><text x="297.5" y="108" text-anchor="middle" font-size="54" font-weight="800" letter-spacing="2" fill="url(#goldT)">LUCKY WHEEL</text></g>';
+  s += '<text x="297.5" y="108" text-anchor="middle" font-size="54" font-weight="800" letter-spacing="2" fill="none" stroke="#5a2f07" stroke-width=".8" opacity=".6">LUCKY WHEEL</text>';
+  svg(595, 143, s);
+}
+
+/* ---------- 라이트 840 ---------- */
+function light() {
+  R.innerHTML = '<div style="position:relative;width:840px;height:840px">' +
+    '<div style="position:absolute;inset:0;background:repeating-conic-gradient(from 3deg,rgba(190,160,255,.55) 0deg 2.2deg,transparent 2.2deg 9deg,rgba(127,232,255,.35) 9deg 10deg,transparent 10deg 17deg);-webkit-mask:radial-gradient(circle,#000 10%,rgba(0,0,0,.55) 35%,transparent 68%);filter:blur(2.5px)"></div>' +
+    '<div style="position:absolute;inset:0;background:repeating-conic-gradient(from 11deg,rgba(255,255,255,.6) 0deg .6deg,transparent .6deg 23deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);filter:blur(1px)"></div>' +
+    '<div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(226,206,255,.85) 9%,rgba(150,100,255,.55) 22%,rgba(90,50,220,.28) 38%,rgba(60,30,180,.08) 55%,transparent 68%)"></div>' +
+    '</div>';
+}
+
+/* ---------- 화살표 60x82 ---------- */
+function arrow() {
+  var s = DEFS + '<g filter="url(#shadow)"><path d="M30 2L57 24L30 80L3 24Z" fill="url(#gold)"/><path d="M30 9L50 25L30 70L10 25Z" fill="#2a1580"/><path d="M30 12L47 25L30 64Z" fill="#7fe8ff" opacity=".85"/><path d="M30 12L13 25L30 64Z" fill="#8a5cff"/><path d="M30 12L47 25H13Z" fill="#e9fdff" opacity=".85"/></g>';
+  svg(60, 82, s);
+}
+
+/* ---------- 메시지 바 594x50 ---------- */
+function bar() {
+  var s = DEFS + '<path d="M18 2H576L592 25L576 48H18L2 25Z" fill="url(#plate)" stroke="url(#gold)" stroke-width="2"/>' +
+    '<path d="M24 7H570L582 25L570 43H24L12 25Z" fill="none" stroke="#8a5cff" stroke-width="1" opacity=".8"/>' +
+    diamond(2, 25, 4, '#7fe8ff') + diamond(592, 25, 4, '#7fe8ff');
+  svg(594, 50, s);
+}
+
+/* ---------- 카운트다운 박스 53x44 / 아이콘 23x20 ---------- */
+function box() { svg(53, 44, DEFS + '<path d="M7 1H46L52 7V37L46 43H7L1 37V7Z" fill="url(#plate)" stroke="url(#gold)" stroke-width="1.5"/><path d="M8 5H45" stroke="#8a5cff" stroke-width="1" opacity=".8"/>'); }
+function ico() { svg(23, 20, DEFS + '<circle cx="11.5" cy="10" r="8.5" fill="#1d0e5c" stroke="url(#gold)" stroke-width="2"/><path d="M11.5 5V10L15 12.5" stroke="#ffd978" stroke-width="1.8" fill="none" stroke-linecap="round"/>'); }
+
+/* ---------- 아이템 218x96 ---------- */
+var ITEMS = {
+  item1: ['ic-fuel-normal', 'STANDARD', 'FUEL'],
+  item2: ['ic-lv100-box', 'LV 100', 'BOX', 1],
+  item3: ['ic-vaccine', 'ENHANCER', 'VACCINE'],
+  item4: ['ic-fuel-lucky', 'LUCKY', 'FUEL'],
+  item5: ['ic-ex-c', 'EX~C', 'COMPONENT'],
+  item6: ['ic-tube-brilliant', 'BRILLIANT', 'TUBE', 1],
+  item7: ['ic-ex-d-gear', 'EX-D', 'GEAR', 1],
+  item8: ['ic-elixir', 'ELIXIR', ''],
+  item9: ['ic-transfer', 'TRANSFER', 'DEVICE'],
+  item10: ['ic-hot-crystal', 'HOT', 'CRYSTAL']
+};
+function item(k) {
+  var it = ITEMS[k], fill = it[3] ? 'url(#goldT)' : '#ffffff';
+  var s = DEFS + '<circle cx="50" cy="48" r="44" fill="#8a5cff" opacity=".22" filter="url(#glowB)"/>' +
+    '<image href="file://' + ICON + it[0] + '.webp" x="8" y="6" width="84" height="84" preserveAspectRatio="xMidYMid meet"/>';
+  var y1 = it[2] ? 44 : 58;
+  s += '<g filter="url(#shadow)"><text x="100" y="' + y1 + '" font-size="' + (it[1].length > 7 ? 18 : 22) + '" font-weight="800" font-style="italic" fill="' + fill + '" stroke="#12073a" stroke-width="3" paint-order="stroke">' + it[1] + '</text>';
+  if (it[2]) s += '<text x="100" y="70" font-size="' + (it[2].length > 8 ? 17 : 22) + '" font-weight="800" font-style="italic" fill="' + fill + '" stroke="#12073a" stroke-width="3" paint-order="stroke">' + it[2] + '</text>';
+  s += '</g>';
+  svg(218, 96, s);
+}
+
+/* ===================== v2: 여백 있는 디자인 ===================== */
+function fadeLine(x1, x2, y, col, id) {
+  return '<linearGradient id="' + id + '" x1="' + x1 + '" x2="' + x2 + '" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="' + col + '" stop-opacity="0"/><stop offset=".5" stop-color="' + col + '"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></linearGradient>' +
+    '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="url(#' + id + ')" stroke-width="1.5"/>';
+}
+function title() {
+  var s = DEFS;
+  s += '<radialGradient id="tb" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#0a0426" stop-opacity=".75"/><stop offset=".7" stop-color="#0a0426" stop-opacity=".35"/><stop offset="1" stop-color="#0a0426" stop-opacity="0"/></radialGradient>';
+  s += '<ellipse cx="297.5" cy="76" rx="297" ry="70" fill="url(#tb)"/>';
+  // CLOSERS 라벨 + 양옆 가는 선
+  s += fadeLine(100, 214, 30, '#9fe9ff', 'l1') + fadeLine(385, 499, 30, '#9fe9ff', 'l2');
+  s += diamond(214, 30, 3, '#d9f8ff') + diamond(385, 30, 3, '#d9f8ff');
+  s += '<text x="302" y="36" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="9" fill="#e4f9ff">CLOSERS</text>';
+  // 메인 타이틀
+  s += '<g filter="url(#glowB)"><text x="297.5" y="97" text-anchor="middle" font-size="60" font-weight="800" letter-spacing="5" fill="url(#goldT)">LUCKY WHEEL</text></g>';
+  // 아래 장식선 + 부제
+  s += fadeLine(110, 485, 115, '#f3cf7a', 'l3') + diamond(297.5, 115, 4, '#ffe9a8');
+  s += '<text x="300.5" y="136" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="6" fill="#cdb8ff">DAILY SUPPLY DRAW</text>';
+  svg(595, 143, s);
+}
+function btn(n) {
+  var silver = (n === 2 || n === 5), met = silver ? 'url(#silver)' : 'url(#gold)', acc = silver ? '#c9d0ff' : '#ffe1a0';
+  var s = DEFS;
+  s += '<circle cx="123" cy="123" r="120" fill="#06021a" opacity=".92"/>';
+  s += '<circle cx="123" cy="123" r="116" fill="none" stroke="' + met + '" stroke-width="4"/>';
+  for (var i = 0; i < 36; i++) { var a = pt(123, 123, 109, i * 10), b = pt(123, 123, i % 3 ? 106 : 103, i * 10); s += '<line x1="' + f(a[0]) + '" y1="' + f(a[1]) + '" x2="' + f(b[0]) + '" y2="' + f(b[1]) + '" stroke="' + acc + '" stroke-width="1.2" opacity="' + (i % 3 ? .35 : .7) + '"/>'; }
+  for (i = 0; i < 4; i++) { var d = pt(123, 123, 112, i * 90); s += '<g filter="url(#glow)">' + diamond(d[0], d[1], 3.5, '#9fe9ff') + '</g>'; }
+  s += '<circle cx="123" cy="123" r="98" fill="' + (silver ? 'url(#coreS)' : 'url(#core)') + '" stroke="' + met + '" stroke-width="1.5" stroke-opacity=".8"/>';
+  s += '<ellipse cx="123" cy="66" rx="62" ry="22" fill="#fff" opacity=".06"/>';
+  var T = function (y, size, txt, fill, ls, w) { return '<text x="123" y="' + y + '" text-anchor="middle" font-size="' + size + '" font-weight="' + (w || 800) + '" letter-spacing="' + (ls || 0) + '" fill="' + fill + '" filter="url(#shadow)">' + txt + '</text>'; };
+  var pill = '<rect x="84" y="172" width="78" height="26" rx="13" fill="#04010d" fill-opacity=".85" stroke="' + met + '" stroke-opacity=".7" stroke-width="1.2"/>';
+  if (n === 1) { s += T(98, 17, '1 FREE', '#e4f9ff', 5, 700) + '<g filter="url(#glowB)">' + T(146, 50, 'SPIN', 'url(#goldT)', 3) + '</g>' + fadeLine(78, 168, 166, '#f3cf7a', 'b1'); }
+  if (n === 2) { s += '<g filter="url(#glow)">' + T(122, 34, 'LOG IN', 'url(#cyanT)', 3) + '</g>' + T(150, 14, 'FOR FREE SPIN', '#cdd3f0', 3, 600); }
+  if (n === 3) { s += T(118, 20, 'SPINNING', '#ffffff', 4, 700) + '<g filter="url(#glow)">' + diamond(108, 142, 3, '#ffd978') + diamond(123, 142, 3, '#ffd978') + diamond(138, 142, 3, '#ffd978') + '</g>' + pill; }
+  if (n === 4) { s += T(86, 15, '50 CLC', '#e4f9ff', 4, 700) + '<g filter="url(#glowB)">' + T(138, 48, 'SPIN', 'url(#goldT)', 3) + '</g>' + pill; }
+  if (n === 5) { s += T(132, 22, 'SOLD OUT', '#d9ddf0', 4, 700) + pill; }
+  svg(246, 246, s);
+}
+function bar() {
+  var s = DEFS + '<linearGradient id="bf" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0a0426" stop-opacity="0"/><stop offset=".18" stop-color="#0a0426" stop-opacity=".82"/><stop offset=".82" stop-color="#0a0426" stop-opacity=".82"/><stop offset="1" stop-color="#0a0426" stop-opacity="0"/></linearGradient>' +
+    '<rect x="0" y="4" width="594" height="42" fill="url(#bf)"/>' +
+    fadeLine(20, 574, 4.5, '#f3cf7a', 'g1') + fadeLine(20, 574, 45.5, '#8a5cff', 'g2') + diamond(297, 4.5, 3, '#ffe9a8') + diamond(297, 45.5, 3, '#b99cff');
+  svg(594, 50, s);
+}
+function board() {
+  var c = 277, s = DEFS;
+  s += '<radialGradient id="sA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(277 277) scale(250)"><stop offset=".3" stop-color="#2a1470"/><stop offset="1" stop-color="#120838"/></radialGradient>';
+  s += '<radialGradient id="sB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(277 277) scale(250)"><stop offset=".3" stop-color="#5a3bc4"/><stop offset="1" stop-color="#33208a"/></radialGradient>';
+  s += '<circle cx="277" cy="277" r="276" fill="#0a0426"/>';
+  s += '<circle cx="277" cy="277" r="274" fill="none" stroke="url(#gold)" stroke-width="3"/>';
+  s += '<circle cx="277" cy="277" r="262" fill="none" stroke="#3a2496" stroke-width="18" opacity=".6"/>';
+  for (var i = 0; i < 10; i++) { var a0 = i * 36, a1 = a0 + 36, p0 = pt(c, c, 250, a0), p1 = pt(c, c, 250, a1); s += '<path d="M277 277L' + f(p0[0]) + ' ' + f(p0[1]) + 'A250 250 0 0 1 ' + f(p1[0]) + ' ' + f(p1[1]) + 'Z" fill="url(#' + (i % 2 ? 'sB' : 'sA') + ')"/>'; }
+  s += '<circle cx="277" cy="277" r="236" fill="none" stroke="#d9ccff" stroke-width="1" opacity=".18"/>';
+  var seed = 11; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  for (var k = 0; k < 28; k++) { var r = 120 + rnd() * 110, q = pt(c, c, r, rnd() * 360); s += '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="' + f(0.6 + rnd() * 0.9) + '" fill="#fff" opacity="' + f(0.25 + rnd() * 0.4) + '"/>'; }
+  for (i = 0; i < 10; i++) { var e = pt(c, c, 250, i * 36); s += '<line x1="277" y1="277" x2="' + f(e[0]) + '" y2="' + f(e[1]) + '" stroke="url(#gold)" stroke-width="2" opacity=".9"/>'; }
+  s += '<circle cx="277" cy="277" r="250" fill="none" stroke="url(#gold)" stroke-width="2.5"/>';
+  for (i = 0; i < 10; i++) { var n = pt(c, c, 262, i * 36); s += '<g filter="url(#glow)">' + diamond(n[0], n[1], 5, '#ffd978', 'transform="rotate(' + (i * 36) + ' ' + f(n[0]) + ' ' + f(n[1]) + ')"') + '</g>'; var m = pt(c, c, 262, i * 36 + 18); s += '<g filter="url(#glow)"><circle cx="' + f(m[0]) + '" cy="' + f(m[1]) + '" r="3" fill="#9fe9ff"/></g>'; }
+  s += '<circle cx="277" cy="277" r="104" fill="#0a0426" stroke="url(#gold)" stroke-width="2.5"/>';
+  svg(554, 554, s);
+}
+var RARE = { item2: 1, item6: 1, item7: 1 };
+function item(k) {
+  var it = ITEMS[k], rare = RARE[k];
+  var s = DEFS + '<radialGradient id="ig" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + (rare ? '#ffd978' : '#9b7bff') + '" stop-opacity="' + (rare ? .6 : .45) + '"/><stop offset="1" stop-color="' + (rare ? '#ffd978' : '#9b7bff') + '" stop-opacity="0"/></radialGradient>' +
+    '<circle cx="109" cy="48" r="48" fill="url(#ig)"/>' +
+    '<clipPath id="ic"><rect x="71" y="10" width="76" height="76" rx="14"/></clipPath>' +
+    '<image href="file://' + ICON + it[0] + '.webp" x="71" y="10" width="76" height="76" clip-path="url(#ic)" preserveAspectRatio="xMidYMid meet"/>' +
+    '<rect x="71" y="10" width="76" height="76" rx="14" fill="none" stroke="' + (rare ? 'url(#gold)' : '#b9a4ff') + '" stroke-opacity="' + (rare ? 1 : .55) + '" stroke-width="' + (rare ? 2 : 1.2) + '"/>';
+  svg(218, 96, s);
+}
+
+if (A === 'board') board();
+else if (/^btn\d$/.test(A)) btn(+A.slice(3));
+else if (A === 'title') title();
+else if (A === 'light') light();
+else if (A === 'arrow') arrow();
+else if (A === 'bar') bar();
+else if (A === 'box') box();
+else if (A === 'ico') ico();
+else if (ITEMS[A]) item(A);
+</script>
+</body></html>

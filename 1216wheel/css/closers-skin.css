@@ -1,0 +1,51 @@
+/* =====================================================================
+ * 클로저스 스킨 — 원본 템플릿 CSS(event_RandomTmp_TypeDFT3.css)는 그대로 두고
+ * 색·여백만 클로저스(남색·보라·금색) 톤으로 덮어씁니다. 빼도 배치는 원본과 같습니다.
+ * ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&display=swap");
+
+/* 원본 바깥 페이지(bootstrap) 기본값 */
+*, *::before, *::after { box-sizing: border-box; }
+a, a:hover, a:focus { text-decoration: none; }
+html, body { margin: 0; padding: 0; background: #07031a; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; }
+
+#event_RandomTmp_TypeDFT3 { background-color: #07031a; }
+
+/* 헤더 */
+#event_RandomTmp_TypeDFT3 .vt_section-header { background: rgba(8, 4, 28, 0.92); border-bottom: 1px solid rgba(243, 207, 122, 0.35); }
+#event_RandomTmp_TypeDFT3 .vt_section-header .header-left-wrapper .header-userid { color: #e4f9ff; font-size: 18px; letter-spacing: .5px; }
+#event_RandomTmp_TypeDFT3 .vt_section-header .header-left-wrapper .header-balance-wrapper { margin-top: 4px; }
+#event_RandomTmp_TypeDFT3 .vt_section-header .header-left-wrapper .header-balance-wrapper .balance-num { color: #ffd978; font-size: 15px; margin-left: 6px; }
+#event_RandomTmp_TypeDFT3 .vt_section-header .header-left-wrapper .header-papaya-logo .header-papaya-logo-image { filter: brightness(0) invert(1); }
+#event_RandomTmp_TypeDFT3 .vt_section-header .header-game-logo img { width: 120px; }
+#event_RandomTmp_TypeDFT3 .vt_section-header .header-right-wrapper { height: 40px; width: 128px; background: transparent; border: 1px solid rgba(243, 207, 122, 0.7); border-radius: 20px; }
+#event_RandomTmp_TypeDFT3 .vt_section-header .header-right-wrapper .header-signout { font-size: 14px; letter-spacing: 1.5px; color: #ffe9a8; }
+
+/* 타이틀·메시지 */
+#event_RandomTmp_TypeDFT3 .vt_section-1 .title-wrapper { padding-top: 64px; }
+#event_RandomTmp_TypeDFT3 .vt_section-1 .message-wrapper { margin-top: 22px; font-family: "Oxanium", Rubik, sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 1.5px; }
+#event_RandomTmp_TypeDFT3 .vt_section-1 .message-wrapper .sign-style-login { color: #9fe9ff; }
+#event_RandomTmp_TypeDFT3 .vt_section-1 .wheel-container { margin-top: 40px; }
+
+/* 이벤트 안내 박스 */
+#event_RandomTmp_TypeDFT3 .vt_section-1 .event-info-container { margin-top: 48px; margin-bottom: 80px; padding: 1px; max-width: 720px; border-radius: 6px; background: linear-gradient(180deg, rgba(243, 207, 122, 0.8), rgba(138, 92, 255, 0.5) 60%, rgba(243, 207, 122, 0.6)); box-shadow: 0 0 40px rgba(90, 50, 220, 0.35); }
+#event_RandomTmp_TypeDFT3 .vt_section-1 .event-info-container .event-info-box { padding: 44px 56px 48px; border-radius: 5px; background: linear-gradient(180deg, rgba(20, 10, 60, 0.95) 0%, rgba(8, 4, 30, 0.97) 100%); }
+#event_RandomTmp_TypeDFT3 .vt_section-1 .event-info-container .event-info-box .event-info-title { font-family: "Oxanium", Rubik, sans-serif; font-size: 22px; line-height: 30px; letter-spacing: 1.5px; background: linear-gradient(182deg, #fff3c4, #e7a93c); -webkit-background-clip: text; background-clip: text; }
+#event_RandomTmp_TypeDFT3 .vt_section-1 .event-info-container .event-info-box .event-info-period { margin: 14px 0 22px; font-size: 15px; font-weight: 500; letter-spacing: .5px; color: #cdb8ff; }
+#event_RandomTmp_TypeDFT3 .event-info-box .timer { font-size: 16px; margin-bottom: 0; color: #e4f9ff; }
+#event_RandomTmp_TypeDFT3 .event-info-box .timer .box { font-family: "Oxanium", Rubik, sans-serif; font-size: 20px; color: #ffe9a8; }
+#event_RandomTmp_TypeDFT3 .event-info-box .timer .label { color: #cdb8ff; }
+#event_RandomTmp_TypeDFT3 .event-info-box .bar { width: 100%; margin: 30px auto 6px; border: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(243, 207, 122, 0.6), transparent); }
+#event_RandomTmp_TypeDFT3 .vt_section-1 .event-info-container .event-info-box .event-info-text-wrapper { margin-top: 22px; width: 100%; font-size: 14px; line-height: 26px; color: #e6dcff; }
+#event_RandomTmp_TypeDFT3 .vt_section-1 .event-info-container .event-info-box .event-info-text-wrapper b { color: #ffd978; }
+#event_RandomTmp_TypeDFT3 .vt_section-1 .event-info-container .event-info-box .event-info-text-wrapper > div[style*="background"] { margin-top: 4px; padding: 18px 24px; border-radius: 4px !important; background: rgba(138, 92, 255, 0.12) !important; border: 1px solid rgba(185, 164, 255, 0.2); color: #cfc4f0; }
+
+/* 팝업 */
+#event_RandomTmp_TypeDFT3 .popup-container { background: rgba(4, 2, 14, 0.65); }
+#event_RandomTmp_TypeDFT3 .popup-container .popup-box { padding: 40px 36px 34px; max-width: 520px; background: linear-gradient(180deg, #1a0d4d 0%, #0a0526 100%); border: 1px solid rgba(243, 207, 122, 0.75); border-radius: 6px; box-shadow: 0 0 40px rgba(138, 92, 255, 0.45); }
+#event_RandomTmp_TypeDFT3 .popup-container .popup-box .popup-message { font-size: 17px; line-height: 28px; color: #e6dcff; }
+#event_RandomTmp_TypeDFT3 .popup-container .popup-box .popup-message .style-yb { color: #ffd978; }
+#event_RandomTmp_TypeDFT3 .popup-container .popup-box .button-wrapper { margin-top: 28px; font-family: "Oxanium", Rubik, sans-serif; font-size: 17px; letter-spacing: 2px; }
+#event_RandomTmp_TypeDFT3 .popup-container .popup-box .button-wrapper.margin-add { margin: 28px 0 0; }
+#event_RandomTmp_TypeDFT3 .popup-container .popup-box .button-wrapper .button-cancel { margin: 0 8px; height: 44px; border-radius: 22px; background: transparent; border: 1px solid rgba(205, 211, 240, 0.5); color: #cdd3f0; }
+#event_RandomTmp_TypeDFT3 .popup-container .popup-box .button-wrapper .button-ok { margin: 0 8px; height: 44px; border-radius: 22px; background: linear-gradient(180deg, #ffe9a8, #d9a246); color: #1a0d4d; }

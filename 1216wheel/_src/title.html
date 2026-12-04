@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@700;800&display=block">
+<style>html,body{margin:0;background:transparent;overflow:hidden}svg{display:block}text{font-family:Oxanium,sans-serif}</style>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="595" height="143" viewBox="0 0 595 143">
+<defs>
+  <radialGradient id="neb" cx=".5" cy=".62" r=".5">
+    <stop offset="0" stop-color="#7b4dff" stop-opacity=".55"/>
+    <stop offset=".55" stop-color="#3a1a9e" stop-opacity=".3"/>
+    <stop offset="1" stop-color="#140840" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="ring" x1="0" x2="1">
+    <stop offset="0" stop-color="#f3cf7a" stop-opacity="0"/>
+    <stop offset=".25" stop-color="#f3cf7a" stop-opacity=".9"/>
+    <stop offset=".75" stop-color="#f3cf7a" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#f3cf7a" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="ringC" x1="0" x2="1">
+    <stop offset="0" stop-color="#9fe9ff" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#9fe9ff" stop-opacity=".7"/>
+    <stop offset="1" stop-color="#9fe9ff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/>
+    <stop offset=".38" stop-color="#fff1bf"/>
+    <stop offset=".5" stop-color="#ffcf5e"/>
+    <stop offset=".78" stop-color="#e08d22"/>
+    <stop offset="1" stop-color="#ffd97a"/>
+  </linearGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5a2a08"/>
+    <stop offset="1" stop-color="#2a0f04"/>
+  </linearGradient>
+  <linearGradient id="tag" x1="0" x2="1">
+    <stop offset="0" stop-color="#5b2fe0"/>
+    <stop offset="1" stop-color="#2a6cff"/>
+  </linearGradient>
+  <filter id="og" x="-20%" y="-50%" width="140%" height="200%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/>
+    <feFlood flood-color="#8a5cff" flood-opacity=".9"/>
+    <feComposite in2="b" operator="in" result="g"/>
+    <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="sg" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="top"><rect x="0" y="0" width="595" height="88"/></clipPath>
+</defs>
+
+<!-- 성운 빛 -->
+<ellipse cx="297.5" cy="88" rx="290" ry="56" fill="url(#neb)"/>
+
+<!-- 뒤쪽 휠 링(위쪽 반원) -->
+<g opacity=".95">
+  <path d="M117 140 A180 180 0 0 1 478 140" fill="none" stroke="url(#ring)" stroke-width="2"/>
+  <path d="M137 140 A160 160 0 0 1 458 140" fill="none" stroke="url(#ringC)" stroke-width="1" stroke-dasharray="2 5"/>
+  <g stroke="url(#ring)" stroke-width="1" opacity=".55">
+    <line x1="297.5" y1="140" x2="160" y2="40"/><line x1="297.5" y1="140" x2="435" y2="40"/>
+  </g>
+</g>
+
+<!-- CLOSERS 태그 -->
+<g transform="translate(297.5 22)">
+  <path d="M-66 -12 H62 L70 0 L62 12 H-66 L-74 0 Z" fill="url(#tag)" stroke="#f3cf7a" stroke-width="1.2"/>
+  <text x="2" y="5.5" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="7" fill="#ffffff">CLOSERS</text>
+</g>
+<g fill="#ffe9a8" filter="url(#sg)">
+  <path d="M206 22 l3 -4 l3 4 l-3 4 z"/><path d="M383 22 l3 -4 l3 4 l-3 4 z"/>
+</g>
+
+<!-- LUCKY WHEEL : 두께(뒷면) + 앞면 + 하이라이트 -->
+<g transform="translate(297.5 104) skewX(-9)">
+  <text x="3" y="5" text-anchor="middle" font-size="66" font-weight="800" letter-spacing="3" fill="url(#side)" stroke="#1a0640" stroke-width="9" stroke-linejoin="round">LUCKY WHEEL</text>
+  <g filter="url(#og)">
+    <text x="0" y="0" text-anchor="middle" font-size="66" font-weight="800" letter-spacing="3" fill="url(#face)" stroke="#1a0640" stroke-width="2.5" paint-order="stroke">LUCKY WHEEL</text>
+  </g>
+  <text x="0" y="0" text-anchor="middle" font-size="66" font-weight="800" letter-spacing="3" fill="#ffffff" opacity=".35" clip-path="url(#top)" transform="translate(0 -104)" style="display:none">LUCKY WHEEL</text>
+</g>
+
+<!-- 반짝이 -->
+<g fill="#ffffff" filter="url(#sg)">
+  <path d="M86 54 l2 -9 l2 9 l9 2 l-9 2 l-2 9 l-2 -9 l-9 -2 z"/>
+  <path d="M512 112 l1.6 -7 l1.6 7 l7 1.6 l-7 1.6 l-1.6 7 l-1.6 -7 l-7 -1.6 z"/>
+  <path d="M470 50 l1 -4 l1 4 l4 1 l-4 1 l-1 4 l-1 -4 l-4 -1 z" opacity=".8"/>
+  <path d="M120 120 l1 -4 l1 4 l4 1 l-4 1 l-1 4 l-1 -4 l-4 -1 z" opacity=".8"/>
+</g>
+
+<!-- 아래 받침선 -->
+<linearGradient id="bl" x1="150" x2="445" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f3cf7a" stop-opacity="0"/><stop offset=".5" stop-color="#f3cf7a"/><stop offset="1" stop-color="#f3cf7a" stop-opacity="0"/></linearGradient><path d="M150 128 H445" stroke="url(#bl)" stroke-width="1.5"/>
+<path d="M297.5 124 l4 4 l-4 4 l-4 -4 z" fill="#ffe9a8"/>
+</svg>
+</body></html>
