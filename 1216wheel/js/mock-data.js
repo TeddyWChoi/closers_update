@@ -8,7 +8,7 @@ window.CLS_WHEEL_MOCK = {
   preview: {
     login: true,          // false = 로그아웃 상태 화면 (주소 뒤 ?login=0 으로도 가능)
     userID: "CLOSER_TEST",
-    balance: 1000,        // 보유 CLC
+    balance: 24,          // 보유 이벤트 포인트(P)
     freeSpin: true,       // 오늘 무료 1회 남음
     startNow: true        // 시작일 전이라도 카운트다운이 돌도록 시작 시각을 지금으로 간주
   },
@@ -16,16 +16,16 @@ window.CLS_WHEEL_MOCK = {
   RandomEventInfo: [{
     EventID: 1216,
     ServiceID: 0,
-    EventName: "Closers Lucky Wheel",
-    EventMessage: "Closers Lucky Wheel",
+    EventName: "Christmas Lucky Wheel",
+    EventMessage: "Christmas Lucky Wheel",
     FreePerDay: 1,
     LimitPerDay: 20,
-    Price: 50,
-    EventStartDT: "2026-12-16 02:00:00.0",   // 임시값 (확정 필요)
-    EventFinishDT: "2027-01-13 02:00:00.0",  // 임시값 (확정 필요)
-    EventStartDTStr: "December 16",
-    EventFinishDTStr: "January 13",
-    TimeDifference: 0,
+    Price: 10,                               // 10 P = 1회 (CLC 아님)
+    EventStartDT: "2026-12-16 08:00:00.0",   // CET 입력 (= 12/16 00:00 UTC-7)
+    EventFinishDT: "2026-12-28 07:59:59.0",  // CET 입력 (= 12/27 23:59:59 UTC-7, 잔여 포인트 사용 종료)
+    EventStartDTStr: "Dec 16, 2026",
+    EventFinishDTStr: "Dec 25, 2026",
+    TimeDifference: -7,                      // (UTC-7) 표기
     EventTempletType: "SPIN_DFT3",
     EventMainTitle: "DAILY SUPPLY AND CHANCE TO WIN GRAND PRIZE",
     EventSubTitle: "Daily Free Spin",
@@ -49,11 +49,11 @@ window.CLS_WHEEL_MOCK = {
     ButtonFreeImageURL: "images/wheel_btn1.png",      // 246x246 무료
     ButtonLoginImageURL: "images/wheel_btn2.png",     // 로그인 필요
     ButtonSpinngInImageURL: "images/wheel_btn3.png",  // 회전 중
-    ButtonImageURL: "images/wheel_btn4.png",          // 유료 (50 CLC)
+    ButtonImageURL: "images/wheel_btn4.png",          // 유료 (10 P)
     ButtonTryImageURL: "images/wheel_btn4.png",
     ButtonSoldOutImageURL: "images/wheel_btn5.png",   // 오늘 횟수 소진
 
-    ContentsMain: "<div style=\" text-align:center;\">\nSpin the wheel to claim prizes.<br>\nOne Free Spin everyday and additional spin will cost <B>50 CLC</B> per spin.<br>\n</div>\n<br>\n<div style=\" background-color: rgba(255, 255, 255, 0.2); text-align:center; border-radius:10px;\">\nYou can spin the wheel upto 20 times per day.</BR>\nAll rewards will be directly injected to your post box with only 30 day of storage time.</BR>\nPlease make sure you receive and activate them before they expire.</BR>\n<div>",
+    ContentsMain: "<div style=\" text-align:center;\">\nSpin the wheel to claim prizes.<br>\nOne Free Spin every day, and each additional spin costs <B>10 Points</B>.<br>\n</div>\n<br>\n<div style=\" background-color: rgba(255, 255, 255, 0.2); text-align:center; border-radius:10px; padding:10px 0;\">\n<B>How to earn Points</B><br>\n· Log in to the game: 2 P per day<br>\n· Play time: 5 P per 30 minutes (up to 3 hours per day)<br>\n· Contribution: 1 P per 30 Contribution (no daily limit)<br>\n· Spend CLC in the in-game shop: 1 P per 50 CLC<br>\n</div>\n<br>\n<div style=\" background-color: rgba(255, 255, 255, 0.2); text-align:center; border-radius:10px;\">\nYou can spin the wheel upto 20 times per day.</BR>\nAll rewards will be directly injected to your post box with only 30 day of storage time.</BR>\nPlease make sure you receive and activate them before they expire.</BR>\nRemaining points can be used until December 27, 2026, but new points can only be earned until December 25 (UTC-7).</BR>\n<div>",
     ContentsSub: "",
     LinkItemDetailURL: "",
     Enabled: true,

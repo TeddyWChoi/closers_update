@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="index,follow" />
 
-  <title>CLOSERS | Lucky Wheel</title>
+  <title>CLOSERS | Christmas Lucky Wheel</title>
   <!-- 라이브러리 (원본 페이지와 같은 버전) -->
   <script src="js/vendor/jquery.min.js"></script>
   <script src="js/vendor/jquery.cookie.min.js"></script>
@@ -18,12 +18,12 @@
     function tmpLaodInit() {
       var rServiceInfo = {
         ServiceID: 0,
-        coinIcon: 'images/clc.svg',
+        coinIcon: 'images/point.svg',   // 이벤트 포인트 (CLC 아님)
         name: 'Closers',
-        title: 'CLOSERS | Lucky Wheel',
+        title: 'CLOSERS | Christmas Lucky Wheel',
         topLogo: 'images/nav-logo.png',
         serviceUrl: 'https://closers.papayaplay.com/closers.do',
-        coinName: 'CLC'
+        coinName: 'Points'
       };
       return {EventID: 1216, ServiceID: rServiceInfo.ServiceID, CurHost: location.href, ServiceInfo: rServiceInfo, SubGroup: "ALL"};
     }
@@ -407,11 +407,12 @@
       </div> -->
       <div class="event-info-box">
         <div class="event-info-title">{{ randomEventInfo.EventMainTitle }}</div>
-        <div class="event-info-period">Event Duration : {{randomEventInfo.EventStartDTStr }} ~ {{randomEventInfo.EventFinishDTStr}}
+        <div class="event-info-period">Event Duration : {{randomEventInfo.EventStartDTStr }} - {{randomEventInfo.EventFinishDTStr}}
           <span v-if="randomEventInfo.TimeDifference == 0">(CET)</span>
           <span v-if="randomEventInfo.TimeDifference == 1">(CEST)</span>
           <span v-if="randomEventInfo.TimeDifference == -9">(PST/PDT)</span>
           <span v-if="randomEventInfo.TimeDifference == 6">(SGT)</span>
+          <span v-if="randomEventInfo.TimeDifference == -7">(UTC-7)</span>
         </div>
 
         <div class="timer">
@@ -449,12 +450,12 @@
       <div v-if="beforeSpinPopup === 0" class="popup-message">
         Would you like to spin the The Lucky Wheel?<br />
         <span class="style-yb">
-            <span v-html="randomEventInfo.Price"/>
+            <span v-html="randomEventInfo.Price"></span>
             {{G_ServiceInfo.coinName}}</span> will be deducted.<br/>
       </div>
       <div v-if="beforeSpinPopup === 1" class="popup-message">
         You do not have enough {{G_ServiceInfo.coinName}} to continue.<br />
-        Proceed to purchase more {{G_ServiceInfo.coinName}}?<br />
+        Earn more {{G_ServiceInfo.coinName}} by playing Closers!<br />
       </div>
       <div class="button-wrapper">
         <div class="button-cancel" @click="isInfoPopup = false">CANCEL</div>
@@ -1196,8 +1197,8 @@
 
         if (vm.beforeSpinPopup === 0) {  // enough UWC
           vm.startSpin();
-        } else if (vm.beforeSpinPopup === 1) {   // Not enough UWC
-          window.open(vm.shopUrl);
+        } else if (vm.beforeSpinPopup === 1) {   // Not enough Points
+          // 포인트는 상점에서 살 수 없어 상점 창을 열지 않음 (원본: window.open(vm.shopUrl))
         }
       },
       closeSysErrPopup: function () {
