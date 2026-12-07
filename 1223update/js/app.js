@@ -10,16 +10,16 @@
       playing: false,
       videoMsg: "",
       story: [
-        "The Closers succeeded in driving the Cult out of New Seoul.",
-        "The young Cult Leader and her Taoists fled,",
-        "and the Legion of Gears and the Legion of the Great Plains vanished without a trace.",
-        "But this was only half a victory.",
-        "Soyoung and the Reservoir have been taken. Seo Jisu disappeared along with the Flame King.",
-        "To bring them back, the Closers head for a new battlefield:",
-        "the source of Dimensional Pressure, located in low Earth orbit,",
-        "and the space station nearby — <Whitefang Station>."
+        "The Closers have successfully driven the cult out of New Seoul.",
+        "The young cult leader and her followers have fled,",
+        "while the Order of the Cogwheels and the Order of the Great Plains have vanished without a trace.",
+        "But their victory is only half-won.",
+        "Susan and Suji Jeo have been abducted, while Jisu Seo has disappeared alongside the Flame King.",
+        "To bring them back, the Closers set out for a new battlefield.",
+        "Their destination <White Fang Station>,",
+        "a space station near the source of dimensional pressure in low Earth orbit."
       ],
-      storyQuote: "“Godspeed. May the gods be with you, Closer.”",
+      storyQuote: "“Godspeed. May divine protection be with you, Closer.”",
       missions: [
         { img: I + "mission-siege.webp", name: "Space Siege" },
         { img: I + "mission-domain.webp", name: "Domain of Terror" },
@@ -30,26 +30,26 @@
         { img: I + "boss-mammon.webp", sub: "Flame King", name: "Mammon", side: "right" }
       ],
       showdownInfo: [
-        { label: "Entry Level", value: "Lv 95" },
-        { label: "Recommended Total CP", value: "350M" },
+        { label: "Required Level", value: "Lv 95" },
+        { label: "Recommended TCP", value: "350M" },
         { label: "Party Size", value: "1–4 Players" },
         { label: "Extra Reward", value: "Once daily per character" }
       ],
       materials: [
-        { img: I + "ic-iron-parts.webp", name: "Beast King's Iron-Blood Parts", soft: true },
-        { img: I + "ic-hot-crystal.webp", name: "Flame King's Hot Crystal", soft: true }
+        { img: I + "ic-iron-parts.webp", name: "Beast King's Ironblood Parts", soft: true },
+        { img: I + "ic-hot-crystal.webp", name: "Flame King's Burning Crystal", soft: true }
       ],
       upgrades: [
         {
-          title: "1 Module",
+          title: "1 Module Type",
           steps: [
-            { img: I + "ic-tube-1.webp", name: "Dazzling Tube of Karma" },
-            { img: I + "ic-tube-2.webp", name: "Super: Dazzling Tube of Karma" },
-            { img: I + "ic-tube-3.webp", name: "Extreme: Dazzling Tube of Karma" }
+            { img: I + "ic-tube-1.webp", name: "Dazzling Inferno Tube" },
+            { img: I + "ic-tube-2.webp", name: "Transcendent: Dazzling Inferno Tube" },
+            { img: I + "ic-tube-3.webp", name: "Ultimate: Dazzling Inferno Tube" }
           ]
         },
         {
-          title: "9 Shields",
+          title: "9 Shield Types",
           steps: [
             { img: I + "ic-avatar-1.webp", name: "Prominence Avatar" },
             { img: I + "ic-avatar-2.webp", name: "Super: Prominence Avatar" },
@@ -58,38 +58,38 @@
         }
       ],
       extremes: [
-        { img: I + "extreme-manticore.webp", title: "Extreme Program: Iron-Blooded King Manticore", ticket: "Extreme Program Ticket:", ticketName: "Iron-Blooded King Manticore" },
-        { img: I + "extreme-mammon.webp", title: "Extreme Program: Golden King Mammon", ticket: "Extreme Program Ticket:", ticketName: "Golden King Mammon" }
+        { img: I + "extreme-manticore.webp", title: "Extreme Program: Ironblood King Manticore", ticket: "Extreme Program Entry Ticket:", ticketName: "Ironblood King Manticore" },
+        { img: I + "extreme-mammon.webp", title: "Extreme Program: Golden King Mammon", ticket: "Extreme Program Entry Ticket:", ticketName: "Golden King Mammon" }
       ],
       extremeInfo: [
-        { label: "Entry Level", value: "Lv 95" },
-        { label: "Recommended Total CP", value: "450M" },
+        { label: "Required Level", value: "Lv 95" },
+        { label: "Recommended TCP", value: "450M" },
         { label: "Party Size", value: "1–4 Players" },
         { label: "Extra Reward", value: "Once daily per character" }
       ],
       firstRewards: [
-        { img: I + "ic-ex-d-gear.webp", name: "EX Guaranteed D Component: Gear", qty: "x1" },
-        { img: I + "ic-vaccine.webp", name: "Enhancer Vaccine", qty: "x20" },
-        { img: I + "ic-fuel-lucky.webp", name: "Lucky Enhancer Fuel", qty: "x20" },
-        { img: I + "ic-transfer.webp", name: "Advanced Enhancement Transfer Device (Lv 32)", qty: "x1" }
+        { img: I + "ic-ex-d-gear.webp", name: "EX Guaranteed D Component : Gear", qty: "×1" },
+        { img: I + "ic-vaccine.webp", name: "Gear Booster Fortifier", qty: "×20" },
+        { img: I + "ic-fuel-lucky.webp", name: "Lucky Gear Booster Fuel", qty: "×20" },
+        { img: I + "ic-transfer.webp", name: "Uncommon Enhancement Transfer Device (Level 32)", qty: "×1" }
       ],
       allRewards: [
-        { img: I + "ic-vaccine.webp", name: "Enhancer Vaccine", qty: "x5" },
-        { img: I + "ic-fuel-lucky.webp", name: "Lucky Enhancer Fuel", qty: "x3" },
-        { img: I + "ic-fuel-normal.webp", name: "Standard Enhancer Fuel", qty: "x20" },
-        { img: I + "ic-elixir.webp", name: "Elixir of Transcendence", qty: "x3" }
+        { img: I + "ic-vaccine.webp", name: "Gear Booster Fortifier", qty: "×5" },
+        { img: I + "ic-fuel-lucky.webp", name: "Lucky Gear Booster Fuel", qty: "×3" },
+        { img: I + "ic-fuel-normal.webp", name: "Gear Booster Fuel I", qty: "×20" },
+        { img: I + "ic-elixir.webp", name: "Transcendental Elixir", qty: "×3" }
       ],
       milestones: [
-        { count: 3, img: I + "ic-fuel-normal.webp", name: "Standard Enhancer Fuel", qty: "x10" },
-        { count: 5, img: I + "ic-fuel-normal.webp", name: "Standard Enhancer Fuel", qty: "x10" },
-        { count: 8, img: I + "ic-vaccine.webp", name: "Enhancer Vaccine", qty: "" },
+        { count: 3, img: I + "ic-fuel-normal.webp", name: "Gear Booster Fuel I", qty: "x10" },
+        { count: 5, img: I + "ic-fuel-normal.webp", name: "Gear Booster Fuel I", qty: "x10" },
+        { count: 8, img: I + "ic-vaccine.webp", name: "Gear Booster Fortifier", qty: "" },
         { count: 12, img: I + "ic-ex-c.webp", name: "EX~C Component", qty: "x2" },
         { count: 16, img: I + "ic-ex-c.webp", name: "EX~C Component", qty: "x3" },
         { count: 20, img: I + "ic-lv100-box.webp", name: "Lv 100 Box", qty: "", gold: true }
       ],
       vaccineNotes: [
-        "‘Enhancer Vaccine (Lv 21)’ can only be used when enhancing equipment up to +21.",
-        "You can exchange up to 300 times during the event period."
+        "Gear Booster Fortifier (Level 21) can only be used to enhance gear at +21 or below.",
+        "Up to 300 exchanges can be made during the event period."
       ]
     },
     computed: {
