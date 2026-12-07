@@ -33,8 +33,9 @@
     <stop offset="1" stop-color="#2a0f04"/>
   </linearGradient>
   <linearGradient id="tag" x1="0" x2="1">
-    <stop offset="0" stop-color="#5b2fe0"/>
-    <stop offset="1" stop-color="#2a6cff"/>
+    <stop offset="0" stop-color="#9e0f24"/>
+    <stop offset=".5" stop-color="#e3263c"/>
+    <stop offset="1" stop-color="#9e0f24"/>
   </linearGradient>
   <filter id="og" x="-20%" y="-50%" width="140%" height="200%">
     <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/>
@@ -63,9 +64,7 @@
   <path d="M-86 -12 H82 L90 0 L82 12 H-86 L-94 0 Z" fill="url(#tag)" stroke="#f3cf7a" stroke-width="1.2"/>
   <text x="2" y="5.5" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="6" fill="#ffffff">CHRISTMAS</text>
 </g>
-<g fill="#ffe9a8" filter="url(#sg)">
-  <path d="M186 22 l3 -4 l3 4 l-3 4 z"/><path d="M403 22 l3 -4 l3 4 l-3 4 z"/>
-</g>
+<g id="xmas"></g>
 
 <!-- LUCKY WHEEL : 두께(뒷면) + 앞면 + 하이라이트 -->
 <g transform="translate(297.5 104) skewX(-9)">
@@ -88,4 +87,12 @@
 <linearGradient id="bl" x1="150" x2="445" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f3cf7a" stop-opacity="0"/><stop offset=".5" stop-color="#f3cf7a"/><stop offset="1" stop-color="#f3cf7a" stop-opacity="0"/></linearGradient><path d="M150 128 H445" stroke="url(#bl)" stroke-width="1.5"/>
 <path d="M297.5 124 l4 4 l-4 4 l-4 -4 z" fill="#ffe9a8"/>
 </svg>
+<script src="tools/xmas_lib.js"></script>
+<script>
+// CHRISTMAS 태그(x 203~392, y 10~34) 위 눈 + 양끝 호랑가시 + 눈결정
+document.getElementById('xmas').outerHTML = DEFS +
+  '<clipPath id="capc"><rect x="190" y="0" width="215" height="14.5"/></clipPath><g clip-path="url(#capc)">' + snowCap(206, 389, 8, 11.5, .4) + '</g>' +
+  holly(203, 24, .42, false) + holly(392, 24, .42, true) +
+  flake(160, 22, .55, .75) + flake(435, 22, .55, .75) + sparkle(300, 7, 2.6);
+</script>
 </body></html>

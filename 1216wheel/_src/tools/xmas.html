@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}svg{display:block}</style>
+</head><body><div id="root"></div>
+<script src="xmas_lib.js"></script>
+<script>
+// 크리스마스 덧입힘 레이어 (투명 PNG) — build_xmas.py 가 원본(_src/base_*) 위에 합성
+// 사용: xmas.html#btn | #snow
+var MODE = location.hash.slice(1);
+function svg(w, h, inner) { document.getElementById('root').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' + DEFS + inner + '</svg>'; }
+if (MODE === 'btn') {
+  // 246x246 버튼 바깥 링(r≈116) 위쪽에 눈 + 왼쪽 위 호랑가시
+  var cx = 123, cy = 123, i, n = 60, a0 = -60, a1 = 60, P = [];
+  for (i = 0; i <= n; i++) { var a = (a0 + (a1 - a0) * i / n) * Math.PI / 180, e = Math.min(i, n - i) / n;
+    var r = 121 - (e < .1 ? (.1 - e) * 60 : 0) - rnd() * 1.5; P.push([cx + r * Math.sin(a), cy - r * Math.cos(a)]); }
+  for (i = n; i >= 0; i--) { var b = (a0 + (a1 - a0) * i / n) * Math.PI / 180, e3 = Math.min(i, n - i) / n;
+    var r2 = 110 + 2 * Math.sin(i * .9) + (e3 < .1 ? (.1 - e3) * 50 : 0) - (i % 8 === 3 && e3 > .12 ? 5 + rnd() * 3 : 0);
+    P.push([cx + r2 * Math.sin(b), cy - r2 * Math.cos(b)]); }
+  var d = 'M' + f(P[0][0]) + ',' + f(P[0][1]);
+  for (i = 1; i < P.length; i++) d += ' Q' + f(P[i - 1][0]) + ',' + f(P[i - 1][1]) + ' ' + f((P[i - 1][0] + P[i][0]) / 2) + ',' + f((P[i - 1][1] + P[i][1]) / 2);
+  svg(246, 246, '<path d="' + d + ' Z" fill="url(#snowG)" stroke="#aac4de" stroke-width=".8" filter="url(#sh)"/>' +
+    holly(40, 44, .5, false) + sparkle(194, 34, 3.4));
+} else if (MODE === 'snow') {
+  // 1920x1080: 내리는 눈 + 아래 눈 쌓인 바닥 + 양끝 전나무 실루엣
+  var s = '<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8e4ff" stop-opacity="0"/><stop offset=".55" stop-color="#d9d2ff" stop-opacity=".22"/><stop offset="1" stop-color="#f4f1ff" stop-opacity=".42"/></linearGradient>' +
+    '<linearGradient id="pine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1872"/><stop offset="1" stop-color="#120838"/></linearGradient>';
+  function tree(x, base, h) { var w = h * .42, t = '', k;
+    for (k = 0; k < 4; k++) { var y0 = base - h + k * h * .2, y1 = y0 + h * .38, ww = w * (.45 + k * .2);
+      t += '<path d="M' + f(x) + ',' + f(y0) + ' L' + f(x + ww) + ',' + f(y1) + ' L' + f(x - ww) + ',' + f(y1) + ' Z" fill="url(#pine)"/>';
+      t += '<path d="M' + f(x - ww * .8) + ',' + f(y1 - 2) + ' Q' + f(x) + ',' + f(y1 - 14) + ' ' + f(x + ww * .8) + ',' + f(y1 - 2) + '" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/>'; }
+    return t + '<rect x="' + f(x - 6) + '" y="' + f(base - 4) + '" width="12" height="24" fill="#0e0630" opacity=".8"/>'; }
+  s += tree(70, 1010, 330) + tree(230, 1040, 240) + tree(1850, 1010, 330) + tree(1690, 1040, 240);
+  s += '<rect x="0" y="880" width="1920" height="200" fill="url(#gnd)"/>';
+  // 눈 언덕
+  s += '<path d="M0,1080 L0,985 Q240,930 520,975 Q760,1010 960,990 Q1180,968 1400,985 Q1680,1008 1920,960 L1920,1080 Z" fill="#ece8ff" opacity=".28" filter="url(#soft2)"/>';
+  s += '<path d="M0,1080 L0,1020 Q300,985 640,1018 Q960,1045 1280,1020 Q1620,992 1920,1012 L1920,1080 Z" fill="#f6f4ff" opacity=".42" filter="url(#soft)"/>';
+  var k;
+  for (k = 0; k < 380; k++) { var x = rnd() * 1920, y = rnd() * 1080, rr = .8 + Math.pow(rnd(), 3) * 4.2, op = .3 + rnd() * .55;
+    s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(rr) + '" fill="#fff" opacity="' + f(op) + '"' + (rr > 3.4 ? ' filter="url(#soft)"' : '') + '/>'; }
+  for (k = 0; k < 22; k++) s += '<circle cx="' + f(rnd() * 1920) + '" cy="' + f(rnd() * 1080) + '" r="' + f(6 + rnd() * 7) + '" fill="#fff" opacity="' + f(.2 + rnd() * .25) + '" filter="url(#soft2)"/>';
+  for (k = 0; k < 18; k++) s += flake(f(rnd() * 1920), f(rnd() * 800), (.8 + rnd() * 1.2).toFixed(2), (.18 + rnd() * .2).toFixed(2));
+  svg(1920, 1080, s);
+}
+</script></body></html>
