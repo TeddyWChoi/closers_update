@@ -74,40 +74,24 @@ em { font-style: normal; color: #8fd0ff; }
 /* ===== HERO ===== */
 .wp-hero { text-align: center; }
 .wp-title {
-  position: relative;
-  display: inline-block;
+  margin: 0 auto;
+  max-width: 1040px;
   font-family: "Exo 2", sans-serif;
   font-weight: 900;
-  font-style: italic;
-  font-size: clamp(40px, 8.2vw, 104px);
   line-height: .95;
-  letter-spacing: .01em;
+}
+.wp-title-sub {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: clamp(9px, 1.64vw, 21px); font-weight: 700;
+  letter-spacing: .5em;
+  text-indent: .5em;
   background: linear-gradient(180deg, #ffffff 0%, #e3ecff 38%, #9fb3dc 62%, #e9f0ff 100%);
   -webkit-background-clip: text; background-clip: text;
   color: transparent;
   filter: drop-shadow(0 4px 14px rgba(110, 150, 230, .45)) drop-shadow(0 1px 0 rgba(20, 30, 70, .9));
 }
-.wp-title-sub {
-  display: block;
-  margin-bottom: .25em;
-  font-size: .2em; font-style: normal; font-weight: 700;
-  letter-spacing: .5em;
-  text-indent: .5em;
-  background: inherit; -webkit-background-clip: text; background-clip: text;
-}
-@media (prefers-reduced-motion: no-preference) {
-  /* 원본처럼 은빛이 왼쪽→오른쪽으로 한 번 지나감 */
-  .wp-title::after {
-    content: attr(data-text);
-    position: absolute; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(110deg, transparent 41%, rgba(186,209,248,.5) 48%, #fff 50%, rgba(186,209,248,.5) 52%, transparent 59%) right center / 260% 100% no-repeat;
-    -webkit-background-clip: text; background-clip: text;
-    color: transparent;
-    animation: wp-sweep 900ms ease-in-out 180ms both;
-    pointer-events: none;
-  }
-}
-@keyframes wp-sweep { from { background-position: right center; } to { background-position: left center; } }
+.wp-title-img { width: 100%; margin: 0 auto; }
 
 .wp-update {
   display: flex; align-items: center; justify-content: center; gap: 28px;
