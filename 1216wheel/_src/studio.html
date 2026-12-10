@@ -126,22 +126,22 @@ function box() { svg(53, 44, DEFS + '<path d="M7 1H46L52 7V37L46 43H7L1 37V7Z" f
 function ico() { svg(23, 20, DEFS + '<circle cx="11.5" cy="10" r="8.5" fill="#1d0e5c" stroke="url(#gold)" stroke-width="2"/><path d="M11.5 5V10L15 12.5" stroke="#ffd978" stroke-width="1.8" fill="none" stroke-linecap="round"/>'); }
 
 /* ---------- 아이템 218x96 ---------- */
-var ITEMS = {
-  item1: ['ic-fuel-normal', 'STANDARD', 'FUEL'],
-  item2: ['ic-lv100-box', 'LV 100', 'BOX', 1],
-  item3: ['ic-vaccine', 'ENHANCER', 'VACCINE'],
-  item4: ['ic-fuel-lucky', 'LUCKY', 'FUEL'],
-  item5: ['ic-ex-c', 'EX~C', 'COMPONENT'],
-  item6: ['ic-tube-brilliant', 'BRILLIANT', 'TUBE', 1],
-  item7: ['ic-ex-d-gear', 'EX-D', 'GEAR', 1],
-  item8: ['ic-elixir', 'ELIXIR', ''],
-  item9: ['ic-transfer', 'TRANSFER', 'DEVICE'],
-  item10: ['ic-hot-crystal', 'HOT', 'CRYSTAL']
+var ITEMS = {  // 12/10 확정 보상 (피그잼 1748:3142 2차) — S 1·4·8칸
+  item1: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/s1_1.png'],
+  item2: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/b1_1.png'],
+  item3: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/a1_1.png'],
+  item4: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/s2_1.png'],
+  item5: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/a2_1.png'],
+  item6: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/b2_1.png'],
+  item7: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/a3_1.png'],
+  item8: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/s3_1.png'],
+  item9: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/b3_1.png'],
+  item10: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/a4_1.png']
 };
 function item(k) {
   var it = ITEMS[k], fill = it[3] ? 'url(#goldT)' : '#ffffff';
   var s = DEFS + '<circle cx="50" cy="48" r="44" fill="#8a5cff" opacity=".22" filter="url(#glowB)"/>' +
-    '<image href="file://' + ICON + it[0] + '.webp" x="8" y="6" width="84" height="84" preserveAspectRatio="xMidYMid meet"/>';
+    '<image href="file://' + (it[0].charAt(0) === '/' ? it[0] : ICON + it[0] + '.webp') + '" x="8" y="6" width="84" height="84" preserveAspectRatio="xMidYMid meet"/>';
   var y1 = it[2] ? 44 : 58;
   s += '<g filter="url(#shadow)"><text x="100" y="' + y1 + '" font-size="' + (it[1].length > 7 ? 18 : 22) + '" font-weight="800" font-style="italic" fill="' + fill + '" stroke="#12073a" stroke-width="3" paint-order="stroke">' + it[1] + '</text>';
   if (it[2]) s += '<text x="100" y="70" font-size="' + (it[2].length > 8 ? 17 : 22) + '" font-weight="800" font-style="italic" fill="' + fill + '" stroke="#12073a" stroke-width="3" paint-order="stroke">' + it[2] + '</text>';
@@ -220,13 +220,13 @@ function board() {
   s += '<circle cx="277" cy="277" r="104" fill="#0a0426" stroke="url(#gold)" stroke-width="2.5"/>';
   svg(554, 554, s);
 }
-var RARE = { item2: 1, item6: 1, item7: 1 };
+var RARE = { item1: 1, item4: 1, item8: 1 };
 function item(k) {
   var it = ITEMS[k], rare = RARE[k];
   var s = DEFS + '<radialGradient id="ig" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + (rare ? '#ffd978' : '#9b7bff') + '" stop-opacity="' + (rare ? .6 : .45) + '"/><stop offset="1" stop-color="' + (rare ? '#ffd978' : '#9b7bff') + '" stop-opacity="0"/></radialGradient>' +
     '<circle cx="109" cy="48" r="48" fill="url(#ig)"/>' +
     '<clipPath id="ic"><rect x="71" y="10" width="76" height="76" rx="14"/></clipPath>' +
-    '<image href="file://' + ICON + it[0] + '.webp" x="71" y="10" width="76" height="76" clip-path="url(#ic)" preserveAspectRatio="xMidYMid meet"/>' +
+    '<image href="file://' + (it[0].charAt(0) === '/' ? it[0] : ICON + it[0] + '.webp') + '" x="71" y="10" width="76" height="76" clip-path="url(#ic)" preserveAspectRatio="xMidYMid meet"/>' +
     '<rect x="71" y="10" width="76" height="76" rx="14" fill="none" stroke="' + (rare ? 'url(#gold)' : '#b9a4ff') + '" stroke-opacity="' + (rare ? 1 : .55) + '" stroke-width="' + (rare ? 2 : 1.2) + '"/>';
   svg(218, 96, s);
 }

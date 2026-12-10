@@ -8,7 +8,7 @@ window.CLS_WHEEL_MOCK = {
   preview: {
     login: true,          // false = 로그아웃 상태 화면 (주소 뒤 ?login=0 으로도 가능)
     userID: "CLOSER_TEST",
-    balance: 24,          // 보유 이벤트 포인트(P)
+    balance: 1000,        // 보유 CLC
     freeSpin: true,       // 오늘 무료 1회 남음
     startNow: true        // 시작일 전이라도 카운트다운이 돌도록 시작 시각을 지금으로 간주
   },
@@ -20,12 +20,12 @@ window.CLS_WHEEL_MOCK = {
     EventMessage: "Christmas Lucky Wheel",
     FreePerDay: 1,
     LimitPerDay: 20,
-    Price: 10,                               // 10 P = 1회 (CLC 아님)
+    Price: 50,                               // 1회 CLC 가격 — 가안(원본 템플릿 기본값), 사업팀 확정 필요
     EventStartDT: "2026-12-16 08:00:00.0",   // CET 입력 (= 12/16 00:00 UTC-7)
-    EventFinishDT: "2026-12-28 07:59:59.0",  // CET 입력 (= 12/27 23:59:59 UTC-7, 잔여 포인트 사용 종료)
+    EventFinishDT: "2026-12-26 07:59:59.0",  // CET 입력 (= 12/25 23:59:59 UTC-7)
     EventStartDTStr: "Dec 16, 2026",
-    EventFinishDTStr: "Dec 25, 2026",
-    TimeDifference: -7,                      // (UTC-7) 표기
+    EventFinishDTStr: "Dec 25, 2026 (UTC-7)",   // 템플릿 표기 시간대에 UTC-7 이 없어 문자열에 포함
+    TimeDifference: -7,                      // 템플릿 라벨(CET·PST 등) 미표시
     EventTempletType: "SPIN_DFT3",
     EventMainTitle: "DAILY SUPPLY AND CHANCE TO WIN GRAND PRIZE",
     EventSubTitle: "Daily Free Spin",
@@ -39,21 +39,21 @@ window.CLS_WHEEL_MOCK = {
     ButtonBackgroundImageURL: "images/wheel_board.png",  // 554x554 (10칸)
     ButtonDetailImageURL: "",
 
-    EventSignText: "Try Your Luck today!",
+    EventSignText: "Spin to unwrap a Christmas gift!",
     EventSignLoginText: "Please Log-in for participate.",
-    EventSignTryText: "Try Your Luck today!",
+    EventSignTryText: "Spin to unwrap a Christmas gift!",
     EventSignSpinngInText: "-----SPINNING-----",
-    EventSignFreeText: "Try Your Luck today!",
+    EventSignFreeText: "Spin to unwrap a Christmas gift!",
     EventSignSoldOutText: "Please come back tomorrow again.",
 
     ButtonFreeImageURL: "images/wheel_btn1.png",      // 246x246 무료
     ButtonLoginImageURL: "images/wheel_btn2.png",     // 로그인 필요
     ButtonSpinngInImageURL: "images/wheel_btn3.png",  // 회전 중
-    ButtonImageURL: "images/wheel_btn4.png",          // 유료 (10 P)
+    ButtonImageURL: "images/wheel_btn4.png",          // 유료 (50 CLC)
     ButtonTryImageURL: "images/wheel_btn4.png",
     ButtonSoldOutImageURL: "images/wheel_btn5.png",   // 오늘 횟수 소진
 
-    ContentsMain: "<div style=\" text-align:center;\">\nSpin the wheel to claim prizes.<br>\nOne Free Spin every day, and each additional spin costs <B>10 Points</B>.<br>\n</div>\n<br>\n<div style=\" background-color: rgba(255, 255, 255, 0.2); text-align:center; border-radius:10px; padding:10px 0;\">\n<B>How to earn Points</B><br>\n· Log in to the game: 2 P per day<br>\n· Play time: 5 P per 30 minutes (up to 3 hours per day)<br>\n· Contribution: 1 P per 30 Contribution (no daily limit)<br>\n· Spend CLC in the in-game shop: 1 P per 50 CLC<br>\n</div>\n<br>\n<div style=\" background-color: rgba(255, 255, 255, 0.2); text-align:center; border-radius:10px;\">\nYou can spin the wheel upto 20 times per day.</BR>\nAll rewards will be directly injected to your post box with only 30 day of storage time.</BR>\nPlease make sure you receive and activate them before they expire.</BR>\nRemaining points can be used until December 27, 2026, but new points can only be earned until December 25 (UTC-7).</BR>\n<div>",
+    ContentsMain: "<div style=\" text-align:center;\">\nSpin the wheel to unwrap a Christmas gift!<br>\nOne Free Spin every day, and each additional spin costs <B>50 CLC</B>.<br>\n</div>\n<br>\n<div style=\" background-color: rgba(255, 255, 255, 0.2); text-align:center; border-radius:10px; padding:10px 0;\">\n<B>Rewards</B><br>\n<B style=\"color:#ffd978\">S</B> Unique Accessory Selectable Box ×1 · SS Guaranteed D Component : Costume ×1 · +18 Gear Booster ×1<br>\n<B style=\"color:#7fe8ff\">A</B> Omega Equalizer ×4 · Costume Fusion Fiber ×1 · Chip Protector ×2 · Worn Fragment of the Black Book ×3<br>\n<B>B</B> Gear Booster Fuel ×4 · Perfect PNA Evolution Kit ×3 · Resurrection Capsule (5-pack) ×1<br>\n</div>\n<br>\n<div style=\" background-color: rgba(255, 255, 255, 0.2); text-align:center; border-radius:10px;\">\nYou can spin the wheel upto 20 times per day.</BR>\nAll rewards will be directly injected to your post box with only 30 day of storage time.</BR>\nPlease make sure you receive and activate them before they expire.</BR>\n<div>",
     ContentsSub: "",
     LinkItemDetailURL: "",
     Enabled: true,
@@ -61,16 +61,17 @@ window.CLS_WHEEL_MOCK = {
   }],
 
   // 휠 칸 순서 = 배열 순서 (위 12시 오른쪽부터 시계방향). Rate = 상대 확률 가중치.
+  // 12/10 확정 보상 10종 (피그잼 1748:3142 2차). 확률(Rate)은 가안: S 5 / A 100 / B 195 (합 1000)
   RandomEventItemInfo: [
-    { Sort: 1,  EventItemCode: "CLS001", EventItemName: "Standard Enhancer Fuel",   EventItemCount: 10, EventItemExpiry: 1, EventItemRate: 150, ItemImageURL: "images/items/d1.png",  ContentsMain: "Enhancement material" },
-    { Sort: 2,  EventItemCode: "CLS002", EventItemName: "Lv 100 Box",               EventItemCount: 1,  EventItemExpiry: 1, EventItemRate: 2,   ItemImageURL: "images/items/d2.png",  ContentsMain: "Grand Prize" },
-    { Sort: 3,  EventItemCode: "CLS003", EventItemName: "Enhancer Vaccine",         EventItemCount: 5,  EventItemExpiry: 1, EventItemRate: 128, ItemImageURL: "images/items/d3.png",  ContentsMain: "Enhancement material" },
-    { Sort: 4,  EventItemCode: "CLS004", EventItemName: "Lucky Enhancer Fuel",      EventItemCount: 3,  EventItemExpiry: 1, EventItemRate: 180, ItemImageURL: "images/items/d4.png",  ContentsMain: "Enhancement material" },
-    { Sort: 5,  EventItemCode: "CLS005", EventItemName: "EX~C Component",           EventItemCount: 1,  EventItemExpiry: 1, EventItemRate: 165, ItemImageURL: "images/items/d5.png",  ContentsMain: "Component" },
-    { Sort: 6,  EventItemCode: "CLS006", EventItemName: "Brilliant Tube of Karma",  EventItemCount: 1,  EventItemExpiry: 1, EventItemRate: 7,   ItemImageURL: "images/items/d6.png",  ContentsMain: "Rare Prize" },
-    { Sort: 7,  EventItemCode: "CLS007", EventItemName: "EX Guaranteed D Component: Gear", EventItemCount: 1, EventItemExpiry: 1, EventItemRate: 15, ItemImageURL: "images/items/d7.png", ContentsMain: "Rare Prize" },
-    { Sort: 8,  EventItemCode: "CLS008", EventItemName: "Elixir of Transcendence",  EventItemCount: 1,  EventItemExpiry: 1, EventItemRate: 83,  ItemImageURL: "images/items/d8.png",  ContentsMain: "Consumable" },
-    { Sort: 9,  EventItemCode: "CLS009", EventItemName: "Advanced Enhancement Transfer Device (Lv 32)", EventItemCount: 1, EventItemExpiry: 1, EventItemRate: 100, ItemImageURL: "images/items/d9.png", ContentsMain: "Consumable" },
-    { Sort: 10, EventItemCode: "CLS010", EventItemName: "Flame King's Hot Crystal", EventItemCount: 1,  EventItemExpiry: 1, EventItemRate: 170, ItemImageURL: "images/items/d10.png", ContentsMain: "Material" }
+    { Sort: 1, EventItemCode: "CLS_S1", EventItemName: "Unique Accessory Selectable Box", EventItemCount: 1, EventItemExpiry: 1, EventItemRate: 5, ItemImageURL: "images/items/d1.png", ContentsMain: "S Tier" },
+    { Sort: 2, EventItemCode: "CLS_B1", EventItemName: "Gear Booster Fuel", EventItemCount: 4, EventItemExpiry: 1, EventItemRate: 195, ItemImageURL: "images/items/d2.png", ContentsMain: "B Tier" },
+    { Sort: 3, EventItemCode: "CLS_A1", EventItemName: "Omega Equalizer", EventItemCount: 4, EventItemExpiry: 1, EventItemRate: 100, ItemImageURL: "images/items/d3.png", ContentsMain: "A Tier" },
+    { Sort: 4, EventItemCode: "CLS_S2", EventItemName: "SS Guaranteed D Component : Costume", EventItemCount: 1, EventItemExpiry: 1, EventItemRate: 5, ItemImageURL: "images/items/d4.png", ContentsMain: "S Tier" },
+    { Sort: 5, EventItemCode: "CLS_A2", EventItemName: "Costume Fusion Fiber", EventItemCount: 1, EventItemExpiry: 1, EventItemRate: 100, ItemImageURL: "images/items/d5.png", ContentsMain: "A Tier" },
+    { Sort: 6, EventItemCode: "CLS_B2", EventItemName: "Perfect PNA Evolution Kit", EventItemCount: 3, EventItemExpiry: 1, EventItemRate: 195, ItemImageURL: "images/items/d6.png", ContentsMain: "B Tier" },
+    { Sort: 7, EventItemCode: "CLS_A3", EventItemName: "Chip Protector", EventItemCount: 2, EventItemExpiry: 1, EventItemRate: 100, ItemImageURL: "images/items/d7.png", ContentsMain: "A Tier" },
+    { Sort: 8, EventItemCode: "CLS_S3", EventItemName: "+18 Gear Booster", EventItemCount: 1, EventItemExpiry: 1, EventItemRate: 5, ItemImageURL: "images/items/d8.png", ContentsMain: "S Tier" },
+    { Sort: 9, EventItemCode: "CLS_B3", EventItemName: "Resurrection Capsule (5-pack)", EventItemCount: 1, EventItemExpiry: 1, EventItemRate: 195, ItemImageURL: "images/items/d9.png", ContentsMain: "B Tier" },
+    { Sort: 10, EventItemCode: "CLS_A4", EventItemName: "Worn Fragment of the Black Book", EventItemCount: 3, EventItemExpiry: 1, EventItemRate: 100, ItemImageURL: "images/items/d10.png", ContentsMain: "A Tier" }
   ]
 };
