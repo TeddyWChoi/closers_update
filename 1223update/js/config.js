@@ -3,6 +3,12 @@ window.CLS_CONFIG = {
   // 헤더 로고·Home 버튼 링크 (클로저스 글로벌)
   homeUrl: "https://closers.papayaplay.com/closers.do",
 
+  // 왼쪽 탭 메뉴 링크 (두 페이지가 서로 오가는 탭. 실서버 주소가 정해지면 양쪽 config.js 모두 교체)
+  sideNav: {
+    whiteFang: "../1223update/index.html",
+    voidUniverse: "../0106update/index.html"
+  },
+
   // 업데이트 날짜 (히어로 아래 한 줄)
   updateDate: "DECEMBER 22, 2026 UPDATE",
 

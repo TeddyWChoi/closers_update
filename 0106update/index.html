@@ -13,9 +13,20 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Pretendard/Pretendard.css">
   <link rel="stylesheet" href="css/style.css?v=20261203i">
+  <link rel="stylesheet" href="css/side-nav.css?v=20261211a">
 </head>
 <body>
-  <!-- 상단 바: 로고 + Home (사이드 메뉴 없음) -->
+  <!-- 왼쪽 탭 메뉴: 화이트팽 스테이션 ↔ 보이드 더 유니버스 (링크는 js/config.js 의 sideNav) -->
+  <nav class="nav-left open" id="navLeft" aria-label="Closers updates">
+    <a class="nav-left-logo" id="navLeftLogo" href="https://closers.papayaplay.com/closers.do"><img src="images/nav-logo.png" width="150" height="55" alt="CLOSERS"></a>
+    <div class="nav-left-tabs">
+      <a class="nav-left-tab" id="navTabWhite" href="../1223update/index.html"><span>White Fang Station</span><img src="images/nav-tab-white.png" width="130" height="104" alt=""></a>
+      <a class="nav-left-tab is-current" aria-current="page" id="navTabVoid" href="../0106update/index.html"><span>Void the Universe</span><img src="images/nav-tab-void.png" width="130" height="104" alt=""></a>
+    </div>
+    <button type="button" class="nav-left-toggle" id="navLeftToggle" aria-label="Toggle menu" aria-expanded="true"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- 상단 바: 로고 + Home -->
   <nav class="nav-top">
     <a class="nav-logo" id="navLogo" href="https://closers.papayaplay.com/closers.do"><img src="images/nav-logo.png" width="150" height="55" alt="CLOSERS"></a>
     <a class="nav-home" id="navHome" href="https://closers.papayaplay.com/closers.do">
@@ -349,10 +360,17 @@
   </main>
 
   <script src="js/vendor/vue.min.js"></script>
-  <script src="js/config.js?v=20261203i"></script>
+  <script src="js/config.js?v=20261211a"></script>
   <script>
     document.getElementById("navLogo").href = CLS_CONFIG.homeUrl;
     document.getElementById("navHome").href = CLS_CONFIG.homeUrl;
+    document.getElementById("navLeftLogo").href = CLS_CONFIG.homeUrl;
+    document.getElementById("navTabWhite").href = CLS_CONFIG.sideNav.whiteFang;
+    document.getElementById("navTabVoid").href = CLS_CONFIG.sideNav.voidUniverse;
+    document.getElementById("navLeftToggle").addEventListener("click", function () {
+      var open = document.getElementById("navLeft").classList.toggle("open");
+      this.setAttribute("aria-expanded", open);
+    });
   </script>
   <script src="js/app.js?v=20261203i"></script>
 </body>

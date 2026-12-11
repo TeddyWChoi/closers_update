@@ -1,0 +1,41 @@
+/* 왼쪽 탭 메뉴 (한국판 nav-left 와 같은 크기·동작, 로그인·다운로드·SNS 는 뺌) */
+.nav-left {
+  position: fixed; top: 0; left: -130px; z-index: 1000;
+  width: 130px; height: 100%;
+  display: flex; flex-direction: column; align-items: center;
+  background: #333;
+  font-family: Pretendard, sans-serif;
+  transition: transform .3s;
+}
+.nav-left.open { transform: translateX(100%); }
+.nav-left img { display: block; max-width: 100%; margin: 0; }
+.nav-left .nav-left-logo { display: flex; align-items: center; justify-content: center; width: 100%; height: 70px; }
+.nav-left .nav-left-logo img { width: 110px; height: auto; }
+.nav-left .nav-left-tabs { width: 100%; height: calc(100% - 70px); overflow-y: auto; scrollbar-width: none; }
+.nav-left .nav-left-tabs::-webkit-scrollbar { display: none; }
+.nav-left .nav-left-tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  width: 130px; height: 143px;
+  border-top: 2px solid #676767;
+  color: #fff; font-size: 14px; font-weight: 600; text-align: center; text-decoration: none;
+  opacity: .5; transition: opacity .3s;
+}
+.nav-left .nav-left-tab:hover,
+.nav-left .nav-left-tab.is-current { opacity: 1; }
+.nav-left .nav-left-tab span { padding: 0 4px; line-height: 1.3; }
+.nav-left .nav-left-tab img { width: 130px; height: 104px; }
+.nav-left .nav-left-toggle {
+  position: absolute; top: 0; right: -50px;
+  width: 50px; height: 50px; padding: 0; border: 0;
+  background: #333; cursor: pointer;
+}
+.nav-left .nav-left-toggle span {
+  position: absolute; left: 50%; top: 50%;
+  width: 20px; height: 2px; border-radius: 1px; background: #fbff00;
+  transform: translate(-50%, -50%); transition: 1s;
+}
+.nav-left .nav-left-toggle span:nth-child(1) { transform: translate(-50%, calc(-50% + 5px)); }
+.nav-left .nav-left-toggle span:nth-child(3) { transform: translate(-50%, calc(-50% - 5px)); }
+.nav-left.open .nav-left-toggle span:nth-child(1) { transform: translate(-50%, -50%) rotate(-135deg); }
+.nav-left.open .nav-left-toggle span:nth-child(2) { width: 0; }
+.nav-left.open .nav-left-toggle span:nth-child(3) { transform: translate(-50%, -50%) rotate(135deg); }
