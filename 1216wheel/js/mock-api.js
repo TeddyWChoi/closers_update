@@ -13,7 +13,9 @@
   window.userid = P.login ? P.userID : "";
 
   var info = M.RandomEventInfo[0];
-  var state = { balance: P.balance, free: P.freeSpin ? 0 : 1, count: 0 };
+  // 무료 횟수(FreePerDay)만큼 FreeParticipation=0 을 내려줌. ParticipationCount 는 무료 포함으로 가정(플랫폼 확인 필요)
+  var state = { balance: P.balance, freeUsed: P.freeSpin ? 0 : info.FreePerDay, count: 0 };
+  function freeFlag() { return state.freeUsed < info.FreePerDay ? 0 : 1; }
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function nowStr() {
@@ -38,10 +40,10 @@
       return { ResultCode: OK, RandomEventInfo: [info], RandomEventItemInfo: M.RandomEventItemInfo, ServerTime: [{ ServerTime: nowStr() }] };
     },
     "Service.Event.ext_GetRandomEventResult": function () {
-      return { ResultCode: OK, Attendance: [{ Balance: state.balance, FreeParticipation: state.free, ParticipationCount: state.count }] };
+      return { ResultCode: OK, Attendance: [{ Balance: state.balance, FreeParticipation: freeFlag(), ParticipationCount: state.count }] };
     },
     "Service.Event.ext_SetRandomEventUser": function () {
-      if (state.free === 0) state.free = 1;
+      if (freeFlag() === 0) { state.freeUsed += 1; state.count += 1; }
       else {
         if (state.count >= info.LimitPerDay) return err("30020", "Daily limit reached.");
         if (state.balance < info.Price) return err("30030", "Not enough balance.");

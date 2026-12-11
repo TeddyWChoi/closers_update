@@ -18,9 +18,9 @@ window.CLS_WHEEL_MOCK = {
     ServiceID: 0,
     EventName: "Christmas Lucky Wheel",
     EventMessage: "Christmas Lucky Wheel",
-    FreePerDay: 1,
-    LimitPerDay: 20,
-    Price: 50,                               // 1회 CLC 가격 — 가안(원본 템플릿 기본값), 사업팀 확정 필요
+    FreePerDay: 3,                           // 일일 무료 3회 (사업팀 12/11 요청, 어드민 옵션)
+    LimitPerDay: 3,                          // 일일 최대 3회 = 무료 횟수와 동일
+    Price: 50,                               // 무료 전용이라 화면에서 쓰이지 않음 (CLC 결제 버튼·확인창 막음)
     EventStartDT: "2026-12-16 08:00:00.0",   // CET 입력 (= 12/16 00:00 UTC-7)
     EventFinishDT: "2026-12-26 07:59:59.0",  // CET 입력 (= 12/25 23:59:59 UTC-7)
     EventStartDTStr: "Dec 16, 2026",
@@ -53,7 +53,7 @@ window.CLS_WHEEL_MOCK = {
     ButtonTryImageURL: "images/wheel_btn4.png",
     ButtonSoldOutImageURL: "images/wheel_btn5.png",   // 오늘 횟수 소진
 
-    ContentsMain: "<div style=\" text-align:center;\">\nSpin the wheel to unwrap a Christmas gift!<br>\nOne Free Spin every day, and each additional spin costs <B>50 CLC</B>.<br>\n</div>\n<br>\n<div style=\" background-color: rgba(255, 255, 255, 0.2); text-align:center; border-radius:10px; padding:10px 0;\">\n<B>Rewards</B><br>\n<B style=\"color:#ffd978\">S</B> Unique Accessory Selectable Box ×1 · SS Guaranteed D Component : Costume ×1 · +18 Gear Booster ×1<br>\n<B style=\"color:#7fe8ff\">A</B> Omega Equalizer ×4 · Costume Fusion Fiber ×1 · Chip Protector ×2 · Worn Fragment of the Black Book ×3<br>\n<B>B</B> Gear Booster Fuel ×4 · Perfect PNA Evolution Kit ×3 · Resurrection Capsule (5-pack) ×1<br>\n</div>\n<br>\n<div style=\" background-color: rgba(255, 255, 255, 0.2); text-align:center; border-radius:10px;\">\nYou can spin the wheel upto 20 times per day.</BR>\nAll rewards will be directly injected to your post box with only 30 day of storage time.</BR>\nPlease make sure you receive and activate them before they expire.</BR>\n<div>",
+    ContentsMain: "<div style=\" text-align:center;\">\nSpin the wheel to unwrap a Christmas gift!<br>\nYou get <B>3 Free Spins</B> every day.<br>\n</div>\n<br>\n<div style=\" background-color: rgba(255, 255, 255, 0.2); text-align:center; border-radius:10px; padding:10px 0;\">\n<B>Rewards</B><br>\n<B style=\"color:#ffd978\">S</B> Unique Accessory Selectable Box ×1 · SS Guaranteed D Component : Costume ×1 · +18 Gear Booster ×1<br>\n<B style=\"color:#7fe8ff\">A</B> Omega Equalizer ×4 · Costume Fusion Fiber ×1 · Chip Protector ×2 · Worn Fragment of the Black Book ×3<br>\n<B>B</B> Gear Booster Fuel ×4 · Perfect PNA Evolution Kit ×3 · Resurrection Capsule (5-pack) ×1<br>\n</div>\n<br>\n<div style=\" background-color: rgba(255, 255, 255, 0.2); text-align:center; border-radius:10px;\">\nYou can spin the wheel up to 3 times per day.</BR>\nAll rewards will be directly injected to your post box with only 30 day of storage time.</BR>\nPlease make sure you receive and activate them before they expire.</BR>\n<div>",
     ContentsSub: "",
     LinkItemDetailURL: "",
     Enabled: true,

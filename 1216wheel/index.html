@@ -336,7 +336,8 @@
   <div class="vt_section-header" style="z-index: 10;">
     <div v-if="isLogin === '1' || isLogin === 1" class="header-left-wrapper">
       <div class="header-userid">{{ userID }}</div>
-      <div class="header-balance-wrapper">
+      <!-- [무료 전용] CLC 잔액 숨김 -->
+      <div class="header-balance-wrapper" style="display:none;">
         <img class="balance-icon" :src="G_ServiceInfo.coinIcon"/>
         <div class="balance-num">{{ userBalance }}</div>
       </div>
@@ -936,7 +937,7 @@
         }
         console.log("sign in check", isLogin);
       },
-      getServerInfo: function () {
+      getServerInfo: function (keepSign) {
         var vm = this;
         $.ajax({
           url: ioRootPath + "/secured/json.do?callback=?",
@@ -975,8 +976,10 @@
                       */
                     if(vm.getAttendance.FreeParticipation === 0) {
                        vm.btnSpin = vm.btnSpinList.btnFree;
-                       vm.textSign = vm.textSignList.signTry.text;
-                       vm.textClass = vm.textSignList.signTry.class;
+                       if (!keepSign) {
+                         vm.textSign = vm.textSignList.signTry.text;
+                         vm.textClass = vm.textSignList.signTry.class;
+                       }
                        vm.freeSpin = true;
                        vm.cntSpinDisplay = false;
                     } else {
@@ -984,13 +987,17 @@
                       vm.freeSpin = false;
                       vm.cntSpinDisplay = true;
 
-                      if (vm.cntSpinLimit !== 0 && vm.cntSpinCurr >= vm.cntSpinLimit) {
-                        vm.btnSpin = vm.btnSpinList.btnEnd;
+                      // [무료 전용] 무료 스핀을 다 쓰면 CLC 유료 버튼 대신 종료 버튼
+                      vm.btnSpin = vm.btnSpinList.btnEnd;
+                      if (keepSign) {
+                        setTimeout(function() {
+                          vm.textSign = vm.textSignList.signLimit.text;
+                          vm.textClass = vm.textSignList.signLimit.class;
+                        }, 4000);
+                      } else {
                         vm.resultMsg = '';
                         vm.textSign = vm.textSignList.signLimit.text;
                         vm.textClass = vm.textSignList.signLimit.class;
-                      }else{
-                        vm.btnSpin = vm.btnSpinList.btnCash;
                       }
                     }
 
@@ -1034,6 +1041,15 @@
         // ===== ===== ===== ===== ===== ===== ===== =====
         //      UWO has no Free-Spin
         // ===== ===== ===== ===== ===== ===== ===== =====
+        // [무료 전용] 무료 스핀이 없으면 CLC 결제 확인창을 띄우지 않음
+        if(vm.getAttendance.FreeParticipation !== 0)
+        {
+          vm.cntSpinDisplay = true;
+          vm.btnSpin = vm.btnSpinList.btnEnd;
+          vm.textSign = vm.textSignList.signLimit.text;
+          vm.textClass = vm.textSignList.signLimit.class;
+          return;
+        }
         if(vm.getAttendance.FreeParticipation === 1)
         {
           if (vm.userBalanceNum >= vm.randomEventInfo.Price) {
@@ -1145,11 +1161,9 @@
         vm.resultItem();
 
         if (vm.freeSpin) {
-          vm.getAttendance.FreeParticipation = 1;
+          // [무료 전용] 무료 1회 후 바로 유료 버튼으로 바꾸지 않고, 서버에 남은 무료 횟수를 다시 물어 버튼을 정함
           vm.freeSpin = false;
-          vm.cntSpinDisplay = true;
-          vm.btnSpin = vm.btnSpinList.btnCash;
-          // vm.textSign = vm.textSignList.signTry.text;
+          vm.getServerInfo(true);
         } else {
           vm.cntSpinDisplay = true;
           if( vm.cntSpinCurr < vm.cntSpinLimit ) {
