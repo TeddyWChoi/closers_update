@@ -126,17 +126,17 @@ function box() { svg(53, 44, DEFS + '<path d="M7 1H46L52 7V37L46 43H7L1 37V7Z" f
 function ico() { svg(23, 20, DEFS + '<circle cx="11.5" cy="10" r="8.5" fill="#1d0e5c" stroke="url(#gold)" stroke-width="2"/><path d="M11.5 5V10L15 12.5" stroke="#ffd978" stroke-width="1.8" fill="none" stroke-linecap="round"/>'); }
 
 /* ---------- 아이템 218x96 ---------- */
-var ITEMS = {  // 12/10 확정 보상 (피그잼 1748:3142 2차) — S 1·4·8칸
-  item1: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/s1_1.png'],
-  item2: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/b1_1.png'],
-  item3: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/a1_1.png'],
-  item4: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/s2_1.png'],
-  item5: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/a2_1.png'],
-  item6: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/b2_1.png'],
-  item7: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/a3_1.png'],
-  item8: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/s3_1.png'],
-  item9: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/b3_1.png'],
-  item10: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1210/a4_1.png']
+var ITEMS = {  // 12/14 최종 보상 (피그잼 1748:3142 3차, 등급 없음) — 8칸 하프는 아이콘 미제공(임시 ?)
+  item1: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1214/lucky.png'],
+  item2: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1214/fuel.png'],
+  item3: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1214/omega.png'],
+  item4: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1214/fort_1.png'],
+  item5: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1214/cff.png'],
+  item6: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1214/pna.png'],
+  item7: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1214/chip.png'],
+  item8: [''],
+  item9: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1214/res.png'],
+  item10: ['/Users/vertigo_teddy/Documents/ai_publishing/closers/1216wheel/_src/items_1214/worn.png']
 };
 function item(k) {
   var it = ITEMS[k], fill = it[3] ? 'url(#goldT)' : '#ffffff';
@@ -220,13 +220,14 @@ function board() {
   s += '<circle cx="277" cy="277" r="104" fill="#0a0426" stroke="url(#gold)" stroke-width="2.5"/>';
   svg(554, 554, s);
 }
-var RARE = { item1: 1, item4: 1, item8: 1 };
+var RARE = {};  // 12/14 등급 삭제 → 테두리 모두 동일
 function item(k) {
   var it = ITEMS[k], rare = RARE[k];
   var s = DEFS + '<radialGradient id="ig" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + (rare ? '#ffd978' : '#9b7bff') + '" stop-opacity="' + (rare ? .6 : .45) + '"/><stop offset="1" stop-color="' + (rare ? '#ffd978' : '#9b7bff') + '" stop-opacity="0"/></radialGradient>' +
     '<circle cx="109" cy="48" r="48" fill="url(#ig)"/>' +
     '<clipPath id="ic"><rect x="71" y="10" width="76" height="76" rx="14"/></clipPath>' +
-    '<image href="file://' + (it[0].charAt(0) === '/' ? it[0] : ICON + it[0] + '.webp') + '" x="71" y="10" width="76" height="76" clip-path="url(#ic)" preserveAspectRatio="xMidYMid meet"/>' +
+    (it[0] ? '<image href="file://' + (it[0].charAt(0) === '/' ? it[0] : ICON + it[0] + '.webp') + '" x="71" y="10" width="76" height="76" clip-path="url(#ic)" preserveAspectRatio="xMidYMid meet"/>'
+      : '<rect x="71" y="10" width="76" height="76" rx="14" fill="#1d0e5c"/><text x="109" y="62" text-anchor="middle" font-size="40" font-weight="800" fill="#b9a4ff">?</text>') +
     '<rect x="71" y="10" width="76" height="76" rx="14" fill="none" stroke="' + (rare ? 'url(#gold)' : '#b9a4ff') + '" stroke-opacity="' + (rare ? 1 : .55) + '" stroke-width="' + (rare ? 2 : 1.2) + '"/>';
   svg(218, 96, s);
 }
