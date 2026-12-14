@@ -70,7 +70,7 @@ window.CLS_WHEEL_MOCK = {
     { Sort: 5, EventItemCode: "CLS_I5", EventItemName: "Costume Fusion Fiber", EventItemCount: 5, EventItemExpiry: 1, EventItemRate: 50, ItemImageURL: "images/items/d5.png", ContentsMain: "Drop rate 5%" },
     { Sort: 6, EventItemCode: "CLS_I6", EventItemName: "Perfect PNA Evolution Kit", EventItemCount: 3, EventItemExpiry: 1, EventItemRate: 180, ItemImageURL: "images/items/d6.png", ContentsMain: "Drop rate 18%" },
     { Sort: 7, EventItemCode: "CLS_I7", EventItemName: "Chip Protector", EventItemCount: 3, EventItemExpiry: 1, EventItemRate: 50, ItemImageURL: "images/items/d7.png", ContentsMain: "Drop rate 5%" },
-    { Sort: 8, EventItemCode: "CLS_I8", EventItemName: "Bard's Broken Harp Selectable Box (Untradeable)", EventItemCount: 3, EventItemExpiry: 1, EventItemRate: 80, ItemImageURL: "images/items/d8.png", ContentsMain: "Drop rate 8%" },
+    { Sort: 8, EventItemCode: "CLS_I8", EventItemName: "Bard's Broken Harp Selectable Box (Untradeable)", EventItemCount: 3, EventItemExpiry: 1, EventItemRate: 80, ItemImageURL: "images/items/d8.png?v=1214", ContentsMain: "Drop rate 8%" },
     { Sort: 9, EventItemCode: "CLS_I9", EventItemName: "Resurrection Capsule", EventItemCount: 5, EventItemExpiry: 1, EventItemRate: 220, ItemImageURL: "images/items/d9.png", ContentsMain: "Drop rate 22%" },
     { Sort: 10, EventItemCode: "CLS_I10", EventItemName: "Worn Fragment of the Black Book Selectable Box", EventItemCount: 3, EventItemExpiry: 1, EventItemRate: 70, ItemImageURL: "images/items/d10.png", ContentsMain: "Drop rate 7%" }
   ]
