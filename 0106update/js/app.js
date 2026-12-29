@@ -198,14 +198,14 @@
       parts: parts.map(function (t, i) { return { t: t, x: partX[i] }; }),
       accs: accs.map(function (t, i) { return { t: t, x: accX[i] }; }),
       rewards: [
-        { n: 50, t: REL.team + ": Void the Universe Costume Exchange Ticket Selectable Box" },
-        { n: 100, t: "Void the Universe Visual Ticket Bundle" },
-        { n: 150, t: REL.team + ": Void the Universe Costume Exchange Ticket Selectable Box" },
-        { n: 200, t: "Void the Universe Accessory Selectable Box" },
-        { n: 250, t: "SS Guaranteed D Component : Costume ×2" },
-        { n: 300, t: "Void the Universe Accessory Selectable Box" },
-        { n: 350, t: "EX Guaranteed D Component : Costume" },
-        { n: 400, t: REL.team + ": Void the Universe Complete Full Set Box" }
+        { n: 45, t: REL.team + ": Void the Universe Costume Exchange Ticket Selectable Box" },
+        { n: 85, t: "Void the Universe Visual Ticket Bundle" },
+        { n: 130, t: REL.team + ": Void the Universe Costume Exchange Ticket Selectable Box" },
+        { n: 175, t: "Void the Universe Accessory Selectable Box" },
+        { n: 225, t: "SS Guaranteed D Component : Costume ×2" },
+        { n: 260, t: "Void the Universe Accessory Selectable Box" },
+        { n: 300, t: "EX Guaranteed D Component : Costume" },
+        { n: 350, t: REL.team + ": Void the Universe Complete Full Set Box" }
       ],
       rewardY: [76, 162, 254, 338, 428, 515, 603, 690],
       cards: {
