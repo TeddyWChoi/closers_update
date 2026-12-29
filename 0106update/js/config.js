@@ -10,17 +10,17 @@ window.CLS_CONFIG = {
   },
 
   // 히어로 날짜 줄
-  releaseDate: "JANUARY 6, 2027",
+  releaseDate: "JANUARY 5, 2027",
 
-  // 유튜브 영상 ID (현재는 한국판 영상 — 글로벌 영상이 나오면 교체)
+  // 유튜브 영상 ID (현재는 한국 검은양 페이지 영상 — 글로벌 영상이 나오면 교체)
   videos: {
-    pv: "lxE1LsIIJP0",
-    town: "-gt5aJlDYoM",
-    dungeon: "1d0-lQ_jPGY"
+    pv: "RWc67awS_Z0",
+    town: "HtO9Jbae6cc",
+    dungeon: "y3hr4qdsPn4"
   },
 
-  // 메종 드 에테르 판매 기간 (임시값: 한국판 12/3~2/11 기간을 1/6 시작 기준으로 옮긴 값, 확정 필요)
-  salePeriod: "January 6, 2027 (Wed) after maintenance – March 17, 2027 (Wed) before maintenance",
+  // 메종 드 에테르 검은양 판매 기간 (종료일 미정: 확정되면 TBD 를 날짜로 교체)
+  salePeriod: "January 5, 2027 (after maintenance) – TBD (before maintenance)",
 
   // 상품 안내 바로가기 ("#" 이면 눌러도 이동하지 않음)
   productUrl: "#"

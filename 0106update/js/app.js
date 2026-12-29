@@ -1,14 +1,14 @@
-/* Closers - Ethereal Costume "Void the Universe" / Wildhuter (EN) / Vue 2 */
+/* Closers - Ethereal Costume "Void the Universe" / Black Lambs · Wildhüter (EN) / Vue 2 */
 (function () {
   var C = window.CLS_CONFIG;
   var ID = /^[A-Za-z0-9_-]{11}$/;
 
-  // 팀 순서: 사냥터지기(오픈) / 검은양 / 시궁쥐 / 늑대개 (미오픈)
+  // 팀 순서: 사냥터지기·검은양(오픈) / 시궁쥐·늑대개(미오픈)
   var teams = [
-    { name: "Wildhuter", emblem: "images/emb-team01.webp", open: true },
-    { name: "Black Lambs", emblem: "images/emb-team02.webp", open: false },
-    { name: "Rats", emblem: "images/emb-team03.webp", open: false },
-    { name: "Wolfdogs", emblem: "images/emb-team04.webp", open: false }
+    { name: "Wildhüter", emblem: "images/emb-team01.webp", open: true },
+    { name: "Black Lambs", emblem: "images/emb-team02.webp", open: true },
+    { name: "Rattus", emblem: "images/emb-team03.webp", open: false },
+    { name: "Wolf Dog", emblem: "images/emb-team04.webp", open: false }
   ];
 
   // 슬라이드: 영상(webm)·보이스(mp3)·문구. 보이스는 원본(한국어) 음성 그대로.
@@ -16,77 +16,150 @@
     {
       file: "1-GATEKEEPER", team: 0,
       title: "Goddess of the Absolute Void",
-      quote: "Watch over me… I'll restore the Law of the Gate once more!",
+      quote: "Just watch… I’ll restore the Laws of the Gate myself!",
       lines: [
-        "My future self got really strong…? Did I get my power back? No, I look just like I did back when I was a Lord…",
-        "Eek?! Y-you were listening? N-no, it's just… you looked cool! The other version of me I saw before looked so frail…",
-        "Yeah, I know. I can't get back all the power I let go of.",
-        "Still… you wanted to tell me that even the me of now can restore the Law of the Gate, right?",
-        "Seeing you, I realized something. I lost a lot when I became human, but I gained just as much.",
-        "So I'll believe in myself and keep moving forward. Believe in me and watch over me, too. I'm Closer Moa, who'll set the Law of the Gate right!"
+        "Wow, future me got so strong… Did I get my powers back? Or maybe that’s what I was like back when I was a Lord…",
+        "Eek! Y-you heard me?! N-no, I was just saying you looked cool…! The other me I saw before looked so helpless…",
+        "I know. I can’t get back all the power I sent to the Netherworld.",
+        "But… you wanted to show me that even as I am now, I can restore the Laws of the Gate. Right?",
+        "Seeing you reminded me of something. I lost a lot when I became human, but I’ve gained so much, too.",
+        "So I’ll put my trust in you and keep going. You can trust me, too. Keep your eyes on me! I’m Mois, the Closer who’ll set the Laws of the Gate right!"
       ]
     },
     {
       file: "2-LIBRARIAN", team: 0,
       title: "Librarian of All Creation",
-      quote: "Now, sit down. From here on, I'll teach you everything in the universe.",
+      quote: "Come on, take a seat. I’ll teach you all there is to know about the universe!",
       lines: [
-        "So he took in the knowledge of “the Library”…",
-        "Well, in some other space-time, there could be a version of me who knows no fear.",
-        "Cramming what he can't handle into his head and playing guardian when he can barely carry himself…",
-        "Exactly like a certain someone… No. I take that back. He looks like my father in a mask, and it's turning my stomach."
+        "So you took in all the knowledge in the Library…",
+        "Well, somewhere out there in time and space, there was bound to be a me with more guts than sense.",
+        "You crammed all that into your head, and now you’re barely holding it together. How do you expect to look after anyone else…?",
+        "You remind me of a certain someone… No, scratch that. The thought of you doing all that with my face just turned my stomach."
       ]
     },
     {
       file: "3-AEGIS", team: 0,
       title: "Shield of the Radiant Constellation",
-      quote: "The me of now can light the way for my comrades to move forward!",
+      quote: "Now I can light the way for my friends!",
       lines: [
-        "Huh, I don't get much taller… Oh, maybe I'm not done growing yet? What a relief…",
-        "I always imagined that a flawless adult would be someone just like this. That's why I thought I was already grown up.",
-        "I wanted to stand at the front, break the enemy lines completely, and protect everyone without a single scratch.",
-        "I know. I know how hard that is. But you showed me it isn't impossible, right?",
-        "Just you wait. I'll catch up to you soon!"
+        "I don’t get much taller, do I…? Oh, you’re still growing? What a relief…",
+        "You’re exactly how I pictured a flawless grown-up would be. That’s why I thought you were all grown up already.",
+        "I’ve always wanted to take the lead, break straight through the enemy lines, and bring everyone home without a scratch.",
+        "I know how hard that is. But you showed me it’s possible, didn’t you?",
+        "Just you wait. I’ll catch up to you soon!"
       ]
     },
     {
       file: "4-ASTRA", team: 0,
-      title: "Elixir of the Blessed Universe",
-      quote: "Take my hand. The Elixir of the Universe will protect you!",
+      title: "Blessed Elixir of the Cosmos",
+      quote: "Take my hand. The elixir of the cosmos… will keep you safe!",
       lines: [
-        "Whoa… I'm so calm, it feels kind of strange. And it doesn't look like the Elixir has swallowed me, either.",
-        "Honestly, I'm a little jealous. It seems like you never made the mistakes I made.",
-        "I still think about it sometimes. If only I'd let go of Mom a little sooner. If only I'd stopped hating the Dimensionals a little sooner.",
-        "Still… it's fine. I've said goodbye to Mom, and I've even become friends with Dimensionals.",
-        "So even if I'm a little jealous, I really like who I am now!"
+        "Whoa… It’s weird seeing myself so calm. You don’t look like the elixir’s taken over, either.",
+        "Honestly, I’m a little jealous. I bet you never made the mistakes I did.",
+        "I still think about it sometimes. If only I’d let go of Mom a little sooner. If only I’d stopped hating Dimensional Monsters a little sooner.",
+        "But… it’s okay. I got to say a proper goodbye to Mom, too. I even made friends with a Dimensional Monster.",
+        "So even if I’m a teensy bit jealous, I really, really like who I am now!"
       ]
     },
     {
       file: "5-MYSTIC", team: 0,
       title: "Sword Saint of Absolute Zero",
-      quote: "All creation, accept the stillness of the universe.",
+      quote: "Let all creation embrace the silence of the cosmos.",
       lines: [
-        "A figure who silences everything with overwhelming might… No need to ask whose power you inherited.",
-        "I must admit that strength, without question. It's at a level I could never reach.",
-        "But I… don't wish to grow stronger at the cost of throwing away who I am.",
-        "What did you have to become so strong for?"
+        "Such overwhelming force that all falls silent before you… I need hardly ask whom you inherited it from.",
+        "I must concede that much to him. His power is far beyond my reach.",
+        "But I… have no wish to grow so strong that I would turn my back on Xue.",
+        "What was it that drove you to seek such strength?"
       ]
     },
     {
       file: "6-BEAST", team: 0,
-      title: "The Sun Who Reclaimed Her Name",
-      quote: "I'll drive away the darkness of the universe! Shine bright like the sun!",
+      title: "The Sun That Reclaimed Its Name",
+      quote: "I’ll drive away the darkness of the universe! I’ll shine as bright as the sun!",
       lines: [
-        "You look just like Seth, but you act like a grown-up… Hey! Seth is not a kid! You're not much bigger than Seth, either!",
-        "Still, you're way cooler than Seth. Super warm, super bright… and even prettier than Seth.",
-        "Huh? Seth can become like that someday too? Of course! Seth eats well, trains well, and studies hard, too!",
-        "Seth will get super strong too, and become a queen who shares her warm power with everyone!"
+        "You look just like Seth, but you seem so grown-up… Hey! Seth is NOT a little kid! You’re barely bigger than Seth!",
+        "Still, Seth thinks you might be even cooler than Seth. So warm, so bright… Even more like the sun than Seth!",
+        "Hmm? Seth will be just like you someday? Of course! Seth eats well and trains very hard!",
+        "Seth will get strong soon, too, and be a king who gives everyone lots and lots of warm power!"
+      ]
+    },
+    {
+      file: "7-caster", team: 1,
+      title: "A Drizzle in a Solar Storm",
+      quote: "Even in the wake of a storm, the stars still shine.",
+      lines: [
+        "I’ve never regretted the years I spent living for revenge.",
+        "Those years made me a Closer, brought me to the Black Lambs, and gave me back a friend I’d lost.",
+        "They let me defeat the one who killed my parents and protect the people I love.",
+        "But… the truth is, I spent a lot of that time struggling on my own.",
+        "So, in my own way, I want to be like a gentle drizzle.",
+        "The kind of rain that helps new life take root where everything’s been lost to the flames."
+      ]
+    },
+    {
+      file: "8-striker", team: 1,
+      title: "Star of a New Dawn",
+      quote: "No more hesitation. Together, we’ll protect this planet.",
+      lines: [
+        "…Becoming a guardian didn’t change me as much as I thought it would. I guess that’s a relief.",
+        "But I’m ready to accept whatever ending comes my way.",
+        "I hesitated for a long time because I didn’t want to lose my ordinary life…",
+        "If it means sacrificing my friends… and Mom, then even a moment’s hesitation is more than I can afford.",
+        "When I get another chance, I just hope I make my choice in time."
+      ]
+    },
+    {
+      file: "9-ranger", team: 1,
+      title: "The Blade That Cuts Through the Cosmos",
+      quote: "There’s nothing I can’t cut! Want proof? Let’s fight!",
+      lines: [
+        "A Sword Master… I’ve seen one in that game Seha and Seokbong play! They make them look so strong and cool!",
+        "I’m really going to get that good? Cutting through rifts in space… I can’t even picture it, let alone believe it.",
+        "Still, it feels great to know I can get so much stronger!",
+        "Fighting alongside the Black Lambs, protecting my family, learning the ropes at the Inspection Department… That means I can do it all, right?",
+        "Haha, now I’m itching to train! Come on, teach me a move or two. Please?"
+      ]
+    },
+    {
+      file: "10-fighter", team: 1,
+      title: "Wanderer of the Void",
+      quote: "How about we just go wherever our feet take us? It’s a big universe out there.",
+      lines: [
+        "Hmm… You sure you can just drift around like that? What? You could spend your whole life taking it easy and still not have time to see all the sights in the universe?",
+        "Haha, so the kids can handle themselves now, and I can finally put my feet up.",
+        "Yeah, the kids on my team are already fine Closers. They’ve got the skills and the nerve. I know I can count on them.",
+        "But that’s one thing… and worrying about them is another. I can’t help it.",
+        "Even when they’re my age and they’ve gone on to do greater things than I ever did, I’ll still worry. That’s what it means to look after someone."
+      ]
+    },
+    {
+      file: "11-lancer", team: 1,
+      title: "The Spear That Feeds on Nebulae",
+      quote: "I want to show you a little more of what I can do. As a guardian of the universe.",
+      lines: [
+        "So now that you and Misteltein make the perfect team, it’s time to study the theory, too, instead of just learning by doing…?",
+        "Is that why you’re reading all these hard books? I still can’t read anything that complicated…",
+        "Ahaha! Bona and Gremory tried to recruit you for their research team? But you’d still rather be a Closer!",
+        "Yeah, I know. It was fun traveling around the outer dimensions and studying all those strange things…",
+        "But I think it’s way more fun to hunt down the bad guys and save people together. It feels so much more worthwhile, too!"
+      ]
+    },
+    {
+      file: "12-idol", team: 1,
+      title: "Interstellar Idol",
+      quote: "Right here, right now… this’ll be the brightest stage in the universe!",
+      lines: [
+        "Ahaha! You’re amazing! You’re giving it your all as a Closer AND an idol, and you’re absolutely nailing both!",
+        "Me? I want to focus on being a Closer for a while. I’m still pretty new at this, after all…",
+        "We’ve got a big fight coming up, so I’m going to give my teammates all the support I can.",
+        "Someday, when we’ve driven back all the bad Dimensional Monsters and the world’s a little more peaceful… maybe I’ll put on a special concert.",
+        "The greatest show in the universe, just for the fans who waited for me and all the heroes who kept this world safe!"
       ]
     }
   ];
 
-  var parts = ["Weapon", "Hair", "Top", "Bottom", "Shoes", "Gloves"];
-  var accs = ["Halo<br>(Hat)", "Crown<br>(Face Middle)", "Orb<br>(Back)", "Star Eye<br>(Pupils)"];
+  var parts = ["Weapon", "Hair", "Chest", "Legs", "Feet", "Hands"];
+  var accs = ["Halo<br>(Hat)", "Crown<br>(Cheeks)", "Orb<br>(Back)", "Star Eye<br>(Eye)"];
   var partX = [108, 238, 368, 498, 628, 758];
   var accX = [238, 368, 498, 628];
 
@@ -96,7 +169,7 @@
       cfg: C,
       teams: teams,
       slides: slides,
-      index: 0,
+      index: 6, // 처음 보이는 캐릭터: 검은양 Sylvi
       voicePlaying: false,
       voiceReady: false,
       status: "",
@@ -105,20 +178,20 @@
       parts: parts.map(function (t, i) { return { t: t, x: partX[i] }; }),
       accs: accs.map(function (t, i) { return { t: t, x: accX[i] }; }),
       rewards: [
-        { n: 50, t: "Wildhuter: Void the Universe Outfit Exchange Ticket Selection Box" },
+        { n: 50, t: "Black Lambs: Void the Universe Costume Exchange Ticket Selectable Box" },
         { n: 100, t: "Void the Universe Visual Ticket Bundle" },
-        { n: 150, t: "Wildhuter: Void the Universe Outfit Exchange Ticket Selection Box" },
-        { n: 200, t: "Void the Universe Accessory Selection Box" },
-        { n: 250, t: "SS Guaranteed D Component: Costume", wide: true },
-        { n: 300, t: "Void the Universe Accessory Selection Box" },
-        { n: 350, t: "EX Guaranteed D Component: Costume" },
-        { n: 400, t: "Wildhuter: Void the Universe Complete Full Set Box" }
+        { n: 150, t: "Black Lambs: Void the Universe Costume Exchange Ticket Selectable Box" },
+        { n: 200, t: "Void the Universe Accessory Selectable Box" },
+        { n: 250, t: "SS Guaranteed D Component : Costume ×2" },
+        { n: 300, t: "Void the Universe Accessory Selectable Box" },
+        { n: 350, t: "EX Guaranteed D Component : Costume" },
+        { n: 400, t: "Black Lambs: Void the Universe Complete Full Set Box" }
       ],
       rewardY: [76, 162, 254, 338, 428, 515, 603, 690],
       cards: {
         pv: { id: C.videos.pv, label: "PV" },
         town: { id: C.videos.town, label: "Town Motion" },
-        dungeon: { id: C.videos.dungeon, label: "Dungeon Motion" }
+        dungeon: { id: C.videos.dungeon, label: "Battle Motion" }
       }
     },
     computed: {

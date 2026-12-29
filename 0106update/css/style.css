@@ -52,7 +52,7 @@ b { font-weight: inherit; }
 /* ===== HERO ===== */
 .wh-hero { position: relative; width: 100%; height: 1270px; overflow: hidden; }
 .wh-hero-canvas { position: absolute; top: 0; left: 50%; width: 2560px; height: 100%; transform: translateX(-50%); }
-.wh-hero-video { position: absolute; left: 850px; top: 0; height: 1225px; width: auto; pointer-events: none; }
+.wh-hero-video { position: absolute; left: 880px; top: -100px; height: 1225px; width: auto; pointer-events: none; }
 
 /* 원본과 같은 정렬: 로고 금색 영역 x 677~1193(폭 516)이 아래 날짜 문구(x 682~1194)와 왼쪽·폭이 맞고, 문구 위 76px 간격 */
 .wh-title {
@@ -122,6 +122,7 @@ b { font-weight: inherit; }
 .ov b { color: #f3d39b; }
 .ov-pill { color: #f3d39b; font-size: 22px; font-weight: 700; }
 .ov-h { color: #fff; font-size: 21px; font-weight: 600; }
+.ov-h small { font-size: 16px; font-weight: 400; color: #e9e0f2; }
 .ov-l { color: #e9e0f2; font-size: 16px; }
 .ov-g { color: #f3d39b; font-size: 18px; font-weight: 600; }
 .ov-t { color: #e9e0f2; font-size: 18px; }
@@ -147,6 +148,16 @@ b { font-weight: inherit; }
 .wh-frame { position: relative; width: 909px; height: 1070px; margin-inline: auto; background: url("../images/frame.png") no-repeat; }
 .wh-slide-video { position: absolute; top: 45px; left: 50%; transform: translateX(-50%); width: 820px; height: 588px; object-fit: contain; }
 .wh-caption { position: absolute; top: 670px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 34px; }
+.wh-page .wh-voice {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  width: 388px; height: 60px;
+  border: 1px solid #c9a3e0; border-radius: 30px;
+  background: linear-gradient(90deg, #dc68dc 0%, #a24bbf 50%, #6a35a3 100%);
+  color: #fff; font-family: "Montserrat", sans-serif; font-size: 23px; font-weight: 500; letter-spacing: -.02em;
+}
+.wh-voice-icon { position: relative; width: 38px; height: 38px; border: 1px solid #d9b6ec; border-radius: 50%; background: #8a3fa8; }
+.wh-voice-icon::before { content: ""; position: absolute; left: 14px; top: 11px; border: solid transparent; border-width: 7px 0 7px 12px; border-left-color: #fff; }
+.wh-voice-icon.is-playing::before { left: 12px; top: 12px; width: 12px; height: 12px; border: 0; background: #fff; }
 .wh-voice:disabled { opacity: .45; }
 .wh-slide-text { width: 790px; text-align: center; }
 .wh-slide-title { font-size: 22px; font-weight: 700; color: #f3d39b; }

@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=1280">
-  <title>[CLOSERS] Ethereal Costume: Void the Universe – Wildhuter Team</title>
-  <meta name="description" content="The Ethereal Costume &lt;Void the Universe&gt; arrives for the Wildhuter team.">
+  <title>[CLOSERS] Ethereal Costume: Void the Universe – Black Lambs</title>
+  <meta name="description" content="The Ethereal Costume &lt;Void the Universe&gt; arrives for the Black Lambs.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CLOSERS">
   <meta property="og:title" content="[CLOSERS] Ethereal Costume: Void the Universe">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Pretendard/Pretendard.css">
-  <link rel="stylesheet" href="css/style.css?v=20261203i">
+  <link rel="stylesheet" href="css/style.css?v=20261229b">
   <link rel="stylesheet" href="css/side-nav.css?v=20261211b">
 </head>
 <body>
@@ -41,12 +41,12 @@
     <!-- ===== HERO (좌표는 2560px 캔버스 기준) ===== -->
     <section class="wh-hero" aria-label="Ethereal Costume release">
       <div class="wh-hero-canvas">
-        <video class="wh-hero-video" src="images/webm/0-mois.webm?v=2" autoplay muted loop playsinline aria-hidden="true"></video>
+        <video class="wh-hero-video" src="images/webm/0-caster.webm?v=1" autoplay muted loop playsinline aria-hidden="true"></video>
         <h1 class="wh-title">
           <span class="wh-title-glow" aria-hidden="true"></span>
           <img class="wh-title-img" src="images/title-en.webp?v=2" width="531" height="458" alt="Void the Universe – Ethereal Costume">
         </h1>
-        <p class="wh-subtext"><span class="wh-sub-date">{{ cfg.releaseDate }}</span><span class="wh-sub-team">Wildhuter Team Release</span></p>
+        <p class="wh-subtext"><span class="wh-sub-date">{{ cfg.releaseDate }}</span><span class="wh-sub-team">Black Lambs Release</span></p>
       </div>
     </section>
 
@@ -65,28 +65,28 @@
     <!-- 파츠 구성 / 세트 효과 -->
     <section class="wh-section-two" aria-label="Costume parts and set effects">
       <div class="wh-ov wh-ov--s2">
-        <img src="images/section2.webp" width="868" height="1380" alt="" loading="lazy">
-        <span class="ov ov-pill" style="left:434px;top:30px">Parts</span>
-        <span class="ov ov-h" style="left:434px;top:155px">Void the Universe <b>Outfit 6 Parts</b></span>
+        <img src="images/section2-bl.webp" width="868" height="1380" alt="" loading="lazy">
+        <span class="ov ov-pill" style="left:434px;top:30px">Costume Pieces</span>
+        <span class="ov ov-h" style="left:434px;top:155px">Void the Universe · <b>6 Costume Pieces</b></span>
         <span v-for="p in parts" class="ov ov-l" :style="{ left: p.x + 'px', top: '325px' }">{{ p.t }}</span>
-        <span class="ov ov-h" style="left:434px;top:431px">Void the Universe <b>Accessory 4 Parts</b></span>
+        <span class="ov ov-h" style="left:434px;top:431px">Void the Universe · <b>4 Accessories</b></span>
         <span v-for="a in accs" class="ov ov-l" :style="{ left: a.x + 'px', top: '614px' }" v-html="a.t"></span>
 
         <span class="ov ov-pill" style="left:434px;top:788px">Set Effects</span>
-        <span class="ov ov-h" style="left:434px;top:913px">Activated when equipped / owned in Wardrobe</span>
-        <span class="ov ov-g" style="left:434px;top:965px">6 Parts</span>
-        <span class="ov ov-t" style="left:434px;top:1001px">Normal Illustration, Town Motion, Dungeon Motion</span>
-        <span class="ov ov-g" style="left:434px;top:1043px">10 Parts</span>
-        <span class="ov ov-t" style="left:434px;top:1079px">Complete Illustration, Voice, Forced Cancel Effect</span>
-        <span class="ov ov-h" style="left:434px;top:1189px">Activated when equipped</span>
-        <span class="ov ov-g" style="left:434px;top:1241px">10 Parts</span>
-        <span class="ov ov-t" style="left:434px;top:1275px">Physical/Magic Critical Damage <b>200%</b></span>
-        <span class="ov ov-t" style="left:434px;top:1310px">Total Physical/Magic Attack <b>10%</b></span>
+        <span class="ov ov-h" style="left:434px;top:913px">Unlocked when equipped or stored in the Wardrobe</span>
+        <span class="ov ov-g" style="left:434px;top:965px">6 Pieces</span>
+        <span class="ov ov-t" style="left:434px;top:1001px">Normal Image, Town Motion, Battle Motion</span>
+        <span class="ov ov-g" style="left:434px;top:1043px">10 Pieces</span>
+        <span class="ov ov-t" style="left:434px;top:1079px">Complete Image, Voice, Cancel Effect</span>
+        <span class="ov ov-h" style="left:434px;top:1189px">Active only while equipped</span>
+        <span class="ov ov-g" style="left:434px;top:1241px">10 Pieces</span>
+        <span class="ov ov-t" style="left:434px;top:1275px">Physical / Psi Crit Damage Bonus <b>200%</b></span>
+        <span class="ov ov-t" style="left:434px;top:1310px">Total Physical / Psi Power <b>10%</b></span>
       </div>
     </section>
 
     <!-- 서브 유튜브 -->
-    <section class="wh-video-pair" aria-label="Town and dungeon motion">
+    <section class="wh-video-pair" aria-label="Town and battle motion">
       <div v-for="key in ['town', 'dungeon']" class="wh-video-card">
         <iframe v-if="activeVideo === key" :src="embed(cards[key].id)" :title="cards[key].label" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         <template v-else>
@@ -101,7 +101,7 @@
     <section class="wh-spine" aria-label="Spine illustrations">
       <h2 class="wh-h2">
         <span class="wh-h2-main">Spine Illustrations</span>
-        <span class="wh-h2-sub">Enjoy the spine illustrations with the <b>special voices of Void the Universe</b></span>
+        <span class="wh-h2-sub">View the animated illustrations and listen to the exclusive <b>Void the Universe voice lines.</b></span>
       </h2>
 
       <div class="wh-frame">
@@ -109,8 +109,9 @@
         <audio ref="voice" :src="voice" preload="metadata" @loadedmetadata="voiceReady = true" @ended="stopVoice"></audio>
         <div class="wh-caption">
           <button class="wh-voice" type="button" :disabled="!voiceReady" @click="toggleVoice" :aria-label="voicePlaying ? 'Stop voice' : 'Play voice'">
-            <img v-show="!voicePlaying" src="images/btn_voice_play.png" width="388" height="60" alt="">
-            <img v-show="voicePlaying" src="images/btn_voice_stop.png" width="388" height="60" alt="">
+            <span class="wh-voice-icon" :class="{ 'is-playing': voicePlaying }" aria-hidden="true"></span>
+            <span>{{ voicePlaying ? 'STOP' : 'PLAY' }} SPECIAL VOICE</span>
+            <span aria-hidden="true">&#10022;</span>
           </button>
           <div class="wh-slide-text">
             <p class="wh-slide-title">[{{ slide.title }}]</p>
@@ -141,206 +142,270 @@
             </button>
           </div>
           <div ref="scenarioBody" class="wh-scenario" tabindex="0" role="region" aria-label="Story text">
-            <section v-show="scenarioTeam === 0" aria-label="Wildhuter scenario">
-                                <p>Master. I trust all has been peaceful for you? My apologies for the delay in this report.<br>
-                                    I recently began a new project, and things have been rather hectic.</p>
-                                <p class="sc-break">Not long ago, while we were bringing the Infinite Library into the Ark,<br>
-                                    there was an incident in which a Dimensional named Belkis seized the Closers' bodies.</p>
-                                <p>The matter was safely resolved thanks to the Lord of Insight awakening at the Closers' base,<br>
-                                    but had circumstances not fallen into place like a miracle, they would have been wiped out without a fighting chance.<br>
-                                    Decayed as that place may be, it was still a Lord's domain, and I deeply regret<br>
-                                    sending the Closers into it with no protection at all.</p>
-                                <p>Still, given the battles to come, we must strengthen our forces, even if it means taking on some risk.<br>
-                                    So, to let the Closers explore the Lords' domains safely, I intend to build an enhancement suit.</p>
-                                <p>One that guarantees a human body can survive safely beyond Earth or in outer dimensions,<br>
-                                    with a protection feature so no one can ever steal their sense of self again,<br>
-                                    and one that brings out the full potential of each Closer's unique phase power.</p>
-                                <p class="sc-break">My own technical skills have their limits in making this a reality, so I decided to seek expert advice.<br>
-                                    From Dr. Gremory, eldest daughter of the Machine King and a genius who has mastered the technologies of both humans and Dimensionals.</p>
-                                <p>The moment she read my proposal, she informed me I was the worst client imaginable.<br>
-                                    If anyone had the technology to build something like this, she said, Dimensional Pressure would have been broken long ago.</p>
-                                <p>Even so, she said it merely looked extremely difficult, not impossible,<br>
-                                    and she gladly joined the project.</p>
-                                <p class="sc-break">The problem is our deadline: we only have until the Machine King's next version is ready...<br>
-                                    which leaves us very little time indeed.</p>
-                                <p>Most of the suit's materials are Dark Matter, which can only be found in the Absolute Void,<br>
-                                    and with the Machine King—the one who can quantify anomalies in the Absolute Void—out of the picture for now,<br>
-                                    we need to secure as much of it as we possibly can.</p>
-                                <p>When I offered to help however I could, I was put in charge of data analysis.<br>
-                                    My task was to find routes the Closers could enter safely, beyond the gaze of the Great Will.</p>
-                                <p>Thanks to that, I even tried pulling an... “all-nighter,” I believe it's called.<br>
-                                    It turns out that sitting in one place staring at technical jargon all night is surprisingly exhausting.</p>
-                                <p>Moa stays up all night on the computer so often that I assumed it wouldn't be difficult...<br>
-                                    But if even I feel it this much, it must be far worse for a human body.<br>
-                                    From now on, I should stop her from staying up all night, I think...? W-Wait, I don't stay up THAT often, do I...?</p>
-                                <p>Eek!! N-Noah?! No! I swear I only read one page...! D-Don't be mad...!</p>
-                                <hr class="sc-line">
-                                <p>The dim lounge of the Strategic Ark. Under the faint blue light sat two mugs.<br>
-                                    Inside them, giving off a sweet aroma, was hot cocoa with melted marshmallows,<br>
-                                    one of the gifts Moa had brought back since she became free to come and go from the Museum.</p>
-                                <p>The Museum always kept a steady temperature, yet Moa rubbed her mug as if warming her hands.<br>
-                                    For some reason, the eyes of the person sitting across from her felt a little cold.</p>
-                                <p class="sc-break">“Noah, I'm sorry. It was just sitting there on the table...<br>
-                                    I'd never seen you write anything before, so I got curious and only meant to read a little...”</p>
-                                <p>“You don't have to apologize. It's my fault too, for not keeping something important where it belonged.”</p>
-                                <p class="sc-break">At the word “important,” Moa started glancing at Noah nervously again.<br>
-                                    But her expression wasn't quite as glum as it had been a moment ago.<br>
-                                    Whether she was giddy from peeking at a secret,<br>
-                                    or relieved that the words were about worrying for her, there was no telling...<br>
-                                    Watching the corners of Moa's mouth curl oddly upward, Noah decided to change the subject and get to the point.</p>
-                                <p class="sc-break">“More importantly, I have a favor to ask you.”</p>
-                                <p class="sc-break">Noah explained the enhancement suit project.<br>
-                                    Moa had probably pieced together the gist of it from peeking at the diary,<br>
-                                    but this project would need her full support, so a more detailed explanation was in order.</p>
-                                <p>“To complete the enhancement suit, we need Dark Matter imbued with the nature of the Void.<br>
-                                    The Void is a darkness that not a single ray of light can reach.<br>
-                                    It's empty because there's nothing there, and because it's empty, it seeks to be filled.<br>
-                                    We use that very nature to fill in whatever experience or skill the wearer lacks.<br>
-                                    That's the core of the high-dimension adaptive enhancement suit that Gremory, Gomory, and I are building.</p>
-                                <p>Which means we need to enter the Absolute Void, where this Dark Matter lies in vast deposits...<br>
-                                    and I want to ask that of you and the Closers, since you'll be the ones wearing the suits.<br>
-                                    You need to come into direct contact with the Dark Matter so it fills with Void traits that truly suit you.<br>
-                                    I've narrowed down a few spots that are good for mining, but given where they are...”</p>
-                                <p class="sc-break">The Macro Cavity, the best-known safe zone in the Absolute Void,<br>
-                                    was currently being used by the Great Will as the meeting place for its legion commanders.<br>
-                                    Of course, “safe zone” was a standard that applied only to the commanders.<br>
-                                    For the Closers, it was the domain of their natural enemies. In other words, it was far more dangerous than the Infinite Library could ever be.</p>
-                                <p>If there was any hope, it was that the Absolute Void was so vast and boundless<br>
-                                    that not even the Lord of the Gate, who had made it her stronghold, had charted all of it.<br>
-                                    And that the Machine King, who had been analyzing the Absolute Void on the Great Will's orders,<br>
-                                    had fallen silent since the last invasion.</p>
-                                <p>So they had to secure as much Dark Matter from the Absolute Void as possible before the Machine King became active again,<br>
-                                    and that meant the Closers would have to personally visit and survey dozens of candidate sites.<br>
-                                    The conclusion was clear: they absolutely needed the help of Moa, who had once lived in the Absolute Void as the Lord of the Gate.</p>
-                                <p class="sc-break">“I see... Come to think of it, I haven't been back even once since I became human.”</p>
-                                <p class="sc-break">Moa's awkward reaction seemed to reveal exactly what had been weighing on Noah's mind.<br>
-                                    For Moa, it would be a reminder that her homeland had been invaded by her enemy,<br>
-                                    and a request like this might only reopen old wounds.</p>
-                                <p>Even so, worried as Noah was, she had forced herself to ask.<br>
-                                    Because this project was something Moa needed too.<br>
-                                    For someone whose mission was to reclaim the Law of the Gate, she couldn't be left preparing her retreat forever.</p>
-                                <p class="sc-break">“Okay. I'll do my best. Leave it to me.”</p>
-                                <p class="sc-break">Fortunately, despite Noah's concerns, Moa answered bravely.<br>
-                                    Watching her add, “I mean it!” as if to reassure her, Noah realized it all over again.</p>
-                                <p>The Lord who had once lost all her power and fallen into despair.<br>
-                                    The child she thought she would have to protect forever had found new bonds and was growing.<br>
-                                    And just as when she was a Lord, she was choosing her own path and moving forward.<br>
-                                    Making no effort to hide the smile slipping out, Noah answered Moa.</p>
-                                <p class="sc-break">“Thank you. I'm counting on you, Moa.”</p>
-                                <hr class="sc-line">
-                                <p>“So, to sum it up, where we're headed now is the Absolute Void...<br>
-                                    and specifically, a place inside it where space and time are warped?”</p>
-                                <p>“Yes. It'd be nice to mine somewhere safer,<br>
-                                    but the Great Will's minions kept dimension-jumping recklessly and burned through tons of Dark Matter...”</p>
-                                <p>“Ooh... Star-Eyes sounded super smart just now.”</p>
-                                <p class="sc-break">The first group Moa guided in her new role was the Wildhuter team.<br>
-                                    They were following coordinates from Gremory and Gomory deep into the Absolute Void,<br>
-                                    toward a new safe zone with just the right amount of Dark Matter, one the Nameless Legion had yet to notice.</p>
-                                <p>Clad in prototype enhancement suits,<br>
-                                    each member of the Wildhuter team carried a Dark Matter collector from Gremory.<br>
-                                    Soma held her empty collector up to the light and murmured.</p>
-                                <p class="sc-break">“So this thing just fills up on its own once we get there? That's wild...”</p>
-                                <p class="sc-break">Some places in the Absolute Void, like the Macro Cavity, had a stable balance of space and time,<br>
-                                    but far more did not.<br>
-                                    The site they were headed to was one of those warped places, where the nature of the Void was especially strong.<br>
-                                    It was said that, to fill in whatever those who entered lacked, it showed them images drawn from countless times and spaces.</p>
-                                <p>It was a dangerous phenomenon that could erase one's very existence,<br>
-                                    but as great as the risk was, it was also a sure chance to grow,<br>
-                                    since they might gain power and combat experience beyond their limits as Closers.</p>
-                                <p class="sc-break">“But is there any point in us going in person?<br>
-                                    We came in through the Museum, so we'll forget everything we explored once we head back to the inner dimension.”</p>
-                                <p class="sc-break">At Wolfgang's question, Moa thought back and answered.</p>
-                                <p class="sc-break">“They said the Dark Matter we collect can imprint those memories onto the enhancement suits.<br>
-                                    And... there are ways to keep your memories, but they'd be much more dangerous.<br>
-                                    In a way, this is a Lord's domain too...<br>
-                                    So think of the memory loss as a kind of safety belt. That's what Noah said.”</p>
-                                <p>“I see... A shame, but it can't be helped.”</p>
-                                <p>“I guess she's still worried about what happened at the Library. It all worked out, so she doesn't need to fret so much...”</p>
-                                <p class="sc-break">Though disappointed that they couldn't take their memories with them, the Wildhuter team accepted it without complaint.<br>
-                                    Perhaps because they thought of Noah, who had been especially worried about the Closers' safety ever since the Infinite Library expedition.</p>
-                                <p class="sc-break">“Moa, are you all right?<br>
-                                    It's one thing for us, but you'll keep all your memories from the Museum intact.”</p>
-                                <p>“Hehe, of course! For me, it's like using a map to show someone around the alley in front of my house.<br>
-                                    I'll take everyone somewhere you can mine safely!”</p>
-                                <p class="sc-break">Noah had plenty of worries, but Gremory insisted she had handpicked the safest spots possible,<br>
-                                    and Moa wasn't the least bit nervous. She seemed excited, as if inviting guests to her hometown.<br>
-                                    Seeing her so unusually confident, Pai felt proud of her,<br>
-                                    and nodded as if reassured.</p>
-                                <p class="sc-break">Before long, the Wildhuter team arrived at the predicted site.<br>
-                                    Waiting for them was an almost overwhelming amount of Dark Matter.</p>
-                                <p>The prototype suits let them endure it, but holding out against<br>
-                                    the abnormal gravity, which seemed ready to devour all existence, was no easy feat.<br>
-                                    For hours, amid a flood of remnants from infinite times and spaces, the collectors' gauges slowly rose,<br>
-                                    and the Closers came face to face, again and again, with the future selves they might one day become.</p>
-                                <p>Some of those selves watched the Closers with curious eyes,<br>
-                                    and some came over to talk, or even shared their power with them on a whim.</p>
-                                <p class="sc-break">By the time the abnormal gravity subsided and the collectors chimed to signal they were full,<br>
-                                    the kids were bursting with excitement, eager to show off the futures they had seen.</p>
-                                <p class="sc-break">“I was such a cool grown-up! It's like I'd become someone truly worthy of being called flawless!”</p>
-                                <p>“Seth too! Seth saw a Seth way more grown-up than Seth! That Seth said Seth can become like that too!”</p>
-                                <p>“My future self seemed a lot calmer than I expected, but still really cool.<br>
-                                    I wonder if I'll grow up to be like that someday...”</p>
-                                <p class="sc-break">Not everyone, however, seemed pleased with what they had seen.</p>
-                                <p class="sc-break">“The master of the Library, huh... Not exactly thrilled about that.”</p>
-                                <p>“Nor am I. Fully embracing the power of the Polar Zone...<br>
-                                    That is a choice I simply cannot understand.”</p>
-                                <p class="sc-break">“Moa! What about you, Moa?”</p>
-                                <p class="sc-break">At Luna's question, Moa recalled what she had seen.<br>
-                                    She hadn't fully regained her power as a Lord, yet she looked far more grown-up than she ever had as one.<br>
-                                    It even occurred to her that she might have looked a bit like the teacher who once taught her the Law.</p>
-                                <p>Moa thought back on all the bonds she had formed since becoming human.<br>
-                                    The teacher who sacrificed the last of her power to save her. Her new teachers and seniors.<br>
-                                    All the others who had welcomed her, a stranger, among them.<br>
-                                    And Anna, who sacrificed herself for Moa's future and everyone else's.</p>
-                                <p>It was because of all of them that she could face a better future.<br>
-                                    So there was only one answer she could give.</p>
-                                <p class="sc-break">“It was the best future ever. So good that I want to become like that someday, no matter what!”</p>
-                                <p>“Right? I knew it! Moa comes through when it counts!”</p>
-                                <p>“It was such a great experience, it's a shame we can't take the memories with us.”</p>
-                                <p>“Thanks for bringing Seth, Star-Eyes!”</p>
-                                <p class="sc-break">The other students beamed as if they'd known Moa's answer all along,<br>
-                                    and seeing that, the teachers couldn't help but chuckle too.</p>
-                                <p class="sc-break">“Well, the kids are this happy about it... Let's follow their lead and look on the bright side.”</p>
-                                <p>“...Yes. If it helps, I suppose I should accept this power too. While making sure I don't end up facing that same future.”</p>
-                                <hr class="sc-line">
-                                <p>On the way back,<br>
-                                    when they heard the enhancement suit still didn't have a name,<br>
-                                    the kids started chattering excitedly all over again.</p>
-                                <p class="sc-break">“Then how about we name it? Something super cool!”</p>
-                                <p>“Ooh! Good idea! Star-Eyes, you name it!”</p>
-                                <p>“Yeah. You worked the hardest, so Noah would probably go with your idea, right?”</p>
-                                <p>“Hehe. Actually, I do have a name in mind...”</p>
-                                <p class="sc-break">Encouraged by her seniors, Moa shyly revealed the name she had been saving for the suit.</p>
-                                <p class="sc-break">“Void the Universe. What do you think?”</p>
-                                <p>“That sounds weirdly familiar...”</p>
-                                <p class="sc-break">Luna sighed, remembering the first time she met Moa.<br>
-                                    Perhaps taking that as a sign the name didn't land,<br>
-                                    Moa thought hard for a moment, then suggested a new one.</p>
-                                <p class="sc-break">“Oh, or...! The King-God-General-Emperor-Majesty-Hyper-Ultra-Fantastic Enhancement Suit... How's that?”</p>
-                                <p class="sc-break">“Whoa! That's amazing?! It's like it's S-tier pretending to be B-movie cheese!”</p>
-                                <p>“I knew you'd get it, Soma! That's exactly what I was going for!”</p>
-                                <p class="sc-break">Soma jumped on board right away,<br>
-                                    and soon the two of them were locked in a heated debate over which words to tack on next.</p>
-                                <p class="sc-break">And everyone except those two had the very same thought at that moment:<br>
-                                    No. Honestly, Void the Universe sounds a hundred times better.</p>
-                            </section>
+            <section v-show="scenarioTeam === 0" aria-label="Wildhüter story">
+              <p>Master, I trust you have been well. Please forgive the delay in my report. I recently took on a new project, and it has kept me rather busy.</p>
+              <p>A short time ago, while we were integrating the Infinite Library into the Ark, a Dimensional Monster named Belkis seized control of the Closers’ bodies.</p>
+              <p>Thanks to the Closers’ quick thinking, the Lord of Foresight awoke, and the incident ended without further mishap. Had circumstances not aligned so miraculously in our favor, we might all have been wiped out before we could do a thing. I deeply regret sending the Closers into a Lord’s domain unprotected, however far it may have fallen into ruin.</p>
+              <p>Still, given the battles ahead, we must bolster our forces even at some risk. To that end, I intend to develop a suit that will allow the Closers to explore a Lord’s domain safely.</p>
+              <p>It must sustain a human body beyond Earth and in the outer dimensions, protect the wearer’s sense of self from those who would steal it, and bring out the full potential of each Closer’s unique Phase Force.</p>
+              <p>There is a limit to what I can accomplish with the technology at my disposal, so I sought the advice of an expert. Dr. Gremory, the Machine King’s eldest daughter, is a genius who has mastered the technologies of humans and Dimensional Monsters alike.</p>
+              <p>The moment she finished reading my proposal, she informed me that I was the worst client imaginable. Had she possessed the technology to build such a thing, she said, she would have solved the problem of dimensional pressure long ago.</p>
+              <p>Even so, she pronounced the project exceedingly difficult but by no means impossible, and readily agreed to join me.</p>
+              <p>Unfortunately, we now have a rather tight deadline. We have until the next version of the Machine King is ready…</p>
+              <p>The suit consists largely of dark matter found only in the Absolute Void. The Machine King can quantify anomalies there, so we must gather as much as we can in his absence.</p>
+              <p>When I offered to help in any way I could, I was assigned to data analysis. My task was to find a safe route in for the Closers, beyond the gaze of the Great Will.</p>
+              <p>And so I tried my hand at what is known as… pulling an all-nighter. To my surprise, sitting still all night reading technical jargon is quite physically taxing.</p>
+              <p>Mois so often spends the night at her computer that I assumed it would be easy… If even I can feel the effects, the toll on a human body must be far greater. From now on, I really must see to it that she stops staying up all… night…?</p>
+              <p>I… don’t think I stay up that often…</p>
+              <p>Eek!! N-Noah?! No! I swear I only read one page…! D-don’t be mad…!</p>
+              <hr class="sc-line">
+              <p>In the dim lounge of the Strategic Ark, two mugs were set down beneath a soft blue light. The sweet scent rising from them was cocoa with marshmallows melted into it, one of the gifts Mois had brought back since she’d been free to come and go from the Museum.</p>
+              <p>The Museum was always kept at a constant temperature. Still, Mois rubbed her hands against her mug as if to warm them. Somehow, the gaze of the person sitting opposite her felt a little chilly.</p>
+              <p class="sc-break">“Noah, I’m sorry. It’s just… it was right there on the table. I’d never seen you write anything before, so I got curious. I only meant to read a little…”</p>
+              <p>“You don’t have to apologize. I’m at fault, too, for leaving something important lying around.”</p>
+              <p class="sc-break">At the word “important,” Mois stole another glance at Noah. This time, though, she didn’t look quite so downcast. Was she thrilled to have stumbled on a secret? Or reassured to know that Noah worried about her…? Whatever the reason, the corners of her mouth kept inching upward. Noah decided to change the subject and get to the matter at hand.</p>
+              <p class="sc-break">“Actually, there’s something I’d like you to do for me.”</p>
+              <p class="sc-break">Noah explained the project. Mois had probably picked up the gist of it from peeking at her diary, but Noah would need her active help with this one. She owed her a fuller explanation.</p>
+              <p class="sc-break">“To complete the suits, we need dark matter imbued with the properties of the Void. The Void is darkness untouched by even a glimmer of light. It’s empty because there’s nothing in it. And because it’s empty, it seeks to fill that emptiness. Gremory, Gomory, and I are using that very property to make up for whatever the wearer lacks in experience or skill. That’s the principle behind our high-dimensional adaptive suits.</p>
+              <p>“Which means we have to enter the Absolute Void, where there are vast deposits of dark matter… And I’d like you and the other Closers to do it, since you’ll be wearing the suits. Only through direct contact with you can the dark matter take on the properties of the Void best suited to each of you. We’ve narrowed it down to a few promising mining sites, but given where they are…”</p>
+              <p class="sc-break">The Great Will was currently using the Macrovoid, the best-known safe zone in the Absolute Void, as a meeting place for the Legion Commanders. Of course, it was only safe by their standards. For the Closers, it was the very lair of their natural enemies. The dangers of the Infinite Library paled in comparison.</p>
+              <p>Two things gave them hope. The Absolute Void was so vast that even the Lord of the Gate, who made her home there, had never charted its full extent. And the Machine King, who had been analyzing the Absolute Void on the orders of the Great Lord, had fallen silent since the last invasion.</p>
+              <p>They had to secure as much dark matter as possible before the Machine King resumed operations. That meant sending the Closers to survey dozens of potential sites in person. They simply couldn’t do it without Mois, who had once lived in the Absolute Void as the Lord of the Gate.</p>
+              <p class="sc-break">“I see… Come to think of it, I haven’t been back once since I became human.”</p>
+              <p class="sc-break">The awkwardness in Mois’s voice seemed to confirm Noah’s fears. She was reminding Mois that her enemies had invaded her home. Asking this of her might well reopen old wounds.</p>
+              <p>Worried as she was, Noah had found the courage to ask. Mois needed this project, too. She had a mission to reclaim the Laws of the Gate. Noah couldn’t keep asking her to do nothing but prepare an escape route.</p>
+              <p class="sc-break">“Okay. I’ll do my best. Leave it to me.”</p>
+              <p class="sc-break">To Noah’s relief, Mois answered with spirit. “I mean it!” she added, as if to reassure her. And it struck Noah all over again.</p>
+              <p>Once, this Lord had lost all her power and fallen into despair. The girl Noah had thought she’d have to protect forever was growing up with every new bond she formed. And just as she had when she was a Lord, she was choosing her own path and following it forward.</p>
+              <p>Noah made no effort to hide her smile.</p>
+              <p class="sc-break">“Thank you, Mois. I’m counting on you.”</p>
+              <hr class="sc-line">
+              <p>“So, to sum up, we’re heading into the Absolute Void… specifically, a place where space and time are warped. Right?”</p>
+              <p>“Yes. It’d be nice if we could mine somewhere safer, but the Great Will’s servants have been making one Dimension Leap after another without a second thought. They’ve used up huge amounts of dark matter…”</p>
+              <p>“Ooh… Star-Eyes sounded really smart just now.”</p>
+              <p class="sc-break">Wildhüter was the first team Mois guided into the Void. Following the coordinates Gremory and Gomory had given them, they were making their way deep into the Absolute Void, toward a new safe zone the Nameless Legion had yet to discover. There, they would find a fair amount of dark matter that met their needs.</p>
+              <p>Each member of Wildhüter wore a prototype suit and carried a dark matter collector supplied by Gremory. Soma held her empty collector up to the light and murmured,</p>
+              <p class="sc-break">“So when we get there, this thing’ll fill up all by itself? Neat…”</p>
+              <p class="sc-break">There were places in the Absolute Void where space and time held steady, like the Macrovoid. Far more common were places where they didn’t. Space and time were distorted at their destination, too. The properties of the Void were particularly strong there. To fill whatever was missing in those who entered, it would show them visions drawn from countless times and places.</p>
+              <p>The phenomenon could erase someone from existence entirely. But the greater the risk, the greater the opportunity to grow. They might come away with power and combat experience beyond their limits as Closers.</p>
+              <p class="sc-break">“Is there any point in going there ourselves, though? We came through the Museum. Once we’re back in the internal dimension, we’ll forget the whole expedition.”</p>
+              <p class="sc-break">Mois thought back to what she’d been told before answering Wolfgang.</p>
+              <p class="sc-break">“Apparently, they can use the dark matter we collect to imprint those memories on our suits. And… there is a way we could keep our memories, but it’d be much more dangerous. In a way, this is a Lord’s domain, too… So think of losing our memories as a sort of seat belt. That’s what Noah said.”</p>
+              <p>“Right… Shame, but I guess that’s how it has to be.”</p>
+              <p>“She must still be thinking about what happened at the Library. It all worked out in the end. I wish she wouldn’t take it so much to heart…”</p>
+              <p class="sc-break">The members of Wildhüter were sorry they couldn’t take their memories home, but they accepted it without protest. Perhaps they were remembering how much more anxious Noah had been for their safety since the expedition to the Infinite Library.</p>
+              <p class="sc-break">“Mois, will you be all right? It’s one thing for us, but you’ll remember everything that happens in the Museum, won’t you?”</p>
+              <p>“Hehe, of course! It’s like guiding someone down my own street, and I even have a map! I’ll only take you where it’s safe for everyone to mine!”</p>
+              <p class="sc-break">Noah had her worries, but Gremory prided herself on having picked the safest spots possible. And Mois showed no sign of nerves. She seemed delighted, as if she’d invited guests to her hometown. It was rare to see her so sure of herself. Bai couldn’t help feeling a little proud as she nodded in relief.</p>
+              <p>Before long, Wildhüter reached the predicted site. What awaited them was an almost overwhelming mass of dark matter.</p>
+              <p>Their prototype suits kept them on their feet, but it was a struggle to withstand the strange pull of gravity that threatened to swallow everything in existence. For hours, remnants of countless times and places rained down on them. As the gauges on their collectors slowly climbed, the Closers came face-to-face, time and again, with the people they might one day become.</p>
+              <p>Some of those other selves studied the Closers with open curiosity. Others came over to talk or simply shared their power without so much as asking.</p>
+              <p>By the time gravity settled back to normal and the dark matter collectors chimed to signal they were full, the children were bursting to tell one another all about their future selves.</p>
+              <p class="sc-break">“I was such a cool grown-up! I think I finally became someone worthy of being called flawless!”</p>
+              <p>“Seth, too! That Seth was much more grown-up than Seth! She said Seth could be like that, too!”</p>
+              <p>“Future me was quieter than I expected, but she was pretty cool. I wonder if I’ll grow up to be like her someday…”</p>
+              <p class="sc-break">It seemed that not everyone was quite so taken with what they’d seen.</p>
+              <p class="sc-break">“Master of the Library, huh…? Can’t say I’m thrilled.”</p>
+              <p>“Nor am I. To embrace the full power of the Pole… I cannot understand why I would make that choice.”</p>
+              <p>“Mois! What about you?”</p>
+              <p class="sc-break">At Luna’s question, Mois pictured the person she’d seen. She hadn’t fully regained her powers as a Lord, yet she’d looked far more grown-up than she ever had as one. In fact, she’d reminded Mois a little of the teacher who had taught her the Laws.</p>
+              <p>Mois thought of the bonds she’d formed since becoming human. The teacher who had given up the last of their power to save her. Her new teachers and the older students. All the people who had welcomed her when she was a stranger. And Anna, who had sacrificed herself for Mois’s future and everyone else’s.</p>
+              <p>It was thanks to all of them that she’d been able to glimpse a better future. There was only one answer she could give.</p>
+              <p class="sc-break">“It was the best future I could ask for. So good that I want to be just like her someday!”</p>
+              <p>“Right? I knew it! Our Mois can really pull through when it counts!”</p>
+              <p>“It was such a great experience. It’s a shame we can’t keep the memories.”</p>
+              <p>“Thanks for bringing us, Star-Eyes!”</p>
+              <p class="sc-break">The other students beamed as if they’d known what Mois would say all along. At the sight of them, the two teachers couldn’t help but smile.</p>
+              <p class="sc-break">“Well, the kids are happy… Maybe we should take a page out of their book and look on the bright side.”</p>
+              <p>“…Yes. If this power can help us, I suppose I should accept it. And take care to avoid that same future.”</p>
+              <hr class="sc-line">
+              <p>On the way back, the children learned that the suits still didn’t have a name. The excited chatter started up all over again.</p>
+              <p class="sc-break">“Then why don’t we name them? Something really cool!”</p>
+              <p>“Ooh! Good idea! Star-Eyes, you pick the name!”</p>
+              <p>“Yeah. You worked the hardest out of all of us. I bet Noah would listen to you.”</p>
+              <p>“Hehe. Actually, there is a name I’ve been thinking about…”</p>
+              <p class="sc-break">Encouraged by the older students, Mois shyly shared the name she’d been keeping to herself.</p>
+              <p class="sc-break">“Void the Universe. What do you think?”</p>
+              <p>“I feel like I’ve heard that somewhere before…”</p>
+              <p class="sc-break">For the first time in ages, Luna thought back to the day she’d met Mois. She let out a groan. Mois must have taken that to mean Luna didn’t like the name. After some serious thought, she offered another.</p>
+              <p class="sc-break">“O-or…! How about the King God General Emperor Majesty Hyper Ultra Fantastic Suit…?”</p>
+              <p>“Ooh! That’s perfect! It’s got that A-list quality with a deliberate B-movie feel!”</p>
+              <p>“I knew you’d get it, Soma! That’s exactly what I was going for!”</p>
+              <p class="sc-break">Soma was on board in an instant. Soon the two were deep in a heated debate over what other adjectives they could squeeze in.</p>
+              <p>At that very moment, everyone else had exactly the same thought.</p>
+              <p>No. Void the Universe was a hundred times better.</p>
+            </section>
+            <section v-show="scenarioTeam === 1" aria-label="Black Lambs story">
+              <p>The Strategic Ark was built for the Closers who would face formidable enemies on the front lines.</p>
+              <p>It had been quietly preparing for the future, absorbing the remnants of the Library left behind by the Lord of Foresight. Ever since work began on the suits, however, the place had grown increasingly chaotic.</p>
+              <p>Countless monitors kept constant watch over the mining sites in the Absolute Void. Materials from the Infinite Library that the Ark had yet to absorb filled every available corner. New machinery had been brought in to manufacture the equipment, and the owner of the machines and her temporary assistant had practically moved in, eating and sleeping aboard the Ark.</p>
+              <p>Naturally, meetings, consultations, and arguments came around several times a day.</p>
+              <p class="sc-break">“An angel soaring through space? Dull! Boring and pretentious! I bet UNION used that tired old concept over a decade ago!”</p>
+              <p>“W-well, yes, I did find records of similar research at UNION! But you don’t have to put it like that! And what about your design? How do you expect them to fight in space lugging all that bulky equipment around? Even with the nanobots helping…!”</p>
+              <p>“Hmph! Did you think it would be easy for humans to survive in a Lord’s domain? If they can’t carry that much, they’ll just have to die!”</p>
+              <p class="sc-break">One of the voices belonged to Noah, mistress of the Museum and the Strategic Ark.</p>
+              <p>The other belonged to Dr. Gremory, lead developer on the high-dimensional adaptive suit project.</p>
+              <p>For days, the two Dimensional Monsters had been arguing over how much Void technology to use on the Closers and what their suits should look like.</p>
+              <p>Hoping to do something for the Closers, Gomory had volunteered as a temporary assistant and followed her “big sister” here. Now she stood fidgeting between them, unable to take sides.</p>
+              <p class="sc-break">“Gremory… You do remember why we’re making these suits, don’t you?”</p>
+              <p>“I’m saying they’ll need at least this much to stay safe! And what’s wrong with Bebear, anyway? Simple, cute, packed with features! If they really can’t handle it, I, the great Gremory, could personally perform the procedure to fuse them with it!”</p>
+              <p>“That last one isn’t even a suit anymore! A surgical procedure?! Absolutely not!”</p>
+              <p class="sc-break">Gomory shrank back at Noah’s emphatic refusal.</p>
+              <p>Gremory’s proposed Bebear Suit might have been a disaster aesthetically, but as far as Gomory was concerned, its functionality was flawless.</p>
+              <p>Of course, Noah had a point, too. The Scribe of Dawn had watched over humanity for ages and grown fond of them. She probably had a better grasp of what humans were like and what they’d want.</p>
+              <p>But Gomory understood exactly where Gremory was coming from. Given her way, she too would have armed the Closers with enough firepower to lay out the Great Will in a single blow.</p>
+              <p>Still, she wasn’t as stubborn as her sister, and she had more respect for the Closers’ wishes. Surely she could find a way to reconcile the two designs. With that thought, Gomory raised her hand.</p>
+              <p class="sc-break">“I-I have a good idea, too!”</p>
+              <p class="sc-break">Fortunately, the two Dimensional Monsters calmed down and listened attentively as Gomory bravely spoke up.</p>
+              <p>Once she got to the point, though, they got even angrier and threw her out.</p>
+              <hr class="sc-line">
+              <p>With the mistress of the Strategic Ark away, her guests sat together in the lounge, sipping from their cups.</p>
+              <p>Gomory had greeted the Black Lambs in Noah’s place. Though barely steady on her feet, she’d insisted on playing host.</p>
+              <p>No one thought twice about it when J offered the exhausted Gomory one of his special health drinks. But the moment she started dividing that grotesque concoction among everyone’s mugs of cocoa, they dragged her out of the kitchenette in horror.</p>
+              <p>While the others cleared a spot for Gomory to put her feet up, Seha deftly whipped up seven fresh mugs of cocoa.</p>
+              <p>A little embarrassed, Gomory accepted hers without protest. One sip and her eyes went round.</p>
+              <p class="sc-break">“I-it’s delicious… How did you make it?”</p>
+              <p>“There were some snacks by the kettle. I found some chocolate, so I melted it in.”</p>
+              <p>“Wow, hot chocolate made by Seha himself! What an honor!”</p>
+              <p>“It’s so good, Seha!”</p>
+              <p class="sc-break">A red-faced Seha protested that they were laying it on a little thick, but the mood had lightened. Watching them, Gomory smiled and seemed to relax.</p>
+              <p>For one person, however, the sweetness appeared to be just a little too potent.</p>
+              <p class="sc-break">“Hey, this is good! I can feel my blood sugar spiking in waves!”</p>
+              <p>“Blood sugar… spiking? Are you sure you’re okay, J?”</p>
+              <p>“He should be fine. He might just fall asleep without warning…”</p>
+              <p class="sc-break">Overhearing Yuri and Sylvi’s worried exchange, Gomory made up her mind. She’d insist that the suits include blood sugar spike protection.</p>
+              <hr class="sc-line">
+              <p>A little later, once she’d recovered, Gomory brought them up to speed.</p>
+              <p>Noah and Gremory were developing suits that would allow the Closers to explore and fight safely in deep space and even in a Lord’s domain.</p>
+              <p>They’d finished testing the prototypes and were fine-tuning each suit for its wearer. They were also drawing up specs for a standard-issue model that could be used in the internal dimension, where higher-dimensional materials were unavailable.</p>
+              <p>Gomory had helped with development as a temporary assistant. Unfortunately, her concern for the Closers’ safety had led her to make one too many unsolicited suggestions, and she’d been thrown out.</p>
+              <p>Instead, she was staying aboard the Strategic Ark to help improve security. Gomory smiled as she told them how glad she was that it had given her a chance to see the Black Lambs.</p>
+              <p>Even as she smiled, the Black Lambs couldn’t help worrying. Mois and Wildhüter had already told them the broad strokes.</p>
+              <p>Perhaps Gomory noticed their worried looks. She gave them a reassuring smile.</p>
+              <p class="sc-break">“I’m not afraid to face the ‘Machine King’ as an enemy again. Given another chance, I’d make the same choice. And I know ‘Father’ would have respected it.”</p>
+              <p class="sc-break">There was something behind those words, as if she feared something else far more. J was the first to pick up on it.</p>
+              <p class="sc-break">“The way you put that… makes it sound like there’s something you’re even more afraid of.”</p>
+              <p>“I doubt it would cost any of you your lives. But hurting you against my will… I never want to go through that again. The Scribe told me that his gaze has already reached this place. Even the Museum’s defenses won’t be able to protect me completely.”</p>
+              <p class="sc-break">It sounded like a death sentence. One by one, the worried Black Lambs spoke up.</p>
+              <p class="sc-break">“If even Noah can’t protect you, doesn’t that mean you’re in serious danger? Isn’t there another way?”</p>
+              <p>“Of course there is. I can give all my power to my sister… to Dr. Gremory. With my power, she’ll be that much safer, too.”</p>
+              <p>“Then what happens to you, Mori?”</p>
+              <p>“Don’t worry. I can go into hibernation. My chassis could use some time to recover anyway.”</p>
+              <p>“I’m glad you won’t die, but… that means we won’t get to see you for a long time.”</p>
+              <p class="sc-break">Misteltein’s face fell.</p>
+              <p>His memories of their first meeting were still hazy. Even so, he knew how deeply this girl who looked so much like Gremory cared about the Closers.</p>
+              <p>She’d risked her life alongside them to rescue the Lord of the Gate. For that, she’d been forced to take part in an invasion of the human world. The ordeal had left her exhausted in body and mind, yet here she was, still wondering what more she could do for them.</p>
+              <p>She’d willingly given up her own life for their sake. They’d given her so little in return.</p>
+              <p>That was what made it so frustrating to hear her speak so calmly about hibernation and know there was nothing he could do to help.</p>
+              <p>Then Yoon Ria and Yuri spoke up.</p>
+              <p class="sc-break">“Then let’s do everything you’ve ever wanted to do before you go into hibernation, Mori! We can all get together for a pajama party!”</p>
+              <p>“That sounds like fun! Count me in! I hope Noah and Gremory can take a break and join us, too!”</p>
+              <p>“We’re supposed to be here to test the suits. I’m not sure we’re taking this seriously enough… But for Gomory, I’ll make an exception. I’ll talk to Noah.”</p>
+              <p>“Let me know if there’s anything you want to eat. I can make most things myself. Mois said she’d bring whatever we needed to the Museum.”</p>
+              <p>“You guys…”</p>
+              <p>“Everyone…”</p>
+              <p class="sc-break">Misteltein was moved by his teammates’ kindness. Beside him, Gomory looked at the Black Lambs, every bit as overwhelmed.</p>
+              <p>They barely remembered her, yet here they were worrying about her like an old friend, doing everything they could to give her happy memories. The Closers had been just as kind the day they met. That had never changed.</p>
+              <p class="sc-break">“Thank you, my rabbits. I do hope we can make it happen.”</p>
+              <p>“Rabbits…?”</p>
+              <p class="sc-break">Misteltein tilted his head, then caught sight of Gomory’s smile and let the question go.</p>
+              <p>Plenty of Closers called people whatever they pleased. Was it really so strange for a Dimensional Monster to have an unusual name for humans?</p>
+              <p class="sc-break">“If there’s anything we can do, just say the word. You’re always helping us out. Give us a chance to return the favor.”</p>
+              <p class="sc-break">J’s reassuring words reminded Gomory of something she’d been keeping close to her chest.</p>
+              <p class="sc-break">“Well, if you insist… There is something I’d like your opinion on.”</p>
+              <p class="sc-break">Gomory fumbled for her tablet and brought up a design.</p>
+              <p>It balanced performance with the Closers’ safety. Her masterpiece. She’d kept refining it even after Noah and Gremory threw her out.</p>
+              <p>Now was the perfect time to unveil it to the Closers and put a smile on their faces.</p>
+              <hr class="sc-line">
+              <p>“Yuri, you really shouldn’t have asked if it was an enemy…”</p>
+              <p>“B-but come on! Did that look anything like a suit to you?”</p>
+              <p>“I can see how you’d get the wrong idea from the way it looked. I don’t know how it might look to a Dimensional Monster, though…”</p>
+              <p class="sc-break">The safe passage through the Absolute Void had been built using data from Wildhüter’s expedition. Safe in theory, at least. Even with endless darkness closing in on every side, the Black Lambs were still chattering about what had happened before they left.</p>
+              <p>While everyone else stared speechless at Gomory’s masterpiece, Yuri had clapped her hands in delight. “You even made us an enemy to fight for the test? It looks really strong!” Gomory’s radiant face had fallen in an instant. “It’s a suit…” she’d replied in a voice barely above a whisper.</p>
+              <p>Nothing the others said could console her after that. All they could do was make her another mug of cocoa and leave her to rest.</p>
+              <p class="sc-break">“Ahaha… If I hadn’t seen how much Mistel liked it, I might’ve said the same thing… Come to think of it, Seha, what did you think of the design? Did you like it?”</p>
+              <p>“I don’t know. It did look a little weird… But I figured if it could get me to Mom so I could save her, I didn’t really care what it looked like.”</p>
+              <p class="sc-break">Seha’s matter-of-fact reply brought the conversation to a dead stop.</p>
+              <p>Yuri and Sylvi glanced anxiously at their friend. Yoon Ria glanced around at her senior teammates and muttered, “I-I could wear it, too!” Meanwhile, Misteltein began to worry that Heaven’s Gate might refuse to admit Closers dressed in Bunny Suits.</p>
+              <p>In the end, it was J who patted his teammates on the shoulders and lifted the gloom.</p>
+              <p class="sc-break">“They all promised they’d have everything ready for us. Let’s not worry too much. Anyway, we’re almost at the spot they predicted, right?”</p>
+              <p>“Yes. They said we should start seeing anomalies around here.”</p>
+              <p>“So the Void’s going to pull in versions of us from other worlds…? Does that mean we’re about to meet our doppelgangers? I’m getting a little nervous…”</p>
+              <p>“They said none of the ones they met were hostile… Still, let’s stay alert as we move.”</p>
+              <p class="sc-break">Before long, the Black Lambs reached the predicted site. What awaited them was an almost overwhelming mass of dark matter.</p>
+              <p>Their prototype suits kept them on their feet, but it was a struggle to withstand the strange pull of gravity that threatened to swallow everything in existence.</p>
+              <p>For hours, remnants of countless times and places rained down on them. As the gauges on their collectors slowly climbed, the Closers came face-to-face, time and again, with the people they might one day become.</p>
+              <p>Some of those other selves studied the Closers with open curiosity. Others came over to talk or simply shared their power without so much as asking.</p>
+              <p>By the time gravity settled back to normal and the dark matter collectors chimed to signal they were full, every member of the Black Lambs felt the same strange sense of freedom.</p>
+              <p>The people they’d met had everything they’d secretly felt they lacked, everything they’d longed for without even knowing it.</p>
+              <p>They were incredibly strong and so at ease. They’d shared their power gladly and even offered words of encouragement.</p>
+              <p>The compassion to embrace the weak and helpless, knowing what it was like to be one of them.</p>
+              <p>The strength to protect family, friends, and anyone too weak to protect themselves.</p>
+              <p>The peace of mind to trust the kids and the younger generation enough to take a little time for himself.</p>
+              <p>The maturity to be someone his teammates could lean on.</p>
+              <p>A will that shone like a star, having reclaimed everything she’d given up.</p>
+              <p>Some of these possibilities they’d turned away from. Others they’d yearned for so fiercely it hurt. Now all of them were giving the Closers the push they needed to go on.</p>
+              <p>As if on cue, the Black Lambs turned to Seha, whose eyes were still closed.</p>
+              <p>It wasn’t hard to guess what he’d seen in the Void. They could imagine how it must have felt to come face-to-face with it, too.</p>
+              <p>So they said nothing. They simply waited for him to open his eyes.</p>
+              <p>They’d already made up their minds. Whatever Seha chose, whoever he became, they would stand by him as the Black Lambs.</p>
+              <hr class="sc-line">
+              <p>A little later, Seha slowly opened his eyes to find his teammates watching him.</p>
+              <p>He’d been on edge since his mom went missing, and they’d gone above and beyond to look out for him. Now he’d made them worry all over again. He felt so guilty and embarrassed that he tried to cover it up by sounding annoyed.</p>
+              <p class="sc-break">“W-what? Why’s everyone staring at me…?”</p>
+              <p>“You were so quiet, Seha! I was worried! Nothing weird showed up, did it?”</p>
+              <p>“Don’t worry. I had a pretty good idea what I’d see.”</p>
+              <p>“We knew you’d say that. That’s why we were worried. Let’s talk when we get back.”</p>
+              <p class="sc-break">Sylvi knew that if she kept going, she’d only end up nagging him. She adjusted the navigation system for the return trip to the Strategic Ark. Sensing that everyone had gone a little quiet, Yuri brightly changed the subject.</p>
+              <p class="sc-break">“Apparently I’m a Sword Master or something? We sparred for a bit, and wow, was she strong! How about you guys?”</p>
+              <p>“The me I met was really smart. So smart that Bona and Gremory wanted me on their research team!”</p>
+              <p>“That’s so cool! I was some kind of superstar idol Closer! I had fans all over the universe!”</p>
+              <p>“Well, here I was wondering why the other me had gotten so lazy… Guess it’s because you kids turned out to be so dependable.”</p>
+              <p class="sc-break">Even Seha, who’d fallen into an awkward silence, cracked a smile at J’s joke.</p>
+              <p class="sc-break">“It’s not like you could get any stronger, J. Instead of envying the other you, why don’t you start taking it easy now?”</p>
+              <p>“Yeah, J! Leave the hard stuff to us and get some rest!”</p>
+              <p>“Listen to you kids… I’m still an active-duty Closer, you know!”</p>
+              <p class="sc-break">Soon everyone was talking over one another again. Watching her teammates, Yoon Ria remembered the conversation she’d had with the other members of U-Lovers not long ago.</p>
+              <p>Just after Phenex fell in Incheon, the girls had gotten in touch through Suyeon. They were thrilled. “Our youngest, one of the Black Lambs!” But they’d also wanted to know if anyone on the team or any of the other UNION agents had been giving her a hard time.</p>
+              <p class="sc-break">‘I’m doing great. Everyone here’s so nice to me. They’re all so amazing that sometimes I do worry a little about holding them back, though! Ahaha…’</p>
+              <p>‘You’re not throwing yourself into everything without thinking again, are you? You’ll wear yourself out.’</p>
+              <p class="sc-break">Yoon Ria had meant it as a passing remark. But even in those few words, Seorin had heard the strain and uncertainty in the youngest member’s voice. It had been so long since she’d heard the eldest fuss over her that Yoon Ria couldn’t stop grinning. That earned her another scolding for giggling when someone was genuinely worried about her.</p>
+              <p class="sc-break">‘Ria, remember what we told you? That you’d make a great Closer, too? You know we didn’t just say that to make you feel good, right?’</p>
+              <p class="sc-break">She’d never told the girls about her life before she became an idol. But whenever the news covered the Black Lambs and how they’d protected New Seoul and Busan, she’d sometimes joke that she’d wanted to be a Closer just like them.</p>
+              <p>Every time, the girls would assure her that the Black Lambs would make a special exception to recruit their youngest. Sometimes they’d joke about forming their own Closer team, U-Lovers, and defending New Seoul together. Whenever the memory of David abandoning her dragged her down, it had meant so much to hear those words from the girls who were always in her corner.</p>
+              <p class="sc-break">‘We know you have hard days. We know you get discouraged, too. But we also know you’re the kind of girl who gets back up, time after time, and gives everyone a smile. All you need to do is take care of yourself.’</p>
+              <p>‘Ria! Our baby! You know we’re cheering you on, right?’</p>
+              <p>‘You’ve got teammates now. No more trying to do everything on your own like last time!’</p>
+              <p>‘And if anyone gives you trouble, you’d better tell us! Got it?’</p>
+              <p class="sc-break">Seorin had been perfectly serious when she urged Yoon Ria to look after her health. The others had all chimed in, each eager to give their youngest a word of encouragement.</p>
+              <p>Only a short time ago, New Seoul had been a living hell. Poisonous fumes had spread through the city, Dimensional Monsters had swarmed the streets, and everywhere you looked, buildings were collapsing or going up in flames.</p>
+              <p>The girls must have been so scared. I’ll have to put their minds at ease.</p>
+              <p>That was what she’d promised herself before they got in touch. Instead, she’d forgotten all about it and shouted “Thank you!” and “I love you!” until the girls were sick of hearing it. Even now, the memory filled her with happiness and the comforting certainty that she had people to lean on.</p>
+              <p>Yoon Ria looked at the backs of the Black Lambs walking a few steps ahead of her.</p>
+              <p>Once, she’d watched those backs with a tangle of admiration and envy. Now those same people stood between her and danger, showing her the way forward.</p>
+              <p class="sc-break">“Ria? What’s wrong? Did something happen?”</p>
+              <p class="sc-break">Feeling her gaze, Sylvi had turned to call out to her. Yoon Ria snapped back to the present and flashed her a bright smile.</p>
+              <p class="sc-break">“Ahaha, it’s nothing! It just hit me how lucky I am!”</p>
+              <p class="sc-break">The girls who’d patted her on the back and cheered her on as she made a fresh start. Her senior teammates, who showed her the way so she could press on without hesitation. And her other self from another world, who’d told her she didn’t have to give anything up.</p>
+              <p>Carrying their encouragement in her heart, the youngest member of U-Lovers and the newest member of the Black Lambs followed her friends forward, one step at a time.</p>
+            </section>
           </div>
         </div>
       </dialog>
     </section>
 
     <!-- 코스튬 획득 방법 -->
-    <section class="wh-acquisition" aria-label="How to obtain the costume">
-      <h2 class="wh-h2"><span class="wh-h2-main">How to Obtain</span></h2>
-      <p class="wh-acq-lead">From the <b>&ldquo;Maison de Ether&rdquo;</b> menu in the Union Store,<br><em>&lt;Void the Universe&gt;</em><br>costumes are available!</p>
-      <p class="wh-acq-period">Maison de Ether Wildhuter Sale Period<br>{{ cfg.salePeriod }}</p>
+    <section class="wh-acquisition" aria-label="How to get the costume">
+      <h2 class="wh-h2"><span class="wh-h2-main">How to Get the Costume</span></h2>
+      <p class="wh-acq-lead">Get the <em>&lt;Void the Universe&gt;</em> costume<br>from <b>Maison d’Éther</b> in the UNION Store!</p>
+      <p class="wh-acq-period">Maison d’Éther · Black Lambs Sale Period<br>{{ cfg.salePeriod }}</p>
       <div class="wh-ov wh-ov--s5">
-        <img src="images/section5.webp" width="1211" height="606" alt="" loading="lazy">
-        <span class="ov ov-h" style="left:434px;top:61px">Void the Universe <b>Outfit 6 Parts</b> – Obtained with each part's Exchange Ticket</span>
+        <img src="images/section5-bl.webp" width="1211" height="606" alt="" loading="lazy">
+        <span class="ov ov-h" style="left:434px;top:61px">Void the Universe · <b>6 Costume Pieces</b><br><small>Redeem tickets for your current character’s costume pieces.</small></span>
         <span v-for="p in parts" class="ov ov-l" :style="{ left: p.x + 'px', top: '231px' }">{{ p.t }}</span>
-        <span class="ov ov-h" style="left:434px;top:337px">Void the Universe <b>Accessory 4 Parts</b></span>
+        <span class="ov ov-h" style="left:434px;top:337px">Void the Universe · <b>4 Accessories</b></span>
         <span v-for="a in accs" class="ov ov-l" :style="{ left: a.x + 'px', top: '520px' }" v-html="a.t"></span>
-        <span class="ov ov-h" style="left:1040px;top:62px">Outfit Exchange Ticket<br>Full Set Box</span>
+        <span class="ov ov-h" style="left:1040px;top:62px">Costume Exchange Ticket<br>Full Set Box</span>
         <span class="ov ov-h" style="left:1040px;top:338px">Accessory Full Set Box</span>
       </div>
     </section>
@@ -349,18 +414,18 @@
     <section class="wh-rewards" aria-label="Key cumulative purchase rewards">
       <h2 class="wh-h2"><span class="wh-h2-main">Cumulative Purchase Rewards</span></h2>
       <div class="wh-ov wh-ov--s6">
-        <img src="images/section6.webp" width="927" height="767" alt="" loading="lazy">
+        <img src="images/section6-bl.webp" width="927" height="767" alt="" loading="lazy">
         <template v-for="(r, i) in rewards">
           <span class="ov ov-count" :style="{ left: '139px', top: rewardY[i] + 'px' }">{{ r.n }}<small>Purchases</small></span>
           <span class="ov ov-reward" :style="{ left: '356px', top: rewardY[i] + 'px' }">{{ r.t }}</span>
         </template>
       </div>
-      <a class="wh-btn-info" :href="cfg.productUrl" target="_blank" rel="noopener noreferrer" @click="go($event, cfg.productUrl)">View Product Details</a>
+      <a class="wh-btn-info" :href="cfg.productUrl" target="_blank" rel="noopener noreferrer" @click="go($event, cfg.productUrl)">View Details</a>
     </section>
   </main>
 
   <script src="js/vendor/vue.min.js"></script>
-  <script src="js/config.js?v=20261211a"></script>
+  <script src="js/config.js?v=20261229a"></script>
   <script>
     document.getElementById("navLogo").href = CLS_CONFIG.homeUrl;
     document.getElementById("navHome").href = CLS_CONFIG.homeUrl;
@@ -372,6 +437,6 @@
       this.setAttribute("aria-expanded", open);
     });
   </script>
-  <script src="js/app.js?v=20261203i"></script>
+  <script src="js/app.js?v=20261229a"></script>
 </body>
 </html>
