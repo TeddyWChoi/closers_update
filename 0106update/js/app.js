@@ -1,8 +1,9 @@
 /* Closers - Ethereal Costume "Void the Universe" / Black Lambs · Wildhüter (EN) / Vue 2 */
 (function () {
   var C = window.CLS_CONFIG;
-  var asked = new URLSearchParams(location.search).get("release");
-  var releaseKey = Object.prototype.hasOwnProperty.call(C.releases, asked) ? asked : C.release;
+  // 주소의 ?release=wildhuter / ?release=blacklambs (대소문자 무관). 없으면 config.js 의 release
+  var asked = (new URLSearchParams(location.search).get("release") || "").toLowerCase();
+  var releaseKey = Object.keys(C.releases).filter(function (k) { return k.toLowerCase() === asked; })[0] || C.release;
   var REL = C.releases[releaseKey];
   var isBL = releaseKey === "blackLambs";
   document.title = "[CLOSERS] Ethereal Costume: Void the Universe – " + REL.team;

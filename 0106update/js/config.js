@@ -11,7 +11,7 @@ window.CLS_CONFIG = {
 
   // 지금 출시 중인 팀. 검은양 출시일(2027-01-19)에 "blackLambs" 로 바꾸면
   // 첫 화면·영상·판매 기간·보상·아이콘이 검은양으로 바뀌고 검은양 팀 버튼이 열립니다.
-  // (미리 확인: 주소 뒤에 ?release=blackLambs)
+  // (미리 확인: 주소 뒤에 ?release=wildhuter 또는 ?release=blacklambs)
   release: "wildhuter",
 
   // 팀별 날짜·판매 기간·유튜브 영상 ID (영상은 현재 한국판 — 글로벌 영상이 나오면 교체)
