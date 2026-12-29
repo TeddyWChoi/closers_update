@@ -7,6 +7,7 @@
   var REL = C.releases[releaseKey];
   var isBL = releaseKey === "blackLambs";
   document.title = "[CLOSERS] Ethereal Costume: Void the Universe – " + REL.team;
+  var isApple = /Apple/.test(navigator.vendor);
   var ID = /^[A-Za-z0-9_-]{11}$/;
 
   // 팀 순서: 사냥터지기 / 검은양(출시 후 오픈) / 시궁쥐·늑대개(미오픈)
@@ -215,7 +216,7 @@
     },
     computed: {
       slide: function () { return this.slides[this.index]; },
-      webm: function () { return "images/webm/" + this.slide.file + ".webm?v=2"; },
+      webm: function () { return this.clip(this.slide.file); },
       voice: function () { return "images/voice/" + this.slide.file + ".mp3"; }
     },
     watch: {
@@ -229,6 +230,16 @@
       }
     },
     methods: {
+      // 사파리(아이폰 포함)는 webm 투명 배경을 지원하지 않음 → 첫 화면은 투명 mov, 슬라이드는 mp4
+      // (투명 mov 는 반드시 애플 avconvert 로 만들 것. ffmpeg 로 만든 것은 사파리에서 재생되지 않음)
+      clip: function (f) {
+        if (!isApple) return "images/webm/" + f + ".webm?v=2";
+        return "images/safari/" + f + (f.indexOf("0-") === 0 ? ".mov" : ".mp4") + "?v=1";
+      },
+      // 섹션 이미지에서 아이콘 하나를 잘라 쓰는 배경 스타일 (x, y = 아이콘 중심)
+      sprite: function (n, x, y, size) {
+        return { width: size + "px", height: size + "px", backgroundImage: "url(images/section" + n + this.img + ".webp)", backgroundPosition: (size / 2 - x) + "px " + (size / 2 - y) + "px" };
+      },
       thumb: function (id) { return ID.test(id) ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : ""; },
       embed: function (id) { return "https://www.youtube.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0"; },
       openVideo: function (key) {

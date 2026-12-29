@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1280">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>[CLOSERS] Ethereal Costume: Void the Universe</title>
   <meta name="description" content="The Ethereal Costume &lt;Void the Universe&gt; arrives in CLOSERS.">
   <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Pretendard/Pretendard.css">
-  <link rel="stylesheet" href="css/style.css?v=20261229f">
+  <link rel="stylesheet" href="css/style.css?v=20261229i">
   <link rel="stylesheet" href="css/side-nav.css?v=20261211b">
 </head>
 <body>
@@ -25,6 +25,14 @@
     </div>
     <button type="button" class="nav-left-toggle" id="navLeftToggle" aria-label="Toggle menu" aria-expanded="true"><span></span><span></span><span></span></button>
   </nav>
+
+  <script>
+    // 휴대폰·작은 태블릿은 왼쪽 탭을 닫은 상태로 시작
+    if (window.matchMedia("(max-width: 899px)").matches) {
+      document.getElementById("navLeft").classList.remove("open");
+      document.getElementById("navLeftToggle").setAttribute("aria-expanded", "false");
+    }
+  </script>
 
   <!-- 상단 바: 로고 + Home -->
   <nav class="nav-top">
@@ -49,7 +57,7 @@
     <!-- ===== HERO (좌표는 2560px 캔버스 기준) ===== -->
     <section class="wh-hero" aria-label="Ethereal Costume release">
       <div class="wh-hero-canvas">
-        <video class="wh-hero-video" :class="'is-' + hero" :src="'images/webm/' + hero + '.webm?v=2'" autoplay muted loop playsinline aria-hidden="true"></video>
+        <video class="wh-hero-video" :class="'is-' + hero" :src="clip(hero)" autoplay muted loop playsinline aria-hidden="true"></video>
         <h1 class="wh-title">
           <span class="wh-title-glow" aria-hidden="true"></span>
           <img class="wh-title-img" src="images/title-en.webp?v=2" width="531" height="458" alt="Void the Universe – Ethereal Costume">
@@ -90,6 +98,26 @@
         <span class="ov ov-g" style="left:434px;top:1241px">10 Pieces</span>
         <span class="ov ov-t" style="left:434px;top:1275px">Physical / Psi Crit Damage Bonus <b>200%</b></span>
         <span class="ov ov-t" style="left:434px;top:1310px">Total Physical / Psi Power <b>10%</b></span>
+      </div>
+      <!-- 태블릿·모바일용 (아이콘은 위 이미지에서 잘라 씀) -->
+      <div class="wh-m">
+        <p class="m-pill">Costume Pieces</p>
+        <div class="m-card">
+          <p class="m-h">Void the Universe · <b>6 Costume Pieces</b></p>
+          <ul class="m-icons m-icons--6"><li v-for="p in parts"><i :style="sprite(2, p.x, 254, 94)"></i>{{ p.t }}</li></ul>
+          <hr>
+          <p class="m-h">Void the Universe · <b>4 Accessories</b></p>
+          <ul class="m-icons m-icons--4"><li v-for="a in accs"><i :style="sprite(2, a.x, 530, 94)"></i><span v-html="a.t"></span></li></ul>
+        </div>
+        <p class="m-pill">Set Effects</p>
+        <div class="m-card">
+          <p class="m-h">Unlocked when equipped or stored in the Wardrobe</p>
+          <p class="m-g">6 Pieces</p><p class="m-t">Normal Image, Town Motion, Battle Motion</p>
+          <p class="m-g">10 Pieces</p><p class="m-t">Complete Image, Voice, Cancel Effect</p>
+          <hr>
+          <p class="m-h">Active only while equipped</p>
+          <p class="m-g">10 Pieces</p><p class="m-t">Physical / Psi Crit Damage Bonus <b>200%</b><br>Total Physical / Psi Power <b>10%</b></p>
+        </div>
       </div>
     </section>
 
@@ -416,6 +444,19 @@
         <span class="ov ov-h" style="left:1040px;top:62px">Costume Exchange Ticket<br>Full Set Box</span>
         <span class="ov ov-h" style="left:1040px;top:338px">Accessory Full Set Box</span>
       </div>
+      <div class="wh-m m-acq">
+        <div class="m-card">
+          <p class="m-h">Void the Universe · <b>6 Costume Pieces</b></p>
+          <p class="m-t">Redeem tickets for your current character’s costume pieces.</p>
+          <ul class="m-icons m-icons--6"><li v-for="p in parts"><i :style="sprite(5, p.x, 160, 94)"></i>{{ p.t }}</li></ul>
+          <hr>
+          <p class="m-h">Void the Universe · <b>4 Accessories</b></p>
+          <ul class="m-icons m-icons--4"><li v-for="a in accs"><i :style="sprite(5, a.x, 436, 94)"></i><span v-html="a.t"></span></li></ul>
+        </div>
+        <div class="m-card">
+          <ul class="m-icons m-icons--2"><li><i :style="sprite(5, 1041, 177, 94)"></i>Costume Exchange Ticket Full Set Box</li><li><i :style="sprite(5, 1041, 453, 94)"></i>Accessory Full Set Box</li></ul>
+        </div>
+      </div>
     </section>
 
     <!-- 주요 누적 구매 보상 -->
@@ -428,6 +469,9 @@
           <span class="ov ov-reward" :style="{ left: '356px', top: rewardY[i] + 'px' }">{{ r.t }}</span>
         </template>
       </div>
+      <ul class="wh-m m-card m-rewards">
+        <li v-for="(r, i) in rewards"><span class="m-count">{{ r.n }}<small>Purchases</small></span><i :style="sprite(6, 278, rewardY[i], 72)"></i><span>{{ r.t }}</span></li>
+      </ul>
       <a class="wh-btn-info" :href="cfg.productUrl" target="_blank" rel="noopener noreferrer" @click="go($event, cfg.productUrl)">View Details</a>
     </section>
   </main>
@@ -445,6 +489,6 @@
       this.setAttribute("aria-expanded", open);
     });
   </script>
-  <script src="js/app.js?v=20261229e"></script>
+  <script src="js/app.js?v=20261229h"></script>
 </body>
 </html>
