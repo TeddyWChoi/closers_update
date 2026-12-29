@@ -14,10 +14,10 @@
 
   // 팀 순서: 사냥터지기 / 검은양(출시 후 오픈) / 시궁쥐·늑대개(미오픈)
   var teams = [
-    { name: "Wildhüter", emblem: "images/emb-team01.webp", open: true },
-    { name: "Black Lambs", emblem: "images/emb-team02.webp", open: isBL },
-    { name: "Rattus", emblem: "images/emb-team03.webp", open: false },
-    { name: "Wolf Dog", emblem: "images/emb-team04.webp", open: false }
+    { name: "Wildhüter", emblem: "images/emb-team01.webp?v=2", open: true },
+    { name: "Black Lambs", emblem: "images/emb-team02.webp?v=2", open: isBL },
+    { name: "Rattus", emblem: "images/emb-team03.webp?v=2", open: false },
+    { name: "Wolf Dog", emblem: "images/emb-team04.webp?v=2", open: false }
   ];
 
   // 상단 팀 메뉴
