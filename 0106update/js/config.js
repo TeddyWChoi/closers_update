@@ -9,18 +9,26 @@ window.CLS_CONFIG = {
     voidUniverse: "../0106update/index.html"
   },
 
-  // 히어로 날짜 줄
-  releaseDate: "JANUARY 5, 2027",
+  // 지금 출시 중인 팀. 검은양 출시일(2027-01-19)에 "blackLambs" 로 바꾸면
+  // 첫 화면·영상·판매 기간·보상·아이콘이 검은양으로 바뀌고 검은양 팀 버튼이 열립니다.
+  // (미리 확인: 주소 뒤에 ?release=blackLambs)
+  release: "wildhuter",
 
-  // 유튜브 영상 ID (현재는 한국 검은양 페이지 영상 — 글로벌 영상이 나오면 교체)
-  videos: {
-    pv: "RWc67awS_Z0",
-    town: "HtO9Jbae6cc",
-    dungeon: "y3hr4qdsPn4"
+  // 팀별 날짜·판매 기간·유튜브 영상 ID (영상은 현재 한국판 — 글로벌 영상이 나오면 교체)
+  releases: {
+    wildhuter: {
+      team: "Wildhüter",
+      releaseDate: "JANUARY 5, 2027",
+      salePeriod: "January 5, 2027 (after maintenance) – March 16, 2027 (before maintenance)",
+      videos: { pv: "lxE1LsIIJP0", town: "-gt5aJlDYoM", dungeon: "1d0-lQ_jPGY" }
+    },
+    blackLambs: {
+      team: "Black Lambs",
+      releaseDate: "JANUARY 19, 2027",
+      salePeriod: "January 19, 2027 (after maintenance) – March 30, 2027 (before maintenance)",
+      videos: { pv: "RWc67awS_Z0", town: "HtO9Jbae6cc", dungeon: "y3hr4qdsPn4" }
+    }
   },
-
-  // 메종 드 에테르 검은양 판매 기간 (종료일 미정: 확정되면 TBD 를 날짜로 교체)
-  salePeriod: "January 5, 2027 (after maintenance) – TBD (before maintenance)",
 
   // 상품 안내 바로가기 ("#" 이면 눌러도 이동하지 않음)
   productUrl: "#"

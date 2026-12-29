@@ -52,7 +52,8 @@ b { font-weight: inherit; }
 /* ===== HERO ===== */
 .wh-hero { position: relative; width: 100%; height: 1270px; overflow: hidden; }
 .wh-hero-canvas { position: absolute; top: 0; left: 50%; width: 2560px; height: 100%; transform: translateX(-50%); }
-.wh-hero-video { position: absolute; left: 880px; top: -100px; height: 1225px; width: auto; pointer-events: none; }
+.wh-hero-video { position: absolute; left: 850px; top: 0; height: 1225px; width: auto; pointer-events: none; }
+.wh-hero-video.is-0-caster { left: 880px; top: -100px; }
 
 /* 원본과 같은 정렬: 로고 금색 영역 x 677~1193(폭 516)이 아래 날짜 문구(x 682~1194)와 왼쪽·폭이 맞고, 문구 위 76px 간격 */
 .wh-title {

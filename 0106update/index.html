@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=1280">
-  <title>[CLOSERS] Ethereal Costume: Void the Universe – Black Lambs</title>
-  <meta name="description" content="The Ethereal Costume &lt;Void the Universe&gt; arrives for the Black Lambs.">
+  <title>[CLOSERS] Ethereal Costume: Void the Universe – Wildhüter</title>
+  <meta name="description" content="The Ethereal Costume &lt;Void the Universe&gt; arrives for Wildhüter.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CLOSERS">
   <meta property="og:title" content="[CLOSERS] Ethereal Costume: Void the Universe">
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Pretendard/Pretendard.css">
-  <link rel="stylesheet" href="css/style.css?v=20261229b">
+  <link rel="stylesheet" href="css/style.css?v=20261229c">
   <link rel="stylesheet" href="css/side-nav.css?v=20261211b">
 </head>
 <body>
@@ -41,12 +41,12 @@
     <!-- ===== HERO (좌표는 2560px 캔버스 기준) ===== -->
     <section class="wh-hero" aria-label="Ethereal Costume release">
       <div class="wh-hero-canvas">
-        <video class="wh-hero-video" src="images/webm/0-caster.webm?v=1" autoplay muted loop playsinline aria-hidden="true"></video>
+        <video class="wh-hero-video" :class="'is-' + hero" :src="'images/webm/' + hero + '.webm?v=2'" autoplay muted loop playsinline aria-hidden="true"></video>
         <h1 class="wh-title">
           <span class="wh-title-glow" aria-hidden="true"></span>
           <img class="wh-title-img" src="images/title-en.webp?v=2" width="531" height="458" alt="Void the Universe – Ethereal Costume">
         </h1>
-        <p class="wh-subtext"><span class="wh-sub-date">{{ cfg.releaseDate }}</span><span class="wh-sub-team">Black Lambs Release</span></p>
+        <p class="wh-subtext"><span class="wh-sub-date">{{ rel.releaseDate }}</span><span class="wh-sub-team">{{ rel.team }} Release</span></p>
       </div>
     </section>
 
@@ -65,7 +65,7 @@
     <!-- 파츠 구성 / 세트 효과 -->
     <section class="wh-section-two" aria-label="Costume parts and set effects">
       <div class="wh-ov wh-ov--s2">
-        <img src="images/section2-bl.webp" width="868" height="1380" alt="" loading="lazy">
+        <img :src="'images/section2' + img + '.webp'" width="868" height="1380" alt="" loading="lazy">
         <span class="ov ov-pill" style="left:434px;top:30px">Costume Pieces</span>
         <span class="ov ov-h" style="left:434px;top:155px">Void the Universe · <b>6 Costume Pieces</b></span>
         <span v-for="p in parts" class="ov ov-l" :style="{ left: p.x + 'px', top: '325px' }">{{ p.t }}</span>
@@ -398,9 +398,9 @@
     <section class="wh-acquisition" aria-label="How to get the costume">
       <h2 class="wh-h2"><span class="wh-h2-main">How to Get the Costume</span></h2>
       <p class="wh-acq-lead">Get the <em>&lt;Void the Universe&gt;</em> costume<br>from <b>Maison d’Éther</b> in the UNION Store!</p>
-      <p class="wh-acq-period">Maison d’Éther · Black Lambs Sale Period<br>{{ cfg.salePeriod }}</p>
+      <p class="wh-acq-period">Maison d’Éther · {{ rel.team }} Sale Period<br>{{ rel.salePeriod }}</p>
       <div class="wh-ov wh-ov--s5">
-        <img src="images/section5-bl.webp" width="1211" height="606" alt="" loading="lazy">
+        <img :src="'images/section5' + img + '.webp'" width="1211" height="606" alt="" loading="lazy">
         <span class="ov ov-h" style="left:434px;top:61px">Void the Universe · <b>6 Costume Pieces</b><br><small>Redeem tickets for your current character’s costume pieces.</small></span>
         <span v-for="p in parts" class="ov ov-l" :style="{ left: p.x + 'px', top: '231px' }">{{ p.t }}</span>
         <span class="ov ov-h" style="left:434px;top:337px">Void the Universe · <b>4 Accessories</b></span>
@@ -414,7 +414,7 @@
     <section class="wh-rewards" aria-label="Key cumulative purchase rewards">
       <h2 class="wh-h2"><span class="wh-h2-main">Cumulative Purchase Rewards</span></h2>
       <div class="wh-ov wh-ov--s6">
-        <img src="images/section6-bl.webp" width="927" height="767" alt="" loading="lazy">
+        <img :src="'images/section6' + img + '.webp'" width="927" height="767" alt="" loading="lazy">
         <template v-for="(r, i) in rewards">
           <span class="ov ov-count" :style="{ left: '139px', top: rewardY[i] + 'px' }">{{ r.n }}<small>Purchases</small></span>
           <span class="ov ov-reward" :style="{ left: '356px', top: rewardY[i] + 'px' }">{{ r.t }}</span>
@@ -425,7 +425,7 @@
   </main>
 
   <script src="js/vendor/vue.min.js"></script>
-  <script src="js/config.js?v=20261229a"></script>
+  <script src="js/config.js?v=20261229c"></script>
   <script>
     document.getElementById("navLogo").href = CLS_CONFIG.homeUrl;
     document.getElementById("navHome").href = CLS_CONFIG.homeUrl;
@@ -437,6 +437,6 @@
       this.setAttribute("aria-expanded", open);
     });
   </script>
-  <script src="js/app.js?v=20261229a"></script>
+  <script src="js/app.js?v=20261229c"></script>
 </body>
 </html>

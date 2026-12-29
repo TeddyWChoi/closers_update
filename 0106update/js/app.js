@@ -1,12 +1,17 @@
 /* Closers - Ethereal Costume "Void the Universe" / Black Lambs · Wildhüter (EN) / Vue 2 */
 (function () {
   var C = window.CLS_CONFIG;
+  var asked = new URLSearchParams(location.search).get("release");
+  var releaseKey = Object.prototype.hasOwnProperty.call(C.releases, asked) ? asked : C.release;
+  var REL = C.releases[releaseKey];
+  var isBL = releaseKey === "blackLambs";
+  document.title = "[CLOSERS] Ethereal Costume: Void the Universe – " + REL.team;
   var ID = /^[A-Za-z0-9_-]{11}$/;
 
-  // 팀 순서: 사냥터지기·검은양(오픈) / 시궁쥐·늑대개(미오픈)
+  // 팀 순서: 사냥터지기 / 검은양(출시 후 오픈) / 시궁쥐·늑대개(미오픈)
   var teams = [
     { name: "Wildhüter", emblem: "images/emb-team01.webp", open: true },
-    { name: "Black Lambs", emblem: "images/emb-team02.webp", open: true },
+    { name: "Black Lambs", emblem: "images/emb-team02.webp", open: isBL },
     { name: "Rattus", emblem: "images/emb-team03.webp", open: false },
     { name: "Wolf Dog", emblem: "images/emb-team04.webp", open: false }
   ];
@@ -163,13 +168,19 @@
   var partX = [108, 238, 368, 498, 628, 758];
   var accX = [238, 368, 498, 628];
 
+  // 아직 열리지 않은 팀의 캐릭터는 좌우 버튼에서도 빠짐
+  slides = slides.filter(function (s) { return teams[s.team].open; });
+
   new Vue({
     el: "#app",
     data: {
       cfg: C,
+      rel: REL,
+      hero: isBL ? "0-caster" : "0-mois",
+      img: isBL ? "-bl" : "",
       teams: teams,
       slides: slides,
-      index: 6, // 처음 보이는 캐릭터: 검은양 Sylvi
+      index: isBL ? 6 : 0, // 처음 보이는 캐릭터: 출시 팀의 첫 번째
       voicePlaying: false,
       voiceReady: false,
       status: "",
@@ -178,20 +189,20 @@
       parts: parts.map(function (t, i) { return { t: t, x: partX[i] }; }),
       accs: accs.map(function (t, i) { return { t: t, x: accX[i] }; }),
       rewards: [
-        { n: 50, t: "Black Lambs: Void the Universe Costume Exchange Ticket Selectable Box" },
+        { n: 50, t: REL.team + ": Void the Universe Costume Exchange Ticket Selectable Box" },
         { n: 100, t: "Void the Universe Visual Ticket Bundle" },
-        { n: 150, t: "Black Lambs: Void the Universe Costume Exchange Ticket Selectable Box" },
+        { n: 150, t: REL.team + ": Void the Universe Costume Exchange Ticket Selectable Box" },
         { n: 200, t: "Void the Universe Accessory Selectable Box" },
         { n: 250, t: "SS Guaranteed D Component : Costume ×2" },
         { n: 300, t: "Void the Universe Accessory Selectable Box" },
         { n: 350, t: "EX Guaranteed D Component : Costume" },
-        { n: 400, t: "Black Lambs: Void the Universe Complete Full Set Box" }
+        { n: 400, t: REL.team + ": Void the Universe Complete Full Set Box" }
       ],
       rewardY: [76, 162, 254, 338, 428, 515, 603, 690],
       cards: {
-        pv: { id: C.videos.pv, label: "PV" },
-        town: { id: C.videos.town, label: "Town Motion" },
-        dungeon: { id: C.videos.dungeon, label: "Battle Motion" }
+        pv: { id: REL.videos.pv, label: "PV" },
+        town: { id: REL.videos.town, label: "Town Motion" },
+        dungeon: { id: REL.videos.dungeon, label: "Battle Motion" }
       }
     },
     computed: {
