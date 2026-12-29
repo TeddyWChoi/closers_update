@@ -81,7 +81,7 @@
     <!-- 파츠 구성 / 세트 효과 -->
     <section class="wh-section-two" aria-label="Costume parts and set effects">
       <div class="wh-ov wh-ov--s2">
-        <img :src="'images/section2' + img + '.webp'" width="868" height="1380" alt="" loading="lazy">
+        <img :src="'images/section2' + img + '.webp?v=2'" width="868" height="1380" alt="" loading="lazy">
         <span class="ov ov-pill" style="left:434px;top:30px">Costume Pieces</span>
         <span class="ov ov-h" style="left:434px;top:155px">Void the Universe · <b>6 Costume Pieces</b></span>
         <span v-for="p in parts" class="ov ov-l" :style="{ left: p.x + 'px', top: '325px' }">{{ p.t }}</span>
@@ -436,7 +436,7 @@
       <p class="wh-acq-lead">Get the <em>&lt;Void the Universe&gt;</em> costume<br>from <b>Maison d’Éther</b> in the UNION Store!</p>
       <p class="wh-acq-period">Maison d’Éther · {{ rel.team }} Sale Period<br>{{ rel.salePeriod }}</p>
       <div class="wh-ov wh-ov--s5">
-        <img :src="'images/section5' + img + '.webp'" width="1211" height="606" alt="" loading="lazy">
+        <img :src="'images/section5' + img + '.webp?v=2'" width="1211" height="606" alt="" loading="lazy">
         <span class="ov ov-h" style="left:434px;top:61px">Void the Universe · <b>6 Costume Pieces</b><br><small>Redeem tickets for your current character’s costume pieces.</small></span>
         <span v-for="p in parts" class="ov ov-l" :style="{ left: p.x + 'px', top: '231px' }">{{ p.t }}</span>
         <span class="ov ov-h" style="left:434px;top:337px">Void the Universe · <b>4 Accessories</b></span>
@@ -463,7 +463,7 @@
     <section class="wh-rewards" aria-label="Key cumulative purchase rewards">
       <h2 class="wh-h2"><span class="wh-h2-main">Cumulative Purchase Rewards</span></h2>
       <div class="wh-ov wh-ov--s6">
-        <img :src="'images/section6' + img + '.webp'" width="927" height="767" alt="" loading="lazy">
+        <img :src="'images/section6' + img + '.webp?v=2'" width="927" height="767" alt="" loading="lazy">
         <template v-for="(r, i) in rewards">
           <span class="ov ov-count" :style="{ left: '139px', top: rewardY[i] + 'px' }">{{ r.n }}<small>Purchases</small></span>
           <span class="ov ov-reward" :style="{ left: '356px', top: rewardY[i] + 'px' }">{{ r.t }}</span>
@@ -472,12 +472,12 @@
       <ul class="wh-m m-card m-rewards">
         <li v-for="(r, i) in rewards"><span class="m-count">{{ r.n }}<small>Purchases</small></span><i :style="sprite(6, 278, rewardY[i], 72)"></i><span>{{ r.t }}</span></li>
       </ul>
-      <a class="wh-btn-info" :href="cfg.productUrl" target="_blank" rel="noopener noreferrer" @click="go($event, cfg.productUrl)">View Details</a>
+      <a class="wh-btn-info" :href="rel.productUrl" target="_blank" rel="noopener noreferrer" @click="go($event, rel.productUrl)">View Details</a>
     </section>
   </main>
 
   <script src="js/vendor/vue.min.js"></script>
-  <script src="js/config.js?v=20261229j"></script>
+  <script src="js/config.js?v=20261230a"></script>
   <script>
     document.getElementById("navLogo").href = CLS_CONFIG.homeUrl;
     document.getElementById("navHome").href = CLS_CONFIG.homeUrl;
@@ -489,6 +489,6 @@
       this.setAttribute("aria-expanded", open);
     });
   </script>
-  <script src="js/app.js?v=20261229k"></script>
+  <script src="js/app.js?v=20261230a"></script>
 </body>
 </html>
