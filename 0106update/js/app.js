@@ -242,7 +242,14 @@
       sprite: function (n, x, y, size) {
         return { width: size + "px", height: size + "px", backgroundImage: "url(images/section" + n + this.img + ".webp?v=2)", backgroundPosition: (size / 2 - x) + "px " + (size / 2 - y) + "px" };
       },
-      thumb: function (id) { return ID.test(id) ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : ""; },
+      thumb: function (id) { return ID.test(id) ? "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg" : ""; },
+      // 1280px 썸네일이 없는 영상은 유튜브가 120px 회색 그림을 보냄 → 640px, 480px 순으로 바꿔 씀
+      thumbFallback: function (e) {
+        var img = e.target;
+        if (img.naturalWidth > 120) return;
+        if (/maxresdefault/.test(img.src)) img.src = img.src.replace("maxresdefault", "sddefault");
+        else if (/sddefault/.test(img.src)) img.src = img.src.replace("sddefault", "hqdefault");
+      },
       embed: function (id) { return "https://www.youtube.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0"; },
       openVideo: function (key) {
         if (!ID.test(this.cards[key].id)) return;

@@ -71,7 +71,7 @@
       <div class="wh-video-card wh-pv">
         <iframe v-if="activeVideo === 'pv'" :src="embed(cards.pv.id)" title="PV" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         <template v-else>
-          <img v-if="thumb(cards.pv.id)" class="wh-video-thumb" :src="thumb(cards.pv.id)" alt="">
+          <img v-if="thumb(cards.pv.id)" class="wh-video-thumb" :src="thumb(cards.pv.id)" alt="" @load="thumbFallback" @error="thumbFallback">
           <button class="wh-video-play" type="button" @click="openVideo('pv')"><img src="images/btn_video_play.png" width="60" height="60" alt="Play PV"></button>
         </template>
         <span class="wh-label wh-label--lg">PV</span>
@@ -126,7 +126,7 @@
       <div v-for="key in ['town', 'dungeon']" class="wh-video-card">
         <iframe v-if="activeVideo === key" :src="embed(cards[key].id)" :title="cards[key].label" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         <template v-else>
-          <img v-if="thumb(cards[key].id)" class="wh-video-thumb" :src="thumb(cards[key].id)" alt="" loading="lazy">
+          <img v-if="thumb(cards[key].id)" class="wh-video-thumb" :src="thumb(cards[key].id)" alt="" @load="thumbFallback" @error="thumbFallback" loading="lazy">
           <button class="wh-video-play" type="button" @click="openVideo(key)"><img src="images/btn_video_play.png" width="60" height="60" :alt="'Play ' + cards[key].label"></button>
         </template>
         <span class="wh-label">{{ cards[key].label }}</span>
@@ -489,6 +489,6 @@
       this.setAttribute("aria-expanded", open);
     });
   </script>
-  <script src="js/app.js?v=20261230a"></script>
+  <script src="js/app.js?v=20261230b"></script>
 </body>
 </html>
