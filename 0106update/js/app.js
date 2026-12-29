@@ -17,6 +17,12 @@
     { name: "Wolf Dog", emblem: "images/emb-team04.webp", open: false }
   ];
 
+  // 상단 팀 메뉴
+  var menu = ["wildhuter", "blackLambs", "rattus", "wolfDog"].map(function (k, i) {
+    var current = k === releaseKey;
+    return { release: k, name: teams[i].name, emblem: teams[i].emblem, current: current, open: current || !!(C.teamMenu[k] && C.releases[k]) };
+  });
+
   // 슬라이드: 영상(webm)·보이스(mp3)·문구. 보이스는 원본(한국어) 음성 그대로.
   var slides = [
     {
@@ -177,6 +183,7 @@
     data: {
       cfg: C,
       rel: REL,
+      menu: menu,
       hero: isBL ? "0-caster" : "0-mois",
       img: isBL ? "-bl" : "",
       teams: teams,

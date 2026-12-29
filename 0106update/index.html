@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Pretendard/Pretendard.css">
-  <link rel="stylesheet" href="css/style.css?v=20261229c">
+  <link rel="stylesheet" href="css/style.css?v=20261229f">
   <link rel="stylesheet" href="css/side-nav.css?v=20261211b">
 </head>
 <body>
@@ -37,6 +37,14 @@
 
   <main id="app" class="wh-page" v-cloak>
     <div class="wh-bg" aria-hidden="true"></div>
+
+    <!-- 상단 팀 메뉴 (열림/Coming Soon 은 js/config.js 의 teamMenu) -->
+    <nav class="team-nav" aria-label="Void the Universe teams">
+      <template v-for="m in menu">
+        <a v-if="m.open" class="team-nav-item" :class="{ 'is-current': m.current }" :href="'?release=' + m.release.toLowerCase()" :aria-current="m.current ? 'page' : null"><img :src="m.emblem" width="28" height="28" alt=""><span>{{ m.name }}</span></a>
+        <span v-else class="team-nav-item is-soon"><img :src="m.emblem" width="28" height="28" alt=""><span>{{ m.name }}</span><small>Coming Soon</small></span>
+      </template>
+    </nav>
 
     <!-- ===== HERO (좌표는 2560px 캔버스 기준) ===== -->
     <section class="wh-hero" aria-label="Ethereal Costume release">
@@ -425,7 +433,7 @@
   </main>
 
   <script src="js/vendor/vue.min.js"></script>
-  <script src="js/config.js?v=20261229d"></script>
+  <script src="js/config.js?v=20261229e"></script>
   <script>
     document.getElementById("navLogo").href = CLS_CONFIG.homeUrl;
     document.getElementById("navHome").href = CLS_CONFIG.homeUrl;
@@ -437,6 +445,6 @@
       this.setAttribute("aria-expanded", open);
     });
   </script>
-  <script src="js/app.js?v=20261229d"></script>
+  <script src="js/app.js?v=20261229e"></script>
 </body>
 </html>
