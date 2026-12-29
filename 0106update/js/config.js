@@ -15,8 +15,8 @@ window.CLS_CONFIG = {
   release: "wildhuter",
 
   // 상단 팀 메뉴. true = 눌러서 이동, false = 비활성 + "Coming Soon"
-  // (1/5 오픈 때 검은양을 아직 숨기려면 blackLambs 를 false 로)
-  teamMenu: { wildhuter: true, blackLambs: true, rattus: false, wolfDog: false },
+  // 위 release 로 지정된 팀은 false 여도 자동으로 열림 → 1/19 에 release 만 바꾸면 검은양 메뉴도 함께 열립니다.
+  teamMenu: { wildhuter: true, blackLambs: false, rattus: false, wolfDog: false },
 
   // 팀별 날짜·판매 기간·유튜브 영상 ID (영상은 현재 한국판 — 글로벌 영상이 나오면 교체)
   releases: {
