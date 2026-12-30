@@ -213,7 +213,7 @@
       cards: {
         pv: { id: REL.videos.pv, label: "PV" },
         town: { id: REL.videos.town, label: "Town Motion" },
-        dungeon: { id: REL.videos.dungeon, label: "Battle Motion" }
+        dungeon: { id: REL.videos.dungeon, label: "Dungeon Motion" }
       }
     },
     computed: {

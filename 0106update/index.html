@@ -91,7 +91,7 @@
         <span class="ov ov-pill" style="left:434px;top:788px">Set Effects</span>
         <span class="ov ov-h" style="left:434px;top:913px">Unlocked when equipped or stored in the Wardrobe</span>
         <span class="ov ov-g" style="left:434px;top:965px">6 Pieces</span>
-        <span class="ov ov-t" style="left:434px;top:1001px">Normal Image, Town Motion, Battle Motion</span>
+        <span class="ov ov-t" style="left:434px;top:1001px">Normal Image, Town Motion, Dungeon Motion</span>
         <span class="ov ov-g" style="left:434px;top:1043px">10 Pieces</span>
         <span class="ov ov-t" style="left:434px;top:1079px">Complete Image, Voice, Cancel Effect</span>
         <span class="ov ov-h" style="left:434px;top:1189px">Active only while equipped</span>
@@ -112,7 +112,7 @@
         <p class="m-pill">Set Effects</p>
         <div class="m-card">
           <p class="m-h">Unlocked when equipped or stored in the Wardrobe</p>
-          <p class="m-g">6 Pieces</p><p class="m-t">Normal Image, Town Motion, Battle Motion</p>
+          <p class="m-g">6 Pieces</p><p class="m-t">Normal Image, Town Motion, Dungeon Motion</p>
           <p class="m-g">10 Pieces</p><p class="m-t">Complete Image, Voice, Cancel Effect</p>
           <hr>
           <p class="m-h">Active only while equipped</p>
@@ -122,7 +122,7 @@
     </section>
 
     <!-- 서브 유튜브 -->
-    <section class="wh-video-pair" aria-label="Town and battle motion">
+    <section class="wh-video-pair" aria-label="Town and dungeon motion">
       <div v-for="key in ['town', 'dungeon']" class="wh-video-card">
         <iframe v-if="activeVideo === key" :src="embed(cards[key].id)" :title="cards[key].label" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         <template v-else>
@@ -489,6 +489,6 @@
       this.setAttribute("aria-expanded", open);
     });
   </script>
-  <script src="js/app.js?v=20261230c"></script>
+  <script src="js/app.js?v=20261230d"></script>
 </body>
 </html>
